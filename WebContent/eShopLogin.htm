@@ -1,0 +1,132 @@
+<!DOCTYPE html> 
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head> 
+    <title>Getac UK - Spare Parts</title>
+    
+      <script type="text/javascript" src="/WEB/scripts/jquery.js"></script>
+      <script type='text/javascript' src='/WEB/dwr/engine.js'></script>
+      <script type='text/javascript' src='/WEB/dwr/util.js'></script>
+        
+<script type='text/javascript' src="/WEB/scripts/checkform.js"></script>
+    
+    
+    <link rel="stylesheet" href="/WEB/scripts/reset.css" />
+    <link rel="stylesheet" href="/WEB/scripts/getac.css" />
+    
+
+    <script type="text/javascript">
+      //<![CDATA[
+      //DD_roundies.addRule('.formField', '8px', true);
+      
+      function initPage(){
+        
+        // check for login field
+        document.getElementById("username").focus();
+        
+      }
+      
+        //]]>
+      
+      function showError(data)
+      {
+      	alert("ERROR:" +data.message);
+      }
+      //show Country List by GRO ID, using jquery/ajax
+      function checkLogin() {//check PN 
+    	  var passWord = document.getElementById("password").value;
+    	  var userName = document.getElementById("username").value;
+    	  
+          if (alltrim(userName) != "" && alltrim(passWord) != "") {
+              $.ajax({
+                  url: "loginAction.do",
+                  type: "post",
+                  dataType: "json",
+                  data: {
+                      sub: "checkLogin",
+                      method: "login",
+                      password: passWord,
+                      username: userName
+                  },
+                  timeout: 20000,
+                  error: function(data) {
+                  	showError( data);
+                  	 document.getElementById("username").focus();
+                  },
+                  success: function(data, status) {
+                      //data is a JSON object
+                      //var obj = jQuery.parseJSON(data);  
+                      
+                      if (data.success) {
+          	  			document.forms[0].action = "/WEB/index.jsp";
+       		   	  		document.getElementById("password_f").value = document.getElementById("password").value;
+      	    	  		document.getElementById("username_f").value = document.getElementById("username").value;
+          	  			document.forms[0].target = "_top";
+               			document.forms[0].submit();
+
+                      } else {
+                          alert(data.message);
+                       	 document.getElementById("username").focus();
+                          return false;
+                      }
+                  }
+              });
+          }else {
+              alert("Please entry an invalid User name and Pass word.");
+              document.getElementById("username").focus();
+              return false;
+          }
+      }
+    </script>
+  </head>
+  
+  <body onload="initPage()">
+    <div class="layoutContainer">
+     
+      <div id="content">
+        <h2>Welcome to Technical Partner eShop!</h2>
+		<!--p><b>eShop has been migrated to WebRMA, please use your WebRMA account 
+		to login, don't use your old eShop Login. Thanks.</b></p-->
+        <p>
+          eShop provides real-time access to up-to-date Getac products accessories and parts exclusively to Getac worldwide partners
+          who have already been our participated customers or have purchased our products. This service provides global
+          partners a solid support to view and order accessories and parts anytime anywhere. Getac is leading a new revolution to how business is done!
+        </p>
+        <p>&nbsp;</p>
+        <form target="_top" action="/WEB/index.jsp" method="post" >
+		<input type="hidden" name='sub' value="" />
+		<input type="hidden" name='lang_code' value="en" />
+		<input type="hidden" name='username' id='username_f' />
+		<input type="hidden" name='password' id='password_f' />
+		</form>
+ 
+ 	<form action="" method="post" onsubmit="return false;">
+        <table style="width:340px;  margin-left:auto; margin-right:auto;">
+          <tr>
+            <td width="120" style="text-align: right; padding-right: 20px;">User 
+			Name</td>
+            <td><div class="formField"><input type="text" name="username" value="" id="username"/></div></td>
+          </tr>
+          <tr>
+            <td colspan="2">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="text-align: right; padding-right: 20px;">Password</td>
+            <td><div class="formField"><input type="password" name="password" id="password"/></div></td>
+          </tr>
+          <tr>
+            <td colspan="2">&nbsp;</td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+            <td><input type="image" src="/WEB/images/login.gif" title="Login" onclick="checkLogin()"/></td>
+          </tr>
+        </table>
+        
+        </form>
+        <p>
+          If your login don't have e-shop function or you don't have/forgotten the login, please just simply contact us by email to <a href="mailto:GetacSupport_UK@getac.com">GetacSupport_UK@getac.com</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html> 

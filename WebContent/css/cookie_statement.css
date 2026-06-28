@@ -1,0 +1,81 @@
+@CHARSET "UTF-8";
+.cookie_statement_group{
+    background:#EAEAEA; 
+    color:#000;
+    width: 100%;    
+    min-height:60px;    
+}
+
+.cookie_statement_group a{
+     color:#000;       
+}
+
+.cookie_statement_group .submit{
+     color:#fff; 
+     text-decoration: none;      
+     background: #DB5120;	
+	 display: inline-block;
+	 font-family: InterstateBold;
+	 font-size: 9px;
+	 height: 15px;
+	 line-height: 15px;	
+	 padding: 0 3px;
+	 text-align: center;
+	 text-decoration: none;
+	 text-transform: uppercase;
+ 	 min-width: 60px;
+}
+
+/*head in center*/
+.cookie_statement_center{	
+	padding-top:5px;
+	padding-left:5px;
+	margin: 0 auto; 
+	max-width: 960px;	
+	word-wrap: break-word;
+}
+
+.cookie_statement_ul {
+  
+}
+
+ .btn_close{
+	background: #9f9f9f;
+	color: #fff;
+	display: block;
+	height: 35px;
+	font-size: 16px;
+	line-height: 33px;
+	position: absolute;
+	right: 0px;
+	top: 0px;
+	text-align: center;
+	text-decoration: none;
+	width: 35px;
+} 
+
+ .btn_close:hover{
+	background: #464646;
+}
+
+.mini-size .btn_close{	
+	height: 25px;
+	line-height: 26px;	
+	width: 25px;	
+} 
+
+.drawer-hamburger-cookie {
+	top: 100px!important;
+}
+
+.fixed{
+    top:-10px!important;    
+}
+
+ .drawer-open  .drawer-hamburger-cookie{
+    top: -10px!important; 
+}
+
+ .drawer-open .drawer-hamburger-cookie{
+    top: -10px!important; 
+}

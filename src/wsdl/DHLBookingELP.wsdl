@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://czcholsint080.prg-dc.dhl.com/euDcgFramework/BookingELP/services/BookingElpProvider" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:s1="http://www.dhl.com/DHLExpressEurope/ELP/ElpProcessing.wsdl" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s2="http://www.reactivity.com/xsdbundle/" xmlns:s0="http://www.dhl.com/DA/ElpProcess" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://czcholsint080.prg-dc.dhl.com/euDcgFramework/BookingELP/services/BookingElpProvider"><wsdl:types><xsd:schema targetNamespace="http://czcholsint080.prg-dc.dhl.com/euDcgFramework/BookingELP/services/BookingElpProvider">
+          <xsd:import namespace="http://www.dhl.com/DA/ElpProcess"/>
+          <xsd:import namespace="http://www.dhl.com/DHLExpressEurope/ELP/ElpProcessing.wsdl"/>
+          <xsd:complexType name="BookingElpEntry">
+            <xsd:sequence>
+              <xsd:element minOccurs="0" ref="s1:ElpProcess"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:simpleType name="_x0040_user">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="255"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Name">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="20"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CallMethod">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="12"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_RMANo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="35"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_ShipperReferenceNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="35"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_BookingReferenceNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="35"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_OrderNo">
+            <xsd:restriction base="xsd:decimal">
+              <xsd:totalDigits value="20"/>
+              <xsd:fractionDigits value="0"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_DCNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="10"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_SiteNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="15"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_ProtocolNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="25"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_ProjectNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="15"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CustomerProgramId">
+            <xsd:restriction base="xsd:decimal">
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Booking_Language">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="2"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_EDI_Notification_Email">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="255"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_ProcessType">
+            <xsd:restriction base="xsd:int">
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_AtNm">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="35"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_AtVal">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Leg">
+            <xsd:restriction base="xsd:int">
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_MgNProdCd">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="10"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_ShpId">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="35"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_PuTourId">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="12"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_DscGds">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_InsVal">
+            <xsd:restriction base="xsd:decimal">
+              <xsd:totalDigits value="18"/>
+              <xsd:fractionDigits value="3"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_DangerousGoodsContactNm">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_DangerousGoodsContactPhone">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_BookingReference">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="30"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_DangerousGoodsCode">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="3"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_RefNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="250"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_ExprtRsn">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="250"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_TypeOfExport">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="250"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CustVal">
+            <xsd:restriction base="xsd:decimal">
+              <xsd:totalDigits value="15"/>
+              <xsd:fractionDigits value="3"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CustRmk">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="250"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Format">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="12"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CntnDsc">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="255"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_PtNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="20"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CntnVal">
+            <xsd:restriction base="xsd:decimal">
+              <xsd:totalDigits value="18"/>
+              <xsd:fractionDigits value="3"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CntnQnt">
+            <xsd:restriction base="xsd:decimal">
+              <xsd:totalDigits value="6"/>
+              <xsd:fractionDigits value="0"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CmdtCd">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Zip">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="12"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_StrNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="20"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_StrNm">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="45"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_SCBldNm">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="45"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CustNm">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="100"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CtyNm">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="45"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CtryDivNm">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="45"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CntNm">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Ref">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="250"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_AccNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="12"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Format2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="12"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_PprwrkData">
+            <xsd:restriction base="xsd:base64Binary">
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_PcsId">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="35"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CaseId">
+            <xsd:restriction base="xsd:int">
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_OptionalSupplyId">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="2"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Id">
+            <xsd:restriction base="xsd:int">
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_AddrBookMatchCode">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="17"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Zip2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="12"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_StrNo2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="20"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_StrNm2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="45"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_SCBldNm2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="45"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CustNm2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="100"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CtyNm2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="45"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Dist">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="45"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CtryDivNm2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="45"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_CntNm2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Ref2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="250"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Phone">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Fax">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Mobile">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_Email">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_DevTyCd">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="3"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_DevNo">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="70"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_code">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="35"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_message">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="255"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_createDT_From">
+            <xsd:restriction base="xsd:string">
+              <xsd:pattern value="[0-9]{4}-[01][0-9]-[0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-6][0-9]"/>
+              <xsd:maxLength value="19"/>
+              <xsd:whiteSpace value="preserve"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_createDT_To">
+            <xsd:restriction base="xsd:string">
+              <xsd:pattern value="[0-9]{4}-[01][0-9]-[0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-6][0-9]"/>
+              <xsd:maxLength value="19"/>
+              <xsd:whiteSpace value="preserve"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_PuDT_From">
+            <xsd:restriction base="xsd:string">
+              <xsd:pattern value="[0-9]{4}-[01][0-9]-[0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-6][0-9]"/>
+              <xsd:maxLength value="19"/>
+              <xsd:whiteSpace value="preserve"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="_x0040_PuDT_To">
+            <xsd:restriction base="xsd:string">
+              <xsd:pattern value="[0-9]{4}-[01][0-9]-[0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-6][0-9]"/>
+              <xsd:maxLength value="19"/>
+              <xsd:whiteSpace value="preserve"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:complexType name="BookingElpEntryResponse">
+            <xsd:sequence>
+              <xsd:element minOccurs="0" ref="s1:ElpProcessResponse"/>
+            </xsd:sequence>
+          </xsd:complexType>
+              <xsd:element name="BookingElpEntry" type="tns:BookingElpEntry"/>
+      <xsd:element name="BookingElpEntryResponse" type="tns:BookingElpEntryResponse"/>
+  </xsd:schema><xsd:schema targetNamespace="http://www.dhl.com/DA/ElpProcess">
+          <xsd:import namespace="http://czcholsint080.prg-dc.dhl.com/euDcgFramework/BookingELP/services/BookingElpProvider"/>
+          
+          <xsd:complexType name="TypeElpProcess">
+            <xsd:sequence>
+              <xsd:element form="qualified" name="Security" type="s0:TypeSecurity"/>
+              <xsd:element form="qualified" name="Command" type="s0:TypeCommand"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" name="Data" type="s0:TypeData"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="TypeSecurity">
+            <xsd:attribute name="user" type="tns:_x0040_user"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypeCommand">
+            <xsd:attribute name="Name" type="tns:_x0040_Name" use="required"/>
+            <xsd:attribute name="DirectRelease" type="s0:TypeFlag"/>
+            <xsd:attribute name="NextBusinessDay" type="s0:TypeFlag"/>
+            <xsd:attribute name="CompletePreviousLeg" type="s0:TypeFlag"/>
+            <xsd:attribute name="IncludePaperwork" type="s0:TypeFlag"/>
+            <xsd:attribute name="CalendarNoOfDays" type="xsd:decimal" use="optional"/>
+            <xsd:attribute name="CallMethod" type="tns:_x0040_CallMethod"/>
+          </xsd:complexType>
+          <xsd:simpleType name="TypeFlag">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:pattern value="[YNyn]"/>
+              <xsd:maxLength value="1"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:complexType name="TypeData">
+            <xsd:sequence>
+              <xsd:element form="qualified" minOccurs="0" name="OrderDetails" type="s0:TypeOrderDetails"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="OrderAdditionInformation" type="s0:TypeAdditionalInfo"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="ShipmentDetails" type="s0:TypeShipmentDetails"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="Pieces" type="s0:TypePiece"/>
+              <xsd:element form="qualified" minOccurs="0" name="ShipperAddressSegment" type="s0:TypeAddress"/>
+              <xsd:element form="qualified" minOccurs="0" name="PickupAddressSegment" type="s0:TypeAddress"/>
+              <xsd:element form="qualified" minOccurs="0" name="ReturnLegDeliveryAddressSegment" type="s0:TypeAddress"/>
+              <xsd:element form="qualified" minOccurs="0" name="PackagingLegDeliveryAddressSegment" type="s0:TypeAddress"/>
+              <xsd:element form="qualified" minOccurs="0" name="RepairVendorAddressSegment" type="s0:TypeAddress"/>
+              <xsd:element form="qualified" minOccurs="0" name="PackageSupplierAddressSegment" type="s0:TypeAddress"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="Notification" type="s0:TypeNotification"/>
+              <xsd:element form="qualified" minOccurs="0" name="Query" type="s0:TypeQuery"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="TypeOrderDetails">
+            <xsd:attribute name="RMANo" type="tns:_x0040_RMANo"/>
+            <xsd:attribute name="ShipperReferenceNo" type="tns:_x0040_ShipperReferenceNo"/>
+            <xsd:attribute name="BookingReferenceNo" type="tns:_x0040_BookingReferenceNo"/>
+            <xsd:attribute name="OrderNo" type="tns:_x0040_OrderNo"/>
+            <xsd:attribute name="DCNo" type="tns:_x0040_DCNo"/>
+            <xsd:attribute name="SiteNo" type="tns:_x0040_SiteNo"/>
+            <xsd:attribute name="ProtocolNo" type="tns:_x0040_ProtocolNo"/>
+            <xsd:attribute name="ProjectNo" type="tns:_x0040_ProjectNo"/>           
+            <xsd:attribute name="CustomerProgramId" type="tns:_x0040_CustomerProgramId"/>
+            <xsd:attribute name="Booking_Language" type="tns:_x0040_Booking_Language"/>
+            <xsd:attribute name="EDI_Notification_Email" type="tns:_x0040_EDI_Notification_Email"/>
+            <xsd:attribute name="ProcessType" type="tns:_x0040_ProcessType"/>
+            <xsd:attribute name="ShowAccNoOnLabel" type="s0:TypeFlag"/>
+            <xsd:attribute name="UseSwapScenario" type="s0:TypeFlag"/>            
+          </xsd:complexType>
+          <xsd:complexType name="TypeAdditionalInfo">
+            <xsd:attribute name="AtNm" type="tns:_x0040_AtNm" use="required"/>
+            <xsd:attribute name="AtVal" type="tns:_x0040_AtVal" use="required"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypeShipmentDetails">
+            <xsd:sequence>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="DangerousGoods" type="s0:TypeDangerousGoods"/>
+              <xsd:element form="qualified" minOccurs="0" name="CustomsHandling" type="s0:TypeCustomsHandling"/>
+              <xsd:element form="qualified" minOccurs="0" name="PayerAddressSegement" type="s0:TypePayerAddressSegement"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="Services" type="s0:TypeService"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="Paperwork" type="s0:TypePaperworks"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="ShipmentAdditionInformation" type="s0:TypeAdditionalInfo"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="Pieces" type="s0:TypePiece"/>
+            </xsd:sequence>
+            <xsd:attribute name="Leg" type="tns:_x0040_Leg"/>
+            <xsd:attribute name="MgNProdCd" type="tns:_x0040_MgNProdCd"/>
+            <xsd:attribute name="PlannedPuDt" type="s0:TypeDateString"/>
+            <xsd:attribute name="ActualPuDt" type="s0:TypeDateString"/>
+            <xsd:attribute name="PlannedDelDtm" type="s0:TypeDateTimeString"/>
+            <xsd:attribute name="ActualDlvDtm" type="s0:TypeDateTimeString"/>
+            <xsd:attribute name="ReadyTm" type="xsd:time"/>
+            <xsd:attribute name="CloseTm" type="xsd:time"/>
+            <xsd:attribute name="DeliveryTm" type="xsd:time"/>
+            <xsd:attribute name="PuCutOffTm" type="xsd:time"/>
+            <xsd:attribute name="LatestBookingTm" type="xsd:time"/>
+            <xsd:attribute name="TransitDays" type="xsd:decimal"/>
+            <xsd:attribute name="MinBoxDryIceDurationDays" type="xsd:decimal"/>
+            <xsd:attribute name="CalendarViewResponseId" type="xsd:decimal"/>
+            <xsd:attribute name="ShpId" type="tns:_x0040_ShpId"/>
+            <xsd:attribute name="OrgSrvaCd" type="s0:TypeCode3"/>
+            <xsd:attribute name="OrgFcCd" type="s0:TypeCode3"/>
+            <xsd:attribute name="DstSrvaCd" type="s0:TypeCode3"/>
+            <xsd:attribute name="DstFcCd" type="s0:TypeCode3"/>
+            <xsd:attribute name="PuTourId" type="tns:_x0040_PuTourId"/>
+            <xsd:attribute name="DscGds" type="tns:_x0040_DscGds"/>
+            <xsd:attribute name="InsVal" type="tns:_x0040_InsVal"/>
+            <xsd:attribute name="InsValCurCd" type="s0:TypeCode3"/>
+            <xsd:attribute name="SendPaperwork_EmailFlag" type="s0:TypeFlag"/>
+            <xsd:attribute name="SendPaperwork_SMSFlag" type="s0:TypeFlag"/>
+            <xsd:attribute name="SendPaperwork_FAXFlag" type="s0:TypeFlag"/>
+            <xsd:attribute name="DangerousGoodsContactNm" type="tns:_x0040_DangerousGoodsContactNm"/>
+            <xsd:attribute name="DangerousGoodsContactPhone" type="tns:_x0040_DangerousGoodsContactPhone"/>
+            <xsd:attribute name="DoBooking" type="s0:TypeFlag"/>
+            <xsd:attribute name="BookingReference" type="tns:_x0040_BookingReference"/>
+          </xsd:complexType>
+          <xsd:simpleType name="TypeDateString">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="TypeDateTimeString">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:pattern value="[0-9]{4}-[01][0-9]-[0-3][0-9] [0-2][0-9]:[0-5][0-9]:[0-6][0-9]"/>
+              <xsd:maxLength value="19"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:simpleType name="TypeCode3">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="3"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:complexType name="TypeDangerousGoods">
+            <xsd:attribute name="DangerousGoodsCode" type="tns:_x0040_DangerousGoodsCode"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypeCustomsHandling">
+            <xsd:sequence>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="CustomsDocuments" type="s0:TypeCustomsDocument"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="CustomsItem" type="s0:TypeCustomsItem"/>
+            </xsd:sequence>
+            <xsd:attribute name="TotGWgt" type="s0:TypeWeight"/>
+            <xsd:attribute name="TrmTrdCd" type="s0:TypeCode3"/>
+            <xsd:attribute name="RefNo" type="tns:_x0040_RefNo"/>
+            <xsd:attribute name="ExprtRsn" type="tns:_x0040_ExprtRsn"/>
+            <xsd:attribute name="TypeOfExport" type="tns:_x0040_TypeOfExport"/>
+            <xsd:attribute name="CustVal" type="tns:_x0040_CustVal"/>
+            <xsd:attribute name="CustValCurCd" type="s0:TypeCode3"/>
+            <xsd:attribute name="CustRmk" type="tns:_x0040_CustRmk"/>
+            <xsd:attribute name="ProformaInvoice" type="s0:TypeFlag"/>
+            <xsd:attribute name="CommercialInvoice" type="s0:TypeFlag"/>
+          </xsd:complexType>
+          <xsd:simpleType name="TypeWeight">
+            <xsd:restriction base="xsd:decimal">
+              <xsd:totalDigits value="10"/>
+              <xsd:fractionDigits value="3"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:complexType name="TypeCustomsDocument">
+            <xsd:attribute name="Format" type="tns:_x0040_Format"/>
+            <xsd:attribute name="CustDoc" type="xsd:base64Binary"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypeCustomsItem">
+            <xsd:attribute name="CntnDsc" type="tns:_x0040_CntnDsc"/>
+            <xsd:attribute name="PtNo" type="tns:_x0040_PtNo"/>
+            <xsd:attribute name="CurCd" type="s0:TypeCode3"/>
+            <xsd:attribute name="COfManCd" type="s0:TypeCode2"/>
+            <xsd:attribute name="CntnVal" type="tns:_x0040_CntnVal"/>
+            <xsd:attribute name="CntnQnt" type="tns:_x0040_CntnQnt"/>
+            <xsd:attribute name="CntnNetWgt" type="s0:TypeWeight"/>
+            <xsd:attribute name="CmdtCd" type="tns:_x0040_CmdtCd"/>
+          </xsd:complexType>
+          <xsd:simpleType name="TypeCode2">
+            <xsd:restriction base="xsd:string">
+              <xsd:whiteSpace value="preserve"/>
+              <xsd:maxLength value="2"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:complexType name="TypePayerAddressSegement">
+            <xsd:attribute name="Zip" type="tns:_x0040_Zip"/>
+            <xsd:attribute name="StrNo" type="tns:_x0040_StrNo"/>
+            <xsd:attribute name="StrNm" type="tns:_x0040_StrNm"/>
+            <xsd:attribute name="SCBldNm" type="tns:_x0040_SCBldNm"/>
+            <xsd:attribute name="CustNm" type="tns:_x0040_CustNm"/>
+            <xsd:attribute name="CtyNm" type="tns:_x0040_CtyNm"/>
+            <xsd:attribute name="CtryCd" type="s0:TypeCode2"/>
+            <xsd:attribute name="CtryDivNm" type="tns:_x0040_CtryDivNm"/>
+            <xsd:attribute name="CntNm" type="tns:_x0040_CntNm"/>
+            <xsd:attribute name="Ref" type="tns:_x0040_Ref"/>
+            <xsd:attribute name="AccNo" type="tns:_x0040_AccNo"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypeService">
+            <xsd:attribute name="SrvCd" type="s0:TypeCode2"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypePaperworks">
+            <xsd:attribute name="Format" type="tns:_x0040_Format2"/>
+            <xsd:attribute name="PprwrkData" type="tns:_x0040_PprwrkData"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypePiece">
+            <xsd:attribute name="PcsId" type="tns:_x0040_PcsId"/>
+            <xsd:attribute name="DclW" type="s0:TypeMeasure"/>
+            <xsd:attribute name="DclWgt" type="s0:TypeWeight"/>
+            <xsd:attribute name="DclL" type="s0:TypeMeasure"/>
+            <xsd:attribute name="DclH" type="s0:TypeMeasure"/>
+            <xsd:attribute name="CDUom" type="s0:TypeCode3"/>
+            <xsd:attribute name="CWgtUom" type="s0:TypeCode3"/>
+            <xsd:attribute name="CaseId" type="tns:_x0040_CaseId"/>
+            <xsd:attribute name="OptionalSupplyId" type="tns:_x0040_OptionalSupplyId"/>
+          </xsd:complexType>
+          <xsd:simpleType name="TypeMeasure">
+            <xsd:restriction base="xsd:decimal">
+              <xsd:totalDigits value="10"/>
+              <xsd:fractionDigits value="3"/>
+            </xsd:restriction>
+          </xsd:simpleType>
+          <xsd:complexType name="TypeAddress">
+            <xsd:sequence>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="CommunicationDevice" type="s0:TypeCommunicationDevice"/>
+            </xsd:sequence>
+            <xsd:attribute name="Id" type="tns:_x0040_Id"/>
+            <xsd:attribute name="AddrBookMatchCode" type="tns:_x0040_AddrBookMatchCode"/>
+            <xsd:attribute name="Zip" type="tns:_x0040_Zip2"/>
+            <xsd:attribute name="StrNo" type="tns:_x0040_StrNo2"/>
+            <xsd:attribute name="StrNm" type="tns:_x0040_StrNm2"/>
+            <xsd:attribute name="SCBldNm" type="tns:_x0040_SCBldNm2"/>
+            <xsd:attribute name="CustNm" type="tns:_x0040_CustNm2"/>
+            <xsd:attribute name="CtyNm" type="tns:_x0040_CtyNm2"/>
+            <xsd:attribute name="Dist" type="tns:_x0040_Dist"/>
+            <xsd:attribute name="CtryCd" type="s0:TypeCode2"/>
+            <xsd:attribute name="CtryDivNm" type="tns:_x0040_CtryDivNm2"/>            
+            <xsd:attribute name="CntNm" type="tns:_x0040_CntNm2"/>
+            <xsd:attribute name="Ref" type="tns:_x0040_Ref2"/>
+            <xsd:attribute name="Phone" type="tns:_x0040_Phone"/>
+            <xsd:attribute name="Fax" type="tns:_x0040_Fax"/>
+            <xsd:attribute name="Mobile" type="tns:_x0040_Mobile"/>
+            <xsd:attribute name="Email" type="tns:_x0040_Email"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypeCommunicationDevice">
+            <xsd:attribute name="DevTyCd" type="tns:_x0040_DevTyCd"/>
+            <xsd:attribute name="DevNo" type="tns:_x0040_DevNo"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypeNotification">
+            <xsd:attribute name="code" type="tns:_x0040_code"/>
+            <xsd:attribute name="message" type="tns:_x0040_message"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypeQuery">
+            <xsd:attribute name="createDT_From" type="tns:_x0040_createDT_From"/>
+            <xsd:attribute name="createDT_To" type="tns:_x0040_createDT_To"/>
+            <xsd:attribute name="PuDT_From" type="tns:_x0040_PuDT_From"/>
+            <xsd:attribute name="PuDT_To" type="tns:_x0040_PuDT_To"/>
+          </xsd:complexType>
+          <xsd:complexType name="TypeElpProcessResponse">
+            <xsd:sequence>
+              <xsd:element form="qualified" name="Security" type="s0:TypeSecurity"/>
+              <xsd:element form="qualified" name="Command" type="s0:TypeCommand"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="Data" type="s0:TypeResponse"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="TypeResponse">
+            <xsd:sequence>
+              <xsd:element form="qualified" name="RequestData" type="s0:TypeData"/>
+              <xsd:element form="qualified" maxOccurs="unbounded" minOccurs="0" name="ResponseData" type="s0:TypeData"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          </xsd:schema><xsd:schema targetNamespace="http://www.dhl.com/DHLExpressEurope/ELP/ElpProcessing.wsdl">
+          <xsd:import namespace="http://www.dhl.com/DA/ElpProcess"/>
+          <xsd:element name="ElpProcess" type="s0:TypeElpProcess"/>
+          <xsd:element name="ElpProcessResponse" type="s0:TypeElpProcessResponse"/>
+          </xsd:schema></wsdl:types><wsdl:message name="BookingElpEntryIn"><wsdl:part name="parameters" element="tns:BookingElpEntry"/></wsdl:message><wsdl:message name="BookingElpEntryOut"><wsdl:part name="parameters" element="tns:BookingElpEntryResponse"/></wsdl:message><wsdl:portType name="BookingElpSrvcProvider"><wsdl:operation name="BookingElpEntry"><wsdl:input message="tns:BookingElpEntryIn"/><wsdl:output message="tns:BookingElpEntryOut"/></wsdl:operation></wsdl:portType><wsdl:binding name="BookingElpSrvcProvider" type="tns:BookingElpSrvcProvider"><soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/><wsdl:operation name="BookingElpEntry"><soap:operation soapAction="euDcgFramework_BookingELP_services_BookingElpProvider_Binder_BookingElpEntry" style="document"/><wsdl:input><soap:body use="literal" parts="parameters"/></wsdl:input><wsdl:output><soap:body use="literal" parts="parameters"/></wsdl:output></wsdl:operation></wsdl:binding><wsdl:service name="BookingElpSrvcProvider"><wsdl:port name="BookingElpSrvcProvider" binding="tns:BookingElpSrvcProvider"><soap:address location="https://wsb.dhl.com:443/ws/euDcgFramework.BookingELP.services:BookingElpSrvcProvider"/></wsdl:port></wsdl:service></wsdl:definitions>

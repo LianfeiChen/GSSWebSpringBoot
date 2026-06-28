@@ -1,0 +1,338 @@
+/**
+ * center the page for ie and set default fonts
+ */
+html, body {
+    text-align: center;
+    font-family: verdana, arial, sans-serif;
+    font-size: 11px;
+    color: #666666;
+}
+body {
+    height: 100%;
+    overflow-y: auto;
+    padding-top: 15px;
+}
+
+/**
+ * basic styles
+ */
+strong {
+    font-weight: bold;
+}
+a {
+    text-decoration: none;
+    color: #336699;
+}
+a:hover {
+    text-decoration: underline;
+}
+input,textarea,select {
+    font-family: tahoma;
+}
+
+/**
+ * main container for the site layout
+ */
+.layoutContainer {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+
+/**
+ * top right links
+ */
+#topLinks {
+    text-align: right;
+    float: right;
+    overflow: hidden;
+    height: 23px;
+    line-height: 23px;
+    padding-right: 10px;
+}
+#topLinks strong {
+    padding-right: 10px;
+}
+
+/**
+ * the main menu contains the getac logo and top menu
+ */
+#mainMenu {
+    background-image: url(../../images/logo.jpg);
+    background-repeat: no-repeat;
+    background-position: 0px 5px;
+    height: 50px;
+}
+#mainMenu ul {
+    float: right;
+}
+#mainMenu ul li {
+    float:left;
+    display:block;
+    white-space:nowrap;
+}
+
+/**
+ * menu bar
+ */
+#menuBar {
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+}
+/**
+ * the main content area is a 2 column layout for content / right hand panels
+ */
+#contentArea {
+    margin-top: 15px;
+    padding-bottom: 30px;
+}
+
+/**
+ * bordered area to content main content
+ */
+#mainContent {
+   width: 769px;
+   border: 1px solid #CCCCCC;
+   background-color: #FFFFFF;
+   min-height: 500px;
+   background-image: url(../../images/content/support.jpg);
+   background-repeat: no-repeat;
+   background-position: top right;
+}
+
+#mainContentHeader {
+    padding: 10px;
+    height: 119px;
+}
+
+/**
+ * this p tag contains the breadcrumb links
+ */
+#mainContentHeader p {
+    text-transform: uppercase;
+    font-size: 10px;
+}
+#mainContentHeader p strong {
+    color: #000000;
+}
+#mainContentHeader p a {
+    color: #666666;
+}
+
+/**
+ * content headings
+ */
+#mainContentHeader h1 {
+    font-size: 30px;
+    font-weight: bold;
+    color: #FF4900;
+    padding-top: 10px;
+}
+#mainContentHeader h2 {
+    font-size: 17px;
+    color: #999999;
+    font-weight: bold;
+    padding-top: 5px;
+}
+
+/**
+ * sub menu - displayed in content area underneath large headings
+ */
+#subMenu {
+    background-image: url(../../images/submenu/background.jpg);
+    height: 23px;
+}
+#subMenu li {
+    float: left;
+    line-height: 23px;
+    height: 23px;
+    border-right: 1px solid #CCCCCC;
+}
+#subMenu li a {
+    padding-left: 15px;
+    padding-right: 15px;
+    color: #777777;
+}
+#subMenu li a:hover {
+    text-decoration: none;
+    color: #000000;
+}
+#subMenu li.active {
+    background-image: url(../../images/submenu/back_on.jpg);
+    background-repeat: repeat-x;
+}
+#subMenu li.active a {
+    font-weight: bold;
+    color: #FFFFFF;
+}
+
+/**
+ * content
+ */
+#content {
+    padding: 20px;
+}
+#content h2 {
+    font-weight: bold;
+    color: #003366;
+}
+#content h2 a {
+    color: #003366;
+}
+#content p {
+    margin-top: 15px;
+}
+.fixed {
+    width: 710px;
+}
+
+/**
+ * right hand panel container
+ */
+#rightPanels {
+    float: right;
+    width: 198px;
+    padding-top: 20px;
+}
+
+/**
+ * searchBox
+ */
+#searchBox {
+    width: 178px;
+    height: 68px;
+    background-image: url(../../images/search_back.png);
+    background-repeat: no-repeat;
+    padding-top: 14px;
+    padding-left: 10px;
+}
+
+/**
+ * right hand panel boxes
+ */
+.panelBox {
+    border: 1px solid #CCCCCC;
+    background-color: #FFFFFF;
+    width: 178px;
+}
+.panelBox h2 {
+    background-image: url(../../images/submenu/background.jpg);
+    background-repeat: repeat-x;
+    height: 24px;
+    line-height: 24px;
+    color: #000000;
+    font-weight: bold;
+    padding-left: 5px;
+    font-size: 10px;
+}
+.panelBox div {
+    padding: 5px;
+}
+.panelImage {
+    margin-bottom: 15px;
+}
+
+/**
+ * pre footers contains 'rugged mobile...' text
+ */
+#preFooter p {
+    text-align: right;
+    font-size: 12px;
+    font-weight: bold;
+    padding-bottom: 15px;
+}
+
+/**
+ * footer
+ */
+#footer {
+    background-color: #898989;
+    border-top: 1px solid #CCCCCC;
+    padding-top: 5px;
+}
+#footer p {
+    line-height: 50px;
+    color: #DDDDDD;
+}
+#footer ul li {
+    display: inline;
+    line-height: 25px;
+    border-right: 1px solid #AAAAAA;
+    padding-right: 10px;
+    margin-right: 10px;
+}
+#footer ul li.last {
+    border-right: none;
+}
+#footer ul li a {
+    color: #FFFFFF;
+}
+
+/**
+ * spacer
+ */
+.spacer {
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+}
+
+/**
+ * we have borderless form fields inside a rounded container
+ */
+.formField {
+    border: 1px solid #CCCCCC;
+    padding: 6px;
+    -moz-border-radius: 8px;
+    -webkit-border-radius: 8px;
+}
+.formField input, .formField select {
+    border: none;
+    width: 100%;
+    color: #999999;
+    background-color: #FFFFFF;
+}
+.formField input:focus, .formField select:focus {
+    outline: none;
+}
+.arrowLink {
+    font-weight: bold;
+    color: #003366;
+    text-transform: uppercase;
+    background-image: url(../../images/arrow.gif);
+    background-repeat: no-repeat;
+    background-position: right;
+    padding-right: 10px;
+}
+/**
+ * tabbed display window
+ */
+.tabTops {
+    border-bottom: 1px solid #CCCCCC;
+    height: 25px;
+}
+.tabTops ul li {
+    float: left;
+    border: 1px solid #CCCCCC;
+    border-bottom: none;
+    height: 24px;
+    line-height: 24px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-right: 5px;
+    background-color: #EFEFEF;
+}
+.tabTops ul li a {
+    padding: 5px;
+}
+.tabTops ul li.active {
+    border-bottom: 1px solid #FFFFFF;
+    background-color: #FFFFFF;
+}
+.tabWindow {
+    border: 1px solid #CCCCCC;
+    border-top: none;
+    padding: 20px;
+}

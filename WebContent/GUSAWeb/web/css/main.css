@@ -1,0 +1,181 @@
+/* FAQ Group Title
+------------------------------------------------------------ */
+h3.faq-term-title {
+  margin: 20px 0 10px; }
+
+/* FAQ Group Description
+------------------------------------------------------------ */
+p.faq-term-description {
+  font-style: italic; }
+
+/* FAQ Wrapper
+------------------------------------------------------------ */
+.faq-wrap {
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  border-radius: 5px;
+  background: none repeat scroll 0 0 #fbfbfb;
+  clear: both;
+  border: 1px solid #ddd;
+  margin: 10px 0;
+  padding: 5px 10px; }
+
+/* FAQ Title
+------------------------------------------------------------ */
+.faq-title {
+  background: url(./img/toggle-open.png) no-repeat left transparent;
+  cursor: pointer;
+  font-size: 16px;
+  color: #0072be;
+  padding: 0 0 0 30px;
+  position: relative; }
+
+.faq-title.faq-open {
+  background: url(./img/toggle-close.png) no-repeat left transparent; }
+
+/* FAQ Content
+------------------------------------------------------------ */
+.faq-content {
+  margin-left: 10px;
+  padding: 5px 20px; }
+
+.faq-content p {
+  padding: 0 !important; }
+
+.faq-content p:last-child {
+  margin: 0 !important; }
+
+/* Return to Top link
+------------------------------------------------------------ */
+/* Accordion Title
+------------------------------------------------------------ */
+.faq-accordion-title.ui-state-default {
+  /*  This replaces the default background for the "smoothness" jQuery UI theme
+        If you're going to load a different theme, you may want to remove this line
+    */
+  background: #fbfbfb; }
+
+/* Accordion Content
+------------------------------------------------------------ */
+.faq-accordion-content {
+  padding: 5px 15px 5px 10px; }
+
+.faq-accordion-content p {
+  padding: 0 !important; }
+
+.faq-accordion-content p:last-child {
+  margin: 0 !important; }
+
+.faqTextColor {
+  color: #0088e4; }
+
+.faq {
+  font-family: "wf_SegoeUILight", "wf_SegoeUILightEastEuro", "wf_SegoeUI", "Segoe UI Light", "Segoe WP Light", "Segoe UI", "Segoe", "Segoe WP", "Tahoma", "Verdana", "Arial", "sans-serif"; }
+
+.faq-wrap {
+  padding: 25px; }
+
+.faq-content {
+  margin-left: 30px;
+  margin-top: 10px; }
+
+@media (min-width: 530px) and (max-width: 800px) {
+  .faq-search-box-container {
+    width: 100%; } }
+
+@media (min-width: 800px) and (max-width: 1010px) {
+  .faq-search-box-container {
+    width: 75%; } }
+
+@media (min-width: 1010px) {
+  .faq-search-box-container {
+    width: 50%; } }
+
+.faq-serial-box {
+  color: #565656;
+  text-decoration: none solid #565656;
+  column-rule-color: #565656;
+  border: 1px solid #e4e7ea;
+  border-radius: 6px 0px 0px 6px;
+  padding: 11px 16px;
+  transition: all 0.3s linear 0s; }
+
+.faq-search-box {
+  color: #565656;
+  text-decoration: none solid #565656;
+  column-rule-color: #565656;
+  border: 1px solid #e4e7ea;
+  border-radius: 6px 6px 6px 6px;
+  padding: 11px 16px;
+  transition: all 0.3s linear 0s;
+  width: 100%; }
+
+input:focus {
+  border: 1px solid black; }
+
+.faq-serial-search-button {
+  color: #333333;
+  position: relative;
+  padding: 11px 16px;
+  vertical-align: middle;
+  white-space: nowrap;
+  column-rule-color: #333333;
+  user-select: none;
+  caret-color: #333333;
+  background: white;
+  border: 1px solid #e4e7ea;
+  border-radius: 0px 6px 6px 0px;
+  margin: 0px 0px 0px 0px;
+  float: right; }
+
+.faq-search-container {
+  overflow: hidden;
+  padding-right: 0em; }
+
+.check-address {
+  border: 1px solid transparent; }
+  .check-address td {
+    font-size: 1em;
+    color: black; }
+  .check-address .content {
+    padding-left: 20px; }
+  .check-address .verify {
+    padding: 15px; }
+
+.hide-me {
+  display: none; }
+
+.new-address {
+  margin: 7px; }
+  .new-address table {
+    width: 100%; }
+  .new-address td:nth-child(odd) {
+    border: 1px solid transparent;
+    text-align: right;
+    padding: 10px; }
+  .new-address .update {
+    padding: 10px;
+    width: 93%;
+    text-align: right; }
+
+.border {
+  border: 1px solid transparent; }
+
+.ca-badge {
+  font-size: 1em;
+  display: inline-block;
+  min-width: 10px;
+  padding: 8px 10px;
+  margin-left: 10px;
+  line-height: 1;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  background-color: #9c9c9c; }
+
+.ca-badge-success {
+  background-color: green; }
+
+.ca-badge-incorrect {
+  background-color: #d45a08; }

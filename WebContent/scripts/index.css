@@ -1,0 +1,37 @@
+.TabNavOff
+{
+    BORDER-RIGHT: #333366 1px solid;
+    PADDING-RIGHT: 6px;
+    BORDER-TOP: #EFF2F7 1px solid;
+    PADDING-LEFT: 6px;
+    FONT-SIZE: 13px;
+    PADDING-BOTTOM: 2px;
+    MARGIN: 2px 0px;
+    BORDER-LEFT: #EFF2F7 1px solid;
+    CURSOR: hand;
+    COLOR: White;
+    LINE-HEIGHT: 18px;
+    PADDING-TOP: 2px;
+    FONT-FAMILY: verdana,¡Ps2OcuAe, 2OcuAe, MingliU;
+    BACKGROUND-COLOR: black;
+    TEXT-DECORATION: none
+}
+.TabNavDown
+{
+    BORDER-RIGHT: #333366 1.5px solid;
+    PADDING-RIGHT: 6px;
+    BORDER-TOP: #fbfcb2 1px solid;
+    PADDING-LEFT: 6px;
+    FONT-SIZE: 13px;
+    PADDING-BOTTOM: 2px;
+    MARGIN: 2px 0px;
+    BORDER-LEFT: #fbfcb2 1px solid;
+    CURSOR: hand;
+    COLOR: White;
+    LINE-HEIGHT: 18px;
+    PADDING-TOP: 2px;
+    FONT-FAMILY: verdana,¡Ps2OcuAe, 2OcuAe, MingliU;
+    HEIGHT: 0pt;
+    BACKGROUND-COLOR: #6D7B8D;
+    TEXT-DECORATION: none
+}

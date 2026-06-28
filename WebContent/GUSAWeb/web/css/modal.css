@@ -1,0 +1,286 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0; }
+
+body, html {
+  width: 100%;
+  height: 100%; }
+
+.modalOverlay {
+  display: block;
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.65);
+  z-index: 999; }
+
+.modalBox {
+  z-index: 9999;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 620px;
+  max-height: 80%;
+  background: #fff;
+  position: absolute;
+  overflow-y: scroll; }
+  @media only screen and (max-width: 768px) {
+    .modalBox {
+      width: 100%;
+      max-height: 100%;
+      top: 0; } }
+
+.modalContent {
+  position: relative;
+  padding-bottom: 150px; }
+  @media only screen and (max-width: 480px) {
+    .modalContent {
+      padding-bottom: 150px; } }
+  .modalContent .closeModal {
+    background: #9f9f9f;
+    position: absolute;
+    top: 0;
+    right: 0;
+    border: 0;
+    cursor: pointer;
+    outline: none;
+    text-decoration: none; }
+    .modalContent .closeModal span {
+      color: #fff;
+      padding: 14px;
+      display: block;
+      font-size: 15px;
+      line-height: 10px; }
+  .modalContent header {
+    position: relative;
+    background-image: url("img/bgModal.jpg");
+    background-size: cover; }
+    .modalContent header .header-content {
+      padding: 50px 0 30px 30px; }
+      @media only screen and (max-width: 480px) {
+        .modalContent header .header-content {
+          padding: 25px 0 30px 30px; } }
+    .modalContent header h2 {
+      color: #d74b00;
+      text-align: left;
+      font-size: 42px;
+      font-family: "TradeGothicBoldCn";
+      line-height: 32px;
+      text-transform: uppercase;
+      margin-bottom: 8px; }
+    .modalContent header h3 {
+      color: #6d6e71;
+      text-align: left;
+      font-size: 42px;
+      font-family: "TradeGothicBoldCn";
+      line-height: 32px;
+      text-transform: uppercase;
+      margin-bottom: 15px; }
+    .modalContent header p {
+      color: #636267;
+      font-size: 14px;
+      text-align: left;
+      font-family: Arial, sans-serif;
+      opacity: 0.75;
+      margin-bottom: 15px; }
+    .modalContent header ul {
+      margin-bottom: 20px; }
+      .modalContent header ul li {
+        color: #636267;
+        font-size: 13px;
+        text-align: left;
+        font-family: Arial, sans-serif;
+        font-weight: bold; }
+        .modalContent header ul li:first-child {
+          margin-bottom: 10px; }
+        .modalContent header ul li:before {
+          content: "•";
+          color: #d74b00;
+          padding-right: 10px; }
+    .modalContent header span {
+      color: #636267;
+      font-size: 10px;
+      opacity: 0.75; }
+  .modalContent .stepsSection h2 {
+    color: #d74b00;
+    text-align: center;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    margin: 30px; }
+    @media only screen and (max-width: 480px) {
+      .modalContent .stepsSection h2 {
+        margin: 20px 0; } }
+  .modalContent .stepsSection .row:before, .modalContent .stepsSection .row:after {
+    display: table;
+    content: ''; }
+  .modalContent .stepsSection .row:after {
+    clear: both; }
+  .modalContent .stepsSection .col-4 {
+    width: calc(100%/3);
+    box-sizing: border-box;
+    float: left; }
+    @media only screen and (max-width: 480px) {
+      .modalContent .stepsSection .col-4 {
+        width: 100%; } }
+  .modalContent .stepsSection .step-content {
+    padding: 20px 0 60px 15px;
+    max-height: 150px; }
+    .modalContent .stepsSection .step-content span {
+      color: #fff;
+      opacity: .5;
+      font-size: 10px;
+      font-family: Arial, sans-serif;
+      margin-bottom: 20px;
+      display: inline-block; }
+    .modalContent .stepsSection .step-content p {
+      position: relative;
+      color: #fff;
+      font-size: 16px; }
+  .modalContent .stepsSection .step1 {
+    position: relative;
+    background-color: #dd6728; }
+    .modalContent .stepsSection .step1 p {
+      max-width: 140px; }
+    .modalContent .stepsSection .step1:after {
+      content: "1";
+      color: #fff;
+      opacity: .1;
+      font-size: 118px;
+      position: absolute;
+      bottom: -20px;
+      right: 0px; }
+  .modalContent .stepsSection .step2 {
+    background-color: #d74b00;
+    position: relative; }
+    .modalContent .stepsSection .step2 p {
+      max-width: 142px; }
+    .modalContent .stepsSection .step2:after {
+      content: "2";
+      color: #fff;
+      opacity: .1;
+      font-size: 118px;
+      position: absolute;
+      bottom: -20px;
+      right: 0px; }
+  .modalContent .stepsSection .step3 {
+    background-color: #636267;
+    position: relative; }
+    .modalContent .stepsSection .step3 p {
+      max-width: 142px; }
+    .modalContent .stepsSection .step3:after {
+      content: "3";
+      color: #fff;
+      opacity: .1;
+      font-size: 118px;
+      position: absolute;
+      bottom: -20px;
+      right: 0px; }
+  .modalContent .termSection {
+    padding-left: 25px;
+    padding-right: 25px;
+    transition: max-height 0.7s;
+    max-height: 160px;
+    overflow: hidden; }
+    .modalContent .termSection.open {
+      max-height: 1000px;
+      transition: max-height 0.7s; }
+    .modalContent .termSection h2 {
+      color: #d74b00;
+      text-align: left;
+      font-size: 22px;
+      font-family: Arial, sans-serif;
+      margin: 30px 0; }
+      @media only screen and (max-width: 480px) {
+        .modalContent .termSection h2 {
+          margin: 20px 0; } }
+    .modalContent .termSection p {
+      color: #585858;
+      font-size: 13px;
+      font-family: Arial, sans-serif; }
+    .modalContent .termSection ol li {
+      color: #585858;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      list-style: lower-latin;
+      margin-left: 25px;
+      padding-left: 5px; }
+
+.buttonBox {
+  position: absolute;
+  bottom: 50px;
+  width: 70%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-pack: justify;
+  justify-content: space-between; }
+  @media only screen and (max-width: 768px) {
+    .buttonBox {
+      -ms-flex-direction: column;
+      flex-direction: column;
+      -ms-flex-pack: center;
+      justify-content: center;
+      -ms-flex-align: center;
+      align-items: center;
+      bottom: 15px; } }
+
+.btn_accept {
+  font-size: 13px;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  padding: 15px 30px;
+  height: auto;
+  line-height: 10px;
+  max-width: 220px; }
+
+.btn_close {
+  font-size: 13px;
+  text-transform: uppercase;
+  font-family: Arial, sans-serif;
+  padding: 15px 61px;
+  height: auto;
+  line-height: 10px;
+  background: #bbbbbd;
+  max-width: 220px; }
+  @media only screen and (max-width: 768px) {
+    .btn_close {
+      margin-bottom: 10px; } }
+
+.btn_showMore {
+  color: #585858;
+  font-weight: bold;
+  background: none;
+  text-decoration: none;
+  position: absolute;
+  left: 50%;
+  font-family: Arial, sans-serif;
+  transform: translateX(-50%);
+  bottom: 115px;
+  padding: 0 20px;
+  opacity: 1;
+  transition: opacity .4s; }
+  @media only screen and (max-width: 480px) {
+    .btn_showMore {
+      bottom: 120px; } }
+  .btn_showMore:after {
+    content: "+";
+    position: absolute;
+    font-size: 14px;
+    right: 7px;
+    bottom: 0px; }
+  .btn_showMore.btn-hide {
+    opacity: 0;
+    display:none; }
+
+.no-scroll {
+  overflow: hidden !important; }
+
+
+
+/*# sourceMappingURL=main.css.map */

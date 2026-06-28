@@ -1,0 +1,219 @@
+HTML {
+	OVERFLOW: auto; 
+}
+BODY {
+	OVERFLOW: auto; 
+}
+BODY {
+	FONT-SIZE: 11px; COLOR: #000; LINE-HEIGHT: 15px; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+TD {
+	FONT-SIZE: 11px; COLOR: #000; LINE-HEIGHT: 15px; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+TH {
+	FONT-SIZE: 11px; COLOR: #000; LINE-HEIGHT: 15px; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+LI {
+	FONT-SIZE: 11px; COLOR: #000; LINE-HEIGHT: 15px; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+SELECT {
+	FONT-SIZE: 11px; COLOR: #000; LINE-HEIGHT: 15px; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+INPUT {
+	FONT-SIZE: 11px; COLOR: #000; LINE-HEIGHT: 15px; FONT-FAMILY: Verdana, Arial, Helvetica, sans-serif
+}
+BODY {
+	MARGIN: 0px
+}
+TABLE TD {
+	TEXT-ALIGN: left
+}
+TABLE TD.tableAlignRight {
+	TEXT-ALIGN: right
+}
+TABLE TD.tableAlignCenter {
+	TEXT-ALIGN: center
+}
+IMG {
+	BORDER-TOP-STYLE: none; BORDER-RIGHT-STYLE: none; BORDER-LEFT-STYLE: none; BORDER-BOTTOM-STYLE: none
+}
+#Container {
+	WIDTH: 100%; POSITION: relative; HEIGHT: 100%
+}
+.Container2 * {
+	PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px
+}
+.Container2 {
+	MARGIN: 0px auto; OVERFLOW: hidden; WIDTH: 854px; POSITION: relative; HEIGHT: 359px; TEXT-ALIGN: left
+}
+.bgAllIndex {
+	BACKGROUND: url(../images/bgAll_index.jpg) center top
+}
+.bgAllAbout {
+	BACKGROUND: url(../images/bgAll_about.jpg) center top
+}
+.bgAllProducts {
+	BACKGROUND: url(../images/bgAll_products.jpg) center top
+}
+.bgAllClient {
+	BACKGROUND: url(/WEB/images/bgAll_client.jpg) center top
+}
+.bgAllNews {
+	BACKGROUND: url(../images/bgAll_news.jpg) center top
+}
+.bgAllRugged {
+	BACKGROUND: url(../images/bgAll_rugged.jpg) center top
+}
+.bgAllPartner {
+	BACKGROUND: url(../images/bgAll_partner.jpg) center top
+}
+#divHeaderArea {
+	Z-INDEX: 10000; RIGHT: 0px; BACKGROUND: #000000; WIDTH: 50%; POSITION: absolute; TOP: 0px; HEIGHT: 24px; TEXT-ALIGN: left
+}
+#divHeaderAreaHome {
+	Z-INDEX: 10000; RIGHT: 0px; BACKGROUND: #737373; WIDTH: 50%; POSITION: absolute; TOP: 0px; HEIGHT: 24px; TEXT-ALIGN: left
+}
+#divBodyArea {
+	Z-INDEX: 100; BACKGROUND: url(/WEB/images/bgWindow.png) no-repeat center top; MARGIN: 0px auto; WIDTH: 955px; POSITION: relative; TOP: 30px; HEIGHT: 590px
+}
+#divFooterArea {
+	CLEAR: both; Z-INDEX: 10010; BACKGROUND: #000; LEFT: 0px; WIDTH: 100%; BOTTOM: 0px; POSITION: absolute; HEIGHT: 24px; TEXT-ALIGN: left
+}
+.copyright {
+	PADDING-LEFT: 8px; FONT-SIZE: 10px; BACKGROUND: #767676; LEFT: 30%; WIDTH: 395px; COLOR: #ffffff; LINE-HEIGHT: 24px; POSITION: relative; HEIGHT: 24px; TEXT-ALIGN: left
+}
+UL.navTop {
+	PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px; LIST-STYLE-TYPE: none
+}
+UL.navTop LI {
+	FLOAT: left; LINE-HEIGHT: 24px; HEIGHT: 24px
+}
+UL.navTop A:link {
+	PADDING-RIGHT: 10px; PADDING-LEFT: 10px; PADDING-BOTTOM: 0px; COLOR: #fff; PADDING-TOP: 0px; TEXT-DECORATION: none
+}
+UL.navTop A:visited {
+	PADDING-RIGHT: 10px; PADDING-LEFT: 10px; PADDING-BOTTOM: 0px; COLOR: #fff; PADDING-TOP: 0px; TEXT-DECORATION: none
+}
+UL.navTop A:hover {
+	PADDING-RIGHT: 10px; DISPLAY: block; PADDING-LEFT: 10px; BACKGROUND: #e76d00; PADDING-BOTTOM: 0px; COLOR: #fff; PADDING-TOP: 0px; HEIGHT: 24px; TEXT-DECORATION: none; _display: inline-block
+}
+UL.navTop A:active {
+	PADDING-RIGHT: 10px; DISPLAY: block; PADDING-LEFT: 10px; BACKGROUND: #e76d00; PADDING-BOTTOM: 0px; COLOR: #fff; PADDING-TOP: 0px; HEIGHT: 24px; TEXT-DECORATION: none; _display: inline-block
+}
+.iconRow {
+	_margin: 10px 0; _vertical-align: middle
+}
+.logoArea {
+	MARGIN: 0px auto; WIDTH: 760px; HEIGHT: 86px
+}
+.logoArea .logo {
+	BACKGROUND: url(/WEB/images/logo.png) 0px -10px; FLOAT: left; WIDTH: 148px; HEIGHT: 86px
+}
+.logoArea .textTop {
+	BACKGROUND: url(../images/textTop.png) 0px -10px; FLOAT: right; WIDTH: 262px; HEIGHT: 86px
+}
+.navMain {
+	MARGIN: 0px auto 7px; WIDTH: 770px; HEIGHT: 26px
+}
+.navMain UL {
+	PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px; LIST-STYLE-TYPE: none
+}
+.navMain UL LI {
+	FLOAT: left
+}
+.homeImg {
+	MARGIN: 0px auto; WIDTH: 854px; HEIGHT: 359px
+}
+.newsArea {
+	BACKGROUND: url(../images/bgNews.png) center top; MARGIN: 0px auto; WIDTH: 854px; POSITION: relative; HEIGHT: 100px
+}
+.newsArea .news {
+	LEFT: 213px; WIDTH: 315px; POSITION: absolute; TOP: 28px; HEIGHT: 20px; TEXT-ALIGN: left
+}
+.newsArea .knowledge {
+	LEFT: 233px; WIDTH: 295px; POSITION: absolute; TOP: 48px; HEIGHT: 20px; TEXT-ALIGN: left
+}
+.newsArea .newpro {
+	LEFT: 570px; WIDTH: 130px; POSITION: absolute; TOP: 47px; HEIGHT: 20px; TEXT-ALIGN: left
+}
+.newsArea .newproImg {
+	LEFT: 700px; WIDTH: 150px; POSITION: absolute; TOP: 10px; HEIGHT: 90px; TEXT-ALIGN: left
+}
+A:link {
+	TEXT-DECORATION: none
+}
+A:visited {
+	TEXT-DECORATION: none
+}
+A:hover {
+	TEXT-DECORATION: underline
+}
+A:active {
+	TEXT-DECORATION: underline
+}
+A.under:link {
+	TEXT-DECORATION: underline
+}
+A.under:visited {
+	TEXT-DECORATION: underline
+}
+A.under:hover {
+	TEXT-DECORATION: none
+}
+A.under:active {
+	TEXT-DECORATION: none
+}
+.textAll {
+	COLOR: #000000
+}
+.textAlert {
+	COLOR: #ff0000
+}
+.textHighLight {
+	COLOR: #e76d00
+}
+.textStrong {
+	FONT-WEIGHT: bold; FONT-SIZE: 12px
+}
+#divBodyArea TABLE {
+	MARGIN: 0px auto; BORDER-COLLAPSE: collapse
+}
+#divBodyArea {
+	BEHAVIOR: url("scripts/iepngfix_index.htc")
+}
+.logoArea .logo {
+	BEHAVIOR: url("scripts/iepngfix_index.htc")
+}
+.logoArea .textTop {
+	BEHAVIOR: url("scripts/iepngfix_index.htc")
+}
+.newsArea {
+	BEHAVIOR: url("scripts/iepngfix_index.htc")
+}
+.IE6png {
+	BEHAVIOR: url("scripts/iepngfix_index.htc")
+}
+IMG {
+	BEHAVIOR: url("scripts/iepngfix_index.htc")
+}
+#ibanner {
+	WIDTH: 854px; HEIGHT: 359px
+}
+#ibanner_pic {
+	
+}
+#ibanner_pic A {
+	DISPLAY: block; OVERFLOW: hidden; WIDTH: 854px; POSITION: absolute; TOP: 0px; HEIGHT: 359px
+}
+#ibanner_btn {
+	FONT-WEIGHT: 700; Z-INDEX: 9999; RIGHT: 5px; BOTTOM: 5px; FONT-FAMILY: Arial; POSITION: absolute
+}
+#ibanner_btn SPAN {
+	PADDING-RIGHT: 5px; DISPLAY: block; PADDING-LEFT: 5px; BACKGROUND: #000; FLOAT: left; PADDING-BOTTOM: 0px; MARGIN-LEFT: 4px; CURSOR: pointer; PADDING-TOP: 0px
+}
+#ibanner_btn .normal {
+	BORDER-RIGHT: #999 1px solid; BORDER-TOP: #999 1px solid; MARGIN-TOP: 8px; FONT-SIZE: 16px; BORDER-LEFT: #999 1px solid; COLOR: #999; LINE-HEIGHT: 20px; BORDER-BOTTOM: #999 1px solid; HEIGHT: 20px
+}
+#ibanner_btn .current {
+	BORDER-RIGHT: #ff5300 1px solid; BORDER-TOP: #ff5300 1px solid; FONT-SIZE: 28px; BORDER-LEFT: #ff5300 1px solid; COLOR: #ff5300; LINE-HEIGHT: 28px; BORDER-BOTTOM: #ff5300 1px solid; HEIGHT: 28px
+}

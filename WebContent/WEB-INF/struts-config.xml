@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts-config PUBLIC "-//Apache Software Foundation//DTD Struts Configuration 1.1//EN" "http://jakarta.apache.org/struts/dtds/struts-config_1_1.dtd">
+<struts-config>
+	<form-beans>
+		<form-bean name="loginForm" type="MSS.Login.LoginForm" />
+		<form-bean name="m3350ActionForm" type="MSS.M3000.M3300.M3350ActionForm" />
+		<form-bean name="m1200ActionForm" type="MSS.M1000.M1100.M1200ActionForm" />
+		<form-bean name="m8136ActionForm" type="MSS.M8000.M8130.M8136ActionForm" />
+		<form-bean name="M1110ActionForm" type="MSS.M1000.M1100.M1110ActionForm" />
+		<form-bean name="M1112ActionForm" type="MSS.M1000.M1100.M1112ActionForm" />
+		<form-bean name="M1190ActionForm" type="MSS.M1000.M1100.M1190ActionForm" />
+		<form-bean name="M3342ActionForm" type="MSS.M3000.M3300.M3342ActionForm" />
+		<form-bean name="M3345ActionForm" type="MSS.M3000.M3300.M3345ActionForm" />
+		<form-bean name="M3347ActionForm" type="MSS.M3000.M3300.M3347ActionForm" />
+		<form-bean name="m3353ActionForm" type="MSS.M3000.M3350.M3353ActionForm" />
+		<form-bean name="m3750ActionForm" type="MSS.M3000.M3700.M3750ActionForm" />
+		<form-bean name="m6750ActionForm" type="MSS.M6000.M6700.M6750ActionForm" />
+		<form-bean name="uploadActionForm" type="MSS.M7000.UploadActionForm" />
+		<form-bean name="m7476ActionForm" type="MSS.M7000.M7480.M7476WebActionForm" />
+		<form-bean name="m7478ActionForm" type="MSS.M7000.M7480.M7478ActionForm" />
+		<form-bean name="m7490ActionForm" type="MSS.M7000.M7480.M7490ActionForm" />
+		<form-bean name="m8130ActionForm" type="MSS.M8000.M8130.M8130ActionForm" />
+		<form-bean name="m8135ActionForm" type="MSS.M8000.M8130.M8135ActionForm" />
+		<form-bean name="showPNPictureForm" type="MSS.Query.ShowPNPictureForm" />
+		<form-bean name="commonAjaxForm" type="com.mitac.struts.CommonAjaxActionForm" />
+		<!--  gusa web portal -->
+		<form-bean name="m1801SearchSNForm" type="com.getac.gss.web.m1000.m1800.M1801SearchSNActionForm" />
+		<form-bean name="m3340CreateRMAForm" type="com.getac.gss.web.m3000.m3300.M3340CreateRMAActionForm" />
+        <form-bean name="m3342CreateVWRMAForm" type="com.getac.gss.web.m3000.m3300.M3342CreateVWRMAActionForm" />
+        <form-bean name="m3347CreateROWRMAForm" type="com.getac.gss.web.m3000.m3300.M3347CreateROWRMAActionForm" />
+		<form-bean name="m3344CreateAESRMAForm" type="com.getac.gss.web.m3000.m3300.M3344CreateAESRMAActionForm" />
+		<form-bean name="m3210CreatePartsOrderForm" type="com.getac.gss.web.m3000.m3200.M3210CreatePartsOrderActionForm" />
+        <form-bean name="m3260CreateVideoPartsOrderForm" type="com.getac.gss.web.m3000.m3200.M3260CreateVideoPartsOrderActionForm"/>
+
+        <form-bean name="m3230RegisterProductForm" type="com.getac.gss.web.m3000.m3200.M3230RegisterProductActionForm" />
+		<form-bean name="m8138MyRMAsForm" type="com.getac.gss.web.m8000.m8100.M8138MyRMAsActionForm" />
+		<form-bean name="m6755MyQuotesForm" type="com.getac.gss.web.m6000.m6700.M6755MyQuotesActionForm" />
+		<form-bean name="m6760PaySOActionForm" type="com.getac.gss.web.m6000.m6700.M6760PaySOActionForm" />
+        <form-bean name="m6780PayGUKQuoteActionForm" type="com.getac.gss.web.m6000.m6700.M6780PayGUKQuoteActionForm" />
+		<form-bean name="m4340RecordSMPartsUsageForm" type="com.getac.gss.web.m4000.m4300.M4340RecordSMPartsUsageActionForm" />
+		<form-bean name="m1415TechSupportFAQForm" type="com.getac.gss.web.m1000.m1400.M1415TechSupportFAQActionForm" />
+		<form-bean name="m6115ActivatePSSActionForm" type="com.getac.gss.web.m6000.m6100.M6115ActivatePSSActionForm" />
+
+		<!-- kasp -->
+		<form-bean name="biosDriverActionForm" type="com.getac.gss.web.kasp_action.BiosDriverActionForm" />
+		
+		<!--form-bean name="m3240PRSRegisterProductForm" type="com.getac.gss.web.m3000.m3200.M3240PRSRegisterProductActionForm" /-->
+
+        <form-bean name="userCenterActionForm" type="com.getac.gss.web.kasp_action.UserCenterActionForm"/>
+
+        <form-bean name="kaDashboardActionForm" type="com.getac.gss.web.kasp_action.KaDashboardActionForm"/>
+
+		<form-bean name="commonMailPageForm" type="com.getac.gss.web.misc.CommonMailPageForm" />
+		<form-bean name="commonAddressForm" type="com.getac.gss.web.misc.CommonAddressActionForm" />
+		
+		
+	</form-beans>
+	<global-exceptions>
+		<exception
+				type="org.apache.struts.chain.commands.InvalidPathException"
+				key="error.invalid.path"
+				path="/ErrorMsg.jsp"
+				handler="com.mitac.struts.InvalidPathLogHandler" />
+	</global-exceptions>
+	<global-forwards>
+		<forward name="db_error" path="/DB_Error.jsp" />
+		<forward name="errormsg" path="/ErrorMsg.jsp" />
+	</global-forwards>
+
+	<action-mappings>
+		<action name="m3350ActionForm" path="/M3350Action" scope="request"
+			type="MSS.M3000.M3300.M3350Action">
+            <forward name="m3350Success" path="/M3000/M3300/M3350Success.jsp"/>
+            <forward name="m3350" path="/M3000/M3300/M3350.jsp"/>
+            <forward name="m3350_excel" path="/M3000/M3300/M3350_excel.jsp"/>
+		</action>
+		<action name="m8136ActionForm" path="/m8136Action" scope="request"
+			type="MSS.M8000.M8130.M8136Action">
+            <forward name="M8136" path="/M8000/M8130/M8136.jsp"/>
+		</action>
+		<action name="m1200ActionForm" path="/m1200Action" scope="request"
+			type="MSS.M1000.M1100.M1200Action">
+			<forward name="M1200" path="/M1000/M1100/M1200.jsp" />
+		</action>
+		<action name="loginForm" parameter="method" path="/loginAction"
+			scope="request" type="MSS.Login.LoginAction" validate="false">
+			<forward name="index" path="/index.jsp" />
+		</action>
+		<action name="m7478ActionForm" path="/m7478Action" scope="request"
+			type="MSS.M7000.M7480.M7478Action">
+			<forward name="M7478SPQuoteAuthorizeDetail" path="/M7000/M7480/M7478SPQuoteAuthorizeDetail.jsp" />
+			<forward name="M7478SPQuoteAuthorizeList" path="/M7000/M7480/M7478SPQuoteAuthorizeList.jsp" />
+			<forward name="M7478Success" path="/M7000/M7480/M7478Success.jsp" />
+		</action>
+		<action name="m7490ActionForm" path="/m7490Action" scope="request"
+			type="MSS.M7000.M7480.M7490Action">
+			<forward name="M7490" path="/M7000/M7480/M7490.jsp" />
+			<forward name="M7490SPOrderInfo" path="/M7000/M7480/M7490SPOrderInfo.jsp" />
+		</action>
+		<action name="m7476ActionForm" path="/m7476Action" scope="request"
+			type="MSS.M7000.M7480.M7476WebAction">
+			<forward name="M7476" path="/M7000/M7480/M7476.jsp" />
+			<forward name="M7476OrderQty" path="/M7000/M7480/M7476OrderQty.jsp" />
+			<forward name="M7476PNList" path="/M7000/M7480/M7476PNList.jsp" />
+			<forward name="M7476SearchPN" path="/M7000/M7480/M7476SearchPN.jsp" />
+			<forward name="M7476SPQuoteAddr" path="/M7000/M7480/M7476SPQuoteAddr.jsp" />
+			<forward name="M7476SPQuoteList" path="/M7000/M7480/M7476SPQuoteList.jsp" />
+			<forward name="M7476SPQuoteHisList" path="/M7000/M7480/M7476SPQuoteHisList.jsp" />
+			<forward name="M7476Success" path="/M7000/M7480/M7476Success.jsp" />
+			<forward name="M7476SPOrderPnList" path="/M7000/M7480/M7476SPOrderPnList.jsp" />
+			<forward name="M7476NoPricePnList" path="/M7000/M7480/M7476NoPricePnList.jsp" />
+		</action>
+
+		<action name="M3347ActionForm" type="MSS.M3000.M3300.M3347Action"
+			  input="/M3000/M3300/M3347_index.jsp" scope="request"
+			path="/M3347Action">
+			<forward name="index" path="/M3000/M3300/M3347_index.jsp" />
+			<forward name="carServiceIndex" path="/M3000/M3300/M3347_index_car_service.jsp" />
+			<forward name="doaUpgradeIndex" path="/M3000/M3300/M3347_doaUpgrade.jsp" />
+
+			<forward name="apply" path="/M3000/M3300/M3347_rmasubmit.jsp" />
+			<forward name="approved" path="/M3000/M3300/M3347_success.jsp" />
+			<forward name="aesLusApproved" path="/M3000/M3300/M3347AES_LUS_success.jsp" />
+			<forward name="error" path="/M3000/M3300/M3347_error.jsp?type=1" />
+			<forward name="pickupForm" path="/M3000/M3300/M3347_Pickup_Form.jsp" />
+			<forward name="carServiceSuccessed" path="/M3000/M3300/M3347_SUCCESS_CAR_SERVICE.jsp" />
+			<forward name="indexCarServiceSuccessed" path="/M3000/M3300/M3347_INDEX_SUCCESS_CAR_SERVICE.jsp" />
+			<forward name="carServiceNeedApprove"
+				path="/M3000/M3300/M3347_CAR_SERVICE_NEED_APPROVE.jsp" />
+		</action>
+		<action input="/M1000/M1100/M1110.jsp" name="M1110ActionForm"
+			path="/M1110action" scope="request" type="MSS.M1000.M1100.M1110Action"
+			validate="false">
+			<forward name="m1110" path="/M1000/M1100/M1110.jsp" />
+			<forward name="addcompany" path="/M1000/M1100/M1110_success.jsp" />
+			<forward name="m1110ViewOTSRegisteredSN" path="/M1000/M1100/M1110ViewOTSRegisteredSN.jsp" />
+			
+			<forward name="registerSuccessful" path="/M1000/M1100/M1110_success.jsp" />
+			<forward name="addModifyBranch" path="/GUSAWeb/web/pages/M1110AddModifyBranch.jsp" />
+			<forward name="listBranch" path="/GUSAWeb/web/pages/M1110ListBranch.jsp" />
+			<forward name="addModifyUser" path="/GUSAWeb/web/pages/M1110AddModifyUser.jsp" />
+			<forward name="listUser" path="/GUSAWeb/web/pages/M1110ListUsers.jsp" />
+			
+		</action>
+		<action name="M1112ActionForm" path="/M1112action" scope="request"
+			type="MSS.M1000.M1100.M1112Action" validate="false">
+			<forward name="show" path="/M1000/M1100/M1112_help.jsp" />
+			<forward name="send" path="/M1000/M1100/M1112_result.jsp" />
+			<forward name="automail" path="/M1000/M1100/M1112_letter.jsp" />
+			<forward name="resetPassword" path="/M1000/M1100/M1112_resetPassword.jsp" />
+		</action>
+
+
+		<action input="/M1000/M1100/M1190.jsp" name="M1190ActionForm" path="/M1190Action" scope="request" type="MSS.M1000.M1100.M1190Action" validate="false">
+			<forward name="M1190" path="/M1000/M1100/M1190.jsp" />
+			<forward name="M1190UserList" path="/M1000/M1100/M1190UserList.jsp" />
+			<forward name="M1190UserInfo" path="/M1000/M1100/M1190UserInfo.jsp" />
+			<forward name="m1190GUSAUserInfo" path="/M1000/M1100/M1190GUSAUserInfo.jsp" />
+			<forward name="m1190GUSAUserProfile" path="/GUSAWeb/web/pages/M1190GUSAUserProfile.jsp" />
+			<forward name="m1190GUSAUserAddress" path="/GUSAWeb/web/pages/M1190GUSAUserAddress.jsp" />
+		</action>
+
+		<action name="m3750ActionForm" path="/m3750Action" scope="request"
+			type="MSS.M3000.M3700.M3750Action"  >
+			<forward name="m3750query" path="/M3000/M3700/M3750.jsp" />
+			<forward name="m3750Modify" path="/M3000/M3700/M3750Modify.jsp" />
+			<forward name="m3750Success" path="/M3000/M3700/M3750Success.jsp" />
+		</action>
+
+		<action name="m8130ActionForm" path="/m8130SearchAction" scope="request"
+			type="MSS.M8000.M8130.M8130SearchAction"  >
+			<forward name="m8130Search" path="/M8000/M8130/M8130.jsp?functionId=m8130" />
+			<forward name="m8120RMA_Summary" path="/M8000/M8120/M8120_RMA_Summary.jsp" />
+		</action>
+
+
+		<action name="M3342ActionForm" path="/M3342Action" scope="request"
+			type="MSS.M3000.M3300.M3342Action">
+			<forward name="M3342_Window_Callcenter" path="/M3000/M3340/M3342_Window_Callcenter.jsp" />
+			<forward name="M3342Detail" path="/M3000/M3340/M3342Detail.jsp" />
+			<forward name="M3342_Window_info" path="/M3000/M3340/M3342_Window_info.jsp" />
+		</action>
+
+		<action name="m6750ActionForm" path="/m6750Action" scope="request"
+			type="MSS.M6000.M6700.M6750Action">
+			<forward name="M6750" path="/M6000/M6700/M6750.jsp" />
+			<forward name="M6750_enterQuotation" path="/M6000/M6700/M6750_approveMain.jsp" />
+			<forward name="M6750_autoMail" path="/M6000/M6700/M6750_autoMail.jsp" />
+		</action>
+		<action input="/M7000/upload.jsp" name="uploadActionForm" path="/uploadAction"
+			type="MSS.M7000.UploadAction">
+			<forward name="forward" path="/M8000/M8130/M8130_upload_apply.jsp" />
+			<forward name="forward_repair" path="/M8000/M8130/M8130_upload_apply.jsp" />
+			<forward name="forward_apply" path="/M8000/M8130/M8130_upload_apply.jsp" />
+		</action>
+		<action name="m3353ActionForm" path="/m3353Action" scope="request"
+			type="MSS.M3000.M3350.M3353Action">
+			<forward name="M3353" path="/M3000/M3350/M3353.jsp" />
+			<forward name="M3353_success" path="/M3000/M3350/M3353_success.jsp" />
+		</action>
+		<action name="M3345ActionForm" type="MSS.M3000.M3300.M3345Action"
+			scope="request" path="/m3345Action">
+			<forward name="index" path="/M3000/M3300/M3345_index.jsp" />
+			<forward name="m3345success" path="/M3000/M3300/M3345_success.jsp" />
+            <forward name="m3345_help" path="/M3000/M3300/M3345_help.jsp"/>
+			<forward name="error" path="/M3000/M3300/M3347_error.jsp?type=1" />
+		</action>
+		<action name="showPNPictureForm" path="/showPNPictureAction"
+			scope="request" type="MSS.Query.ShowPNPictureAction">
+			<forward name="showPNPic" path="/M7000/M7480/showPNPic.jsp" />
+		</action>
+		<action name="m8135ActionForm" path="/m8135BMWOSRMAInquiryAction"
+			scope="request" type="MSS.M8000.M8130.M8135BMWOSRMAInquiryAction" >
+			<forward name="m8135" path="/M8000/M8130/M8135.jsp" />
+		</action>
+		<action name="commonAjaxForm" path="/commonAjaxAction" scope="request"
+			type="com.mitac.struts.CommonAjaxAction" parameter="method" />
+
+		<action name="m1801SearchSNForm" path="/m1801SearchSNAction"
+			scope="request" type="com.getac.gss.web.m1000.m1800.M1801SearchSNAction" >
+			<forward name="m1801SearchSN" path="/M1000/M1100/M1801SearchSN.jsp" />
+			<forward name="m1801SearchSNWithLogin" path="/GUSAWeb/web/pages/M1801SearchSN.jsp" />
+			<forward name="m1801SearchSNNA" path="/M1000/M1100/M1801SearchSNNA.jsp" />
+			<forward name="m1801SearchVideoSN" path="/GUSAWeb/web/pages/M1801SearchVideoSN.jsp" />
+		</action>
+		
+		<!-- GUSA RMA Web Portal -->
+		<action name="m3340CreateRMAForm" path="/m3340CreateRMAAction"
+			scope="request" type="com.getac.gss.web.m3000.m3300.M3340CreateRMAAction" >
+			<forward name="m3340CreateRMAProduct" path="/GUSAWeb/web/pages/M3340CreateRMAProduct.jsp" />
+			<forward name="m3340CreateRMAAddress" path="/GUSAWeb/web/pages/M3340CreateRMAAddress.jsp" />
+			<forward name="m3340CreateRMAProblem" path="/GUSAWeb/web/pages/M3340CreateRMAProblem.jsp" />
+			<forward name="m3340CreateRMAShipment" path="/GUSAWeb/web/pages/M3340CreateRMAShipment.jsp" />
+			<forward name="m3340CreateRMAConfirmation" path="/GUSAWeb/web/pages/M3340CreateRMAConfirmation.jsp" />
+			<forward name="m3340CreateRMASuccess" path="/GUSAWeb/web/pages/M3340CreateRMASuccess.jsp" />
+            <forward name="m3340CreateBankTransferRMAResult" path="/GUSAWeb/web/pages/M3340CreateBankTransferRMAResult.jsp" />
+			<forward name="m3340CreatePACRMASuccess" path="/GUSAWeb/web/pages/M3340CreatePACRMASuccess.jsp" />
+			<forward name="m3340CreateRMAFailure" path="/GUSAWeb/web/pages/M3340CreateRMAFailure.jsp" />
+			<forward name="m3340CreateRMASuccessMail" path="/M3000/M3300/M3340CreateRMASuccessMail.jsp" />
+			<forward name="m3340CreateQuoteResult" path="/GUSAWeb/web/pages/M3340CreateQuoteResult.jsp" />
+		</action>
+		<action name="m3340CreateRMAForm" path="/m3350CreateAESRMAAction"
+			scope="request" type="com.getac.gss.web.m3000.m3300.M3350CreateAESRMAAction" >
+			<forward name="m3350CreateAESRMAProduct" path="/GUSAWeb/web/pages/M3350CreateAESRMAProduct.jsp" />
+			<forward name="m3350CreateAESRMAAddress" path="/GUSAWeb/web/pages/M3350CreateAESRMAAddress.jsp" />
+			<forward name="m3350CreateAESRMAProblem" path="/GUSAWeb/web/pages/M3350CreateAESRMAProblem.jsp" />
+			<forward name="m3350CreateAESRMAShipment" path="/GUSAWeb/web/pages/M3350CreateAESRMAShipment.jsp" />
+			<forward name="m3350CreateAESRMAConfirmation" path="/GUSAWeb/web/pages/M3350CreateAESRMAConfirmation.jsp" />
+			<forward name="m3350CreateAESRMASuccess" path="/GUSAWeb/web/pages/M3350CreateAESRMASuccess.jsp" />
+			<forward name="aesLusApproved" path="/M3000/M3300/M3347AES_LUS_success.jsp" />
+		</action>
+        <action name="m3342CreateVWRMAForm" path="/m3342CreateVWRMAAction"
+                scope="request" type="com.getac.gss.web.m3000.m3300.M3342CreateVWRMAAction" >
+			<forward name="m3342CreateVWRMAProduct" path="/GUSAWeb/web/pages/m3342/M3342CreateVWRMAProduct.jsp" />
+			<forward name="m3342CreateVWRMAAddress" path="/GUSAWeb/web/pages/m3342/M3342CreateVWRMAAddress.jsp" />
+			<forward name="m3342CreateVWRMAProblem" path="/GUSAWeb/web/pages/m3342/M3342CreateVWRMAProblem.jsp" />
+			<forward name="m3342CreateVWRMAShipment" path="/GUSAWeb/web/pages/m3342/M3342CreateVWRMAShipment.jsp" />
+			<forward name="m3342CreateVWRMAConfirmation" path="/GUSAWeb/web/pages/m3342/M3342CreateVWRMAConfirmation.jsp" />
+			<forward name="m3342CreateVWRMASuccess" path="/GUSAWeb/web/pages/m3342/M3342CreateVWRMASuccess.jsp" />
+
+			<forward name="m3340CreatePACRMASuccess" path="/GUSAWeb/web/pages/M3340CreatePACRMASuccess.jsp" />
+			<forward name="m3340CreateRMAFailure" path="/GUSAWeb/web/pages/M3340CreateRMAFailure.jsp" />
+			<forward name="m3342CreateVWQuoteResult" path="/GUSAWeb/web/pages/m3342/M3342CreateVWQuoteResult.jsp" />
+            <forward name="m3342CreateBankTransferVWRMAResult" path="/GUSAWeb/web/pages/m3342/M3342CreateBankTransferVWRMAResult.jsp" />
+        </action>
+        <action name="m3347CreateROWRMAForm" path="/m3347CreateROWRMAAction"
+                scope="request" type="com.getac.gss.web.m3000.m3300.M3347CreateROWRMAAction" >
+            <forward name="m3347CreateROWRMAProduct" path="/GUSAWeb/web/pages/m3347/M3347CreateROWRMAProduct.jsp" />
+            <forward name="m3347CreateROWRMAAddress" path="/GUSAWeb/web/pages/m3347/M3347CreateROWRMAAddress.jsp" />
+            <forward name="m3347CreateROWRMAProblem" path="/GUSAWeb/web/pages/m3347/M3347CreateROWRMAProblem.jsp" />
+            <forward name="m3347CreateROWRMAShipment" path="/GUSAWeb/web/pages/m3347/M3347CreateROWRMAShipment.jsp" />
+            <forward name="m3347CreateROWRMAConfirmation" path="/GUSAWeb/web/pages/m3347/M3347CreateROWRMAConfirmation.jsp" />
+            <forward name="m3347CreateROWRMASuccess" path="/GUSAWeb/web/pages/m3347/M3347CreateROWRMASuccess.jsp" />
+			<forward name="m3340CreatePACRMASuccess" path="/GUSAWeb/web/pages/M3340CreatePACRMASuccess.jsp" />
+        </action>
+
+		<action name="m3344CreateAESRMAForm" path="/m3344CreateAESRMAAction"
+			scope="request" type="com.getac.gss.web.m3000.m3300.M3344CreateAESRMAAction" >
+			<forward name="m3344CreateAESRMAProduct" path="/GUSAWeb/web/pages/M3344CreateAESRMAProduct.jsp" />
+			<forward name="m3344CreateAESRMAProblem" path="/GUSAWeb/web/pages/M3344CreateAESRMAProblem.jsp" />
+			<forward name="m3344CreateAESRMAAddress" path="/GUSAWeb/web/pages/M3344CreateAESRMAAddress.jsp" />
+			<forward name="m3344CreateAESRMAConfirmation" path="/GUSAWeb/web/pages/M3344CreateAESRMAConfirmation.jsp" />
+			<forward name="m3344CreateAESRMASuccess" path="/GUSAWeb/web/pages/M3344CreateAESRMASuccess.jsp" />
+			<forward name="m3344CreateAESRMASuccessMail" path="/M3000/M3300/M3344CreateAESRMASuccessMail.jsp" />
+		</action>		
+		<action name="m3344CreateAESRMAForm" path="/m3346CreateVideoSwapRMAAction"
+			scope="request" type="com.getac.gss.web.m3000.m3300.M3346CreateVideoSwapRMAAction" >
+			<forward name="m3346CreateVideoSwapRMAProduct" path="/GUSAWeb/web/pages/M3346CreateVideoSwapRMAProduct.jsp" />
+			<forward name="m3346CreateVideoSwapRMAAddress" path="/GUSAWeb/web/pages/M3346CreateVideoSwapRMAAddress.jsp" />
+			<forward name="m3346CreateVideoSwapRMAConfirmation" path="/GUSAWeb/web/pages/M3346CreateVideoSwapRMAConfirmation.jsp" />
+			<forward name="m3346CreateVideoSwapRMASuccess" path="/GUSAWeb/web/pages/M3346CreateVideoSwapRMASuccess.jsp" />
+			<forward name="m3346CreateVideoSwapRMASuccessMail" path="/M3000/M3300/M3346CreateVideoSwapRMASuccessMail.jsp" />
+		</action>		
+		
+		<action name="m3210CreatePartsOrderForm" path="/m3210CreatePartsOrderAction"
+			scope="request" type="com.getac.gss.web.m3000.m3200.M3210CreatePartsOrderAction" >
+			<forward name="m3210CreatePartsOrderItems" path="/GUSAWeb/web/pages/M3210CreatePartsOrderItems.jsp" />
+			<forward name="m3210CreatePartsCart" path="/GUSAWeb/web/pages/M3210CreatePartsCart.jsp" />
+			<forward name="m3210CreatePartsOrderAddress" path="/GUSAWeb/web/pages/M3210CreatePartsOrderAddress.jsp" />
+			<forward name="m3210CreatePartsOrderConfirmation" path="/GUSAWeb/web/pages/M3210CreatePartsOrderConfirmation.jsp" />
+			<forward name="m3210CreatePartsOrderSuccess" path="/GUSAWeb/web/pages/M3210CreatePartsOrderSuccess.jsp" />
+		</action>
+		<action name="m3230RegisterProductForm" path="/m3230RegisterProductAction"
+			scope="request" type="com.getac.gss.web.m3000.m3200.M3230RegisterProductAction" >
+			<forward name="m3230RegisterProduct" path="/GUSAWeb/web/pages/M3230RegisterProduct.jsp" />
+			<forward name="m3230RegisterProductDetail" path="/GUSAWeb/web/pages/M3230RegisterProductDetail.jsp" />
+			
+		</action>
+		<!--action name="m3240PRSRegisterProductForm" path="/m3240PRSRegisterProductAction"
+			scope="request" type="com.getac.gss.web.m3000.m3200.M3240PRSRegisterProductAction" >
+			<forward name="contactStep" path="/GUSAWeb/web/pages/prs/M3240PRSRegisterProductStep1.jsp" />
+			<forward name="contactStepConfirm" path="/GUSAWeb/web/pages/prs/M3240PRSRegisterProductStep1Confirm.jsp" />
+			<forward name="registerSNStep" path="/GUSAWeb/web/pages/prs/M3240PRSRegisterProductStep2.jsp" />
+			<forward name="registerSNStepConfirm" path="/GUSAWeb/web/pages/prs/M3240PRSRegisterProductStep2Confirm.jsp" />
+			<forward name="registerSNSuccess" path="/GUSAWeb/web/pages/prs/M3240PRSRegisterProductStep3.jsp" />
+			<forward name="registerMail" path="/GUSAWeb/web/pages/prs/M3240PRSRegisterMail.jsp" />
+		</action-->
+        <action name="m3260CreateVideoPartsOrderForm" path="/m3260CreateVideoPartsOrderAction" type="com.getac.gss.web.m3000.m3200.M3260CreateVideoPartsOrderAction" scope="request">
+            <forward name="m3260CreateVideoPartsOrderInit" path="/GUSAWeb/web/pages/m3260/M3260CreateVideoPartsOrderInit.jsp"/>
+            <forward name="m3260VideoPartsList" path="/GUSAWeb/web/pages/m3260/M3260CreateVideoPartsList.jsp"/>
+            <forward name="m3260VideoPartsCart" path="/GUSAWeb/web/pages/m3260/M3260CreateVideoPartsCart.jsp"/>
+            <forward name="m3260VideoPartsOrderAdress" path="/GUSAWeb/web/pages/m3260/M3260CreateVideoPartsOrderAdress.jsp"/>
+            <forward name="m3260CreateVideoPartsOrderSuccess" path="/GUSAWeb/web/pages/m3260/M3260CreateVideoPartsOrderSuccess.jsp"/>
+        </action>
+
+		<action name="m8138MyRMAsForm" path="/m8138MyRMAsAction"
+			scope="request" type="com.getac.gss.web.m8000.m8100.M8138MyRMAsAction" >
+			<forward name="m8138MyRMAs" path="/GUSAWeb/web/pages/M8138MyRMAs.jsp" />
+			<forward name="m8138TrackRMALogistics" path="/M8000/M8100/M8138TrackRMALogistics.jsp" />
+		</action>		
+
+		<action name="m6755MyQuotesForm" path="/m6755MyQuotesAction"
+			scope="request" type="com.getac.gss.web.m6000.m6700.M6755MyQuotesAction" >
+			<forward name="m6755MyQuotes" path="/GUSAWeb/web/pages/M6755MyQuotes.jsp" />
+			<forward name="m6755ConfirmQuote" path="/GUSAWeb/web/pages/M6755ConfirmQuote.jsp" />
+			<forward name="m6755ApproveQuoteSuccess" path="/GUSAWeb/web/pages/M6755ApproveQuoteSuccess.jsp" />
+			<forward name="m6755PayFailure" path="/GUSAWeb/web/pages/M6755PayFailure.jsp" />
+		</action>
+		<action name="m6760PaySOActionForm" path="/m6760PaySOAction"
+			scope="request" type="com.getac.gss.web.m6000.m6700.M6760PaySOAction" >
+			<forward name="m6760ReviewOrder" path="/M6000/M6700/M6760ReviewOrder.jsp" />
+			<forward name="m6760ReviewVideoOrder" path="/M6000/M6700/M6760ReviewVideoOrder.jsp" />
+			<forward name="m6760ReviewQuote" path="/M6000/M6700/M6760ReviewQuote.jsp" />
+			<forward name="m6760PaySuccess" path="/M6000/M6700/M6760PaySuccess.jsp" />
+			<forward name="m6760ReviewRequote" path="/M6000/M6700/M6760ReviewRequote.jsp" />
+			<forward name="m6760ReviewDirectShipOrder" path="/M6000/M6700/M6760ReviewDirectShipOrder.jsp" />
+		</action>
+        <action name="m6780PayGUKQuoteActionForm" path="/m6780PayGUKQuoteAction"
+                scope="request" type="com.getac.gss.web.m6000.m6700.M6780PayGUKQuoteAction" >
+            <forward name="m6780ReviewRequote" path="/M6000/M6700/M6780ReviewGUKRequote.jsp" />
+        </action>
+
+		<action name="m4340RecordSMPartsUsageForm" path="/m4340RecordSMPartsUsageAction"
+			scope="request" type="com.getac.gss.web.m4000.m4300.M4340RecordSMPartsUsageAction" >
+			<forward name="m4340RecordSMPartsUsage" path="/GUSAWeb/web/pages/M4340RecordSMPartsUsage.jsp" />
+		</action>
+		<action name="m1415TechSupportFAQForm" path="/m1415TechSupportFAQAction"
+			scope="request" type="com.getac.gss.web.m1000.m1400.M1415TechSupportFAQAction" >
+			<forward name="m1415TechSupportFAQ" path="/GUSAWeb/web/pages/M1415TechSupportFAQ.jsp" />
+		</action>
+		
+		
+		<action name="biosDriverActionForm" path="/biosDriverAction" scope="request"
+			type="com.getac.gss.web.kasp_action.BiosDriverAction" parameter="method">
+            <forward name="biosDriverPage" path="/GUSAWeb/web/kasp_pages/download.jsp"/>
+		</action>
+		
+		<action name="userCenterActionForm" path="/userCenterAction" scope="request" type="com.getac.gss.web.kasp_action.UserCenterAction">
+            <forward name="myProfile" path="/GUSAWeb/web/kasp_pages/my-profile.jsp"/>
+		</action>	
+		
+		<action name="m6115ActivatePSSActionForm" path="/activatePSS" scope="request" type="com.getac.gss.web.m6000.m6100.M6115ActivatePSSAction">
+			<forward name="m6115LayoutSearchSerialNumber" path="/GUSAWeb/web/pages/M6115ActivatePromotionCodeProduct.jsp" />
+            <forward name="m6115LayoutUpload" path="/GUSAWeb/web/pages/M6115ActivatePromotionCodeUpload.jsp" />
+			<forward name="m6115ActivatePromotionCode" path="/GUSAWeb/web/pages/M6115ActivatePromotionCode.jsp" />
+			<forward name="m6115ActivatePromotionCodeSuccess" path="/GUSAWeb/web/pages/M6115ActivatePromotionSuccess.jsp" />
+			<forward name="m6115LayoutUploadResult" path="/GUSAWeb/web/pages/M6115ActivatePromotionUploadResult.jsp" />
+		</action>
+		
+		<action name="kaDashboardActionForm" path="/kaDashboardAction" scope="request" type="com.getac.gss.web.kasp_action.KaDashboardAction">
+            <forward name="kaDashboardSrPage" path="/GUSAWeb/web/kasp_pages/dashboard02.jsp"/>
+            <forward name="kaDashboardPdPage" path="/GUSAWeb/web/kasp_pages/dashboard03.jsp"/>
+            <forward name="kaDashboardPssPage" path="/GUSAWeb/web/kasp_pages/dashboard04.jsp"/>
+            <forward name="kaDashboardOverview" path="/GUSAWeb/web/kasp_pages/dashboardOverview.jsp"/>
+            <forward name="gusaDashboard" path="/GUSAWeb/web/pages/GUSADashboardOverview.jsp"/>
+		</action>
+		<action name="commonMailPageForm" path="/commonMailPageAction" scope="request" type="com.getac.gss.web.misc.CommonMailPageAction">
+		</action>			
+		<action name="commonAddressForm" path="/commonAddressAction" scope="request" type="com.getac.gss.web.misc.CommonAddressAction" >
+			<forward name="commonAddress" path="/GUSAWeb/web/pages/misc/AddressTemplate.jsp" />
+		</action>
+	</action-mappings>
+	<message-resources parameter="MSS.ApplicationResources" />
+	<!-- plug-in className="org.apache.struts.validator.ValidatorPlugIn">
+		<set-property property="pathnames"
+			value="/WEB-INF/validator-rules.xml,/WEB-INF/validation.xml" />
+	</plug-in -->
+
+</struts-config>

@@ -1,0 +1,2719 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://esep.getac.com.tw/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://esep.getac.com.tw/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://esep.getac.com.tw/">
+      <s:element name="GetacWebServiceVersion">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetacWebServiceVersionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetacWebServiceVersionResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticDeviceCNT">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticDeviceCNTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDiagnosticDeviceCNTResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticDeviceLDT">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticDeviceLDTResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDiagnosticDeviceLDTResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticDeviceList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticDeviceListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDiagnosticDeviceListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveDiagnosticDevice">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProductName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SMBIOSData" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AssetTag" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BIOS_Ver" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="KBC_Ver" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_Ver" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OperationTime" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveDiagnosticDeviceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SaveDiagnosticDeviceResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveDiagnosticDetailInFormation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticDesc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticValue" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticResult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticAbnormalImgURL" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticUpdateTime" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveDiagnosticDetailInFormationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SaveDiagnosticDetailInFormationResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveDiagnosticDriverDetailInFormation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticDesc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticValue" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticResult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticAbnormalImgURL" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticDriverHWID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticDriverDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticUpdateTime" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveDiagnosticDriverDetailInFormationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SaveDiagnosticDriverDetailInFormationResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateDiagnosticERRCount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DiagnosticID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SYSERR_CNT" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BATTERR_CNT" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDERR_CNT" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="APPERR_CNT" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverERR_CNT" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateDiagnosticERRCountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateDiagnosticERRCountResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticLastDeviceRecordID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticLastDeviceRecordIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDiagnosticLastDeviceRecordIDResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticFailAbnormalImg">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FeatureID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FeatureDesc" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticFailAbnormalImgResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDiagnosticFailAbnormalImgResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticBoolean">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FeatureID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FeatureDesc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticBooleanResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetDiagnosticBooleanResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProjectDiagnosticResult">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProjectCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FeatureID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FeatureDesc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProjectDiagnosticResultResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProjectDiagnosticResultResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProjectDiagnosticBoolean">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProjectCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FeatureID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FeatureDesc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProjectDiagnosticBooleanResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetProjectDiagnosticBooleanResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticResult">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="FeatureID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="FeatureDesc" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Value" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDiagnosticResultResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDiagnosticResultResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDeviceSNInformation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDeviceSNInformationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDeviceSNInformationResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNewBIOSECList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProductCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OSID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetNewBIOSECListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetNewBIOSECListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetBIOSECList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProductCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+	  
+      <s:element name="GetBIOSECListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetBIOSECListResult">
+              <s:complexType>
+				<s:sequence>
+					<s:any />
+				</s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDowngardeBIOSList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="serialnumber" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDowngardeBIOSListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDowngardeBIOSListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUpgradeAppList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProductCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OSABB" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BIOSVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="KBCVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUpgradeAppListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUpgradeAppListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppDetailInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AppCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppDetailInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppDetailInfoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUpgradeDriverList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProjectKey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProductCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OSABB" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BIOSVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="KBCVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUpgradeDriverListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUpgradeDriverListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUpgradeDriverListWithOutBIOSKBC">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProductCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OSABB" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUpgradeDriverListWithOutBIOSKBCResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUpgradeDriverListWithOutBIOSKBCResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveToIEMIMEIDDairlyReport">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="_SDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="_EDate" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="TotalCNT" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="IMEI_CNT" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="MEID_CNT" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="NoUpload_CNT" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Error_CNT" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="FolderName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveToIEMIMEIDDairlyReportResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SaveToIEMIMEIDDairlyReportResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetESEPClientLatestVer">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetESEPClientLatestVerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetESEPClientLatestVerResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppLatestVerDataSet">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AppName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAppLatestVerDataSetResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAppLatestVerDataSetResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetESEPClientInfoDetail">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetESEPClientInfoDetailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetESEPClientInfoDetailResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDriverGroupList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetDriverGroupListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDriverGroupListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddDriverClass">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ClassName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Description" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddDriverClassResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddDriverClassResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddDriverFromCD">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DriverGroupName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverClassName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverController" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverVersion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverHWID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverDownlink" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverInstallParmeter" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverSTDLink" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverLocalZipPath" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="DriverDesc" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddDriverFromCDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddDriverFromCDResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProductImgURL">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ProjectCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetProductImgURLResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetProductImgURLResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveClientDriverDownloadLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BIOSVersion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="KBCVersion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OSVerion" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OperationTime" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BehaviorType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="BehaivorDESC" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveClientDriverDownloadLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveClientDriverDownloadLogResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveHDIInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ProjectID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_Description" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_AWSName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Size" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveHDIInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveHDIInfoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveHDIInfo_Region">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ProjectID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_Description" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_AWSName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Size" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AWS_Region" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveHDIInfo_RegionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveHDIInfo_RegionResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveHDIInfo_PROTYPE_Region">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ProjectID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_Description" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_AWSName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Size" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AWS_Region" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProjectCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Type" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReleaseNote" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveHDIInfo_PROTYPE_RegionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveHDIInfo_PROTYPE_RegionResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveHDIInfo_PROTYPE_Region_PartNumber">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ProjectID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_Description" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_AWSName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Size" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AWS_Region" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProjectCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Type" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PartNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Creator" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReleaseNote" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveHDIInfo_PROTYPE_Region_PartNumberResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveHDIInfo_PROTYPE_Region_PartNumberResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHDIList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GroupID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHDIListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHDIListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHDIListbyCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHDIListbyCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHDIListbyCustomerResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHDIInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHDIInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHDIInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHDI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHDIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateHDIResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHDI_UploadStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UploadStatus" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHDI_UploadStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateHDI_UploadStatusResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHDI_Data">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_Description" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PartNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ReleaseNote" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDIType" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ProjectID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Creator" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHDI_DataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateHDI_DataResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHDI_UploadSpeed">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UploadSpeed" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateHDI_UploadSpeedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateHDI_UploadSpeedResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteHDI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Creator" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteHDIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteHDIResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveBIOSKBCUpdateLog">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SerialNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ProjectCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OSVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="OPT" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PreviousBIOSVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateBIOSVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PreviousKBCVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateKBCVer" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateReason" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveBIOSKBCUpdateLogResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SaveBIOSKBCUpdateLogResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetCustomerListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomerListResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerificationGetacADAccount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetacADAccount" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="GetacADPassword" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerificationGetacADAccountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="VerificationGetacADAccountResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerificationAccountCouldbeUploadFunction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetacADAccount" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerificationAccountCouldbeUploadFunctionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="VerificationAccountCouldbeUploadFunctionResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerificationAccountCouldbeSyncAWSHDIFunction">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetacADAccount" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerificationAccountCouldbeSyncAWSHDIFunctionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="VerificationAccountCouldbeSyncAWSHDIFunctionResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateANewCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserAccount" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="PassWord" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EMail" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MobilePhone" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Authorization" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="LoginCount" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Creator" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateANewCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CreateANewCustomerResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddHDIFiletoCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddHDIFiletoCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddHDIFiletoCustomerResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveHDIFiletoCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HDI_ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserAccount" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemoveHDIFiletoCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="RemoveHDIFiletoCustomerResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsGetacAdCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserAccount" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="sGetacAccount" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsGetacAdCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IsGetacAdCustomerResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCustomerAccount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerAccount" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Creator" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCustomerAccountResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="Return_Data">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ReturnField" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SqlStr" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Return_DataResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Return_DataResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SyncServerAWSApproved">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sMacAddr" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AppVer" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SyncServerAWSApprovedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SyncServerAWSApprovedResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SyncServerAWSUsage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sMacAddr" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SyncServerAWSUsageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SyncServerAWSUsageResult" type="s:unsignedLong" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateSyncServerAWSUsage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sMacAddr" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="uiUsage" type="s:unsignedLong" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateSyncServerAWSUsageResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetGetacBIOSECDriverList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetGetacBIOSECDriverListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetGetacBIOSECDriverListResult">
+              <s:complexType>
+                <s:sequence>
+					<s:element name="diffgram">
+						<s:complexType>
+							<s:sequence>
+							  <s:element name="NewDataSet">
+					  <s:complexType>
+						 <s:choice minOccurs="0" maxOccurs="unbounded">
+							<s:element name="esep_getacwebdriver_list_tab">
+							   <s:complexType>
+								  <s:sequence>
+									 <s:element name="ID" type="s:int" minOccurs="0"/>
+									 <s:element name="FILEDATE" type="s:dateTime" minOccurs="0"/>
+									 <s:element name="FILEID" type="s:string" minOccurs="0"/>
+									 <s:element name="FILENAME" type="s:string" minOccurs="0"/>
+									 <s:element name="DESCRIPTION" type="s:string" minOccurs="0"/>
+									 <s:element name="FILECOMMENT" type="s:string" minOccurs="0"/>
+									 <s:element name="FILETYPE" type="s:string" minOccurs="0"/>
+									 <s:element name="FILESIZE" type="s:long" minOccurs="0"/>
+									 <s:element name="CREATOR" type="s:string" minOccurs="0"/>
+									 <s:element name="CREATETIME" type="s:dateTime" minOccurs="0"/>
+									 <s:element name="EDITOR" type="s:string" minOccurs="0"/>
+									 <s:element name="LASTUPDATETIME" type="s:dateTime" minOccurs="0"/>
+									 <s:element name="HIT" type="s:int" minOccurs="0"/>
+									 <s:element name="FOLDERID" type="s:string" minOccurs="0"/>
+									 <s:element name="RELATIVEFILEID" type="s:string" minOccurs="0"/>
+									 <s:element name="FILEPATH" type="s:string" minOccurs="0"/>
+									 <s:element name="NEEDHITTERINFO" type="s:string" minOccurs="0"/>
+									 <s:element name="REFPN" type="s:string" minOccurs="0"/>
+									 <s:element name="PNVER" type="s:string" minOccurs="0"/>
+									 <s:element name="FILEGROUPID" type="s:string" minOccurs="0"/>
+									 <s:element name="FILECATEID" type="s:string" minOccurs="0"/>
+									 <s:element name="FILECATENAME" type="s:string" minOccurs="0"/>
+									 <s:element name="PRODUCTCATEGORYID" type="s:string" minOccurs="0"/>
+									 <s:element name="PRODUCTCATEORYNAME" type="s:string" minOccurs="0"/>
+									 <s:element name="PRJID" type="s:string" minOccurs="0"/>
+									 <s:element name="PRODUCTTYPENAME" type="s:string" minOccurs="0"/>
+									 <s:element name="PRODUCTTYPEID" type="s:string" minOccurs="0"/>
+									 <s:element name="UploadAmazon" type="s:string" minOccurs="0"/>
+									 <s:element name="AmazonFileName" type="s:string" minOccurs="0"/>
+									 <s:element name="UpdateTime" type="s:dateTime" minOccurs="0"/>
+								  </s:sequence>
+							   </s:complexType>
+							</s:element>
+						 </s:choice>
+					  </s:complexType>
+				   </s:element>
+							</s:sequence>
+						</s:complexType>
+					</s:element>                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetacWebServiceVersionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetacWebServiceVersion" />
+  </wsdl:message>
+  <wsdl:message name="GetacWebServiceVersionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetacWebServiceVersionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticDeviceCNTSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticDeviceCNT" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticDeviceCNTSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticDeviceCNTResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticDeviceLDTSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticDeviceLDT" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticDeviceLDTSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticDeviceLDTResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticDeviceListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticDeviceList" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticDeviceListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticDeviceListResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveDiagnosticDeviceSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveDiagnosticDevice" />
+  </wsdl:message>
+  <wsdl:message name="SaveDiagnosticDeviceSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveDiagnosticDeviceResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveDiagnosticDetailInFormationSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveDiagnosticDetailInFormation" />
+  </wsdl:message>
+  <wsdl:message name="SaveDiagnosticDetailInFormationSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveDiagnosticDetailInFormationResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveDiagnosticDriverDetailInFormationSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveDiagnosticDriverDetailInFormation" />
+  </wsdl:message>
+  <wsdl:message name="SaveDiagnosticDriverDetailInFormationSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveDiagnosticDriverDetailInFormationResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDiagnosticERRCountSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateDiagnosticERRCount" />
+  </wsdl:message>
+  <wsdl:message name="UpdateDiagnosticERRCountSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateDiagnosticERRCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticLastDeviceRecordIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticLastDeviceRecordID" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticLastDeviceRecordIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticLastDeviceRecordIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticFailAbnormalImgSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticFailAbnormalImg" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticFailAbnormalImgSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticFailAbnormalImgResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticBooleanSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticBooleanSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticBooleanResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectDiagnosticResultSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProjectDiagnosticResult" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectDiagnosticResultSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProjectDiagnosticResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectDiagnosticBooleanSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProjectDiagnosticBoolean" />
+  </wsdl:message>
+  <wsdl:message name="GetProjectDiagnosticBooleanSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProjectDiagnosticBooleanResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticResultSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticResult" />
+  </wsdl:message>
+  <wsdl:message name="GetDiagnosticResultSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDiagnosticResultResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDeviceSNInformationSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDeviceSNInformation" />
+  </wsdl:message>
+  <wsdl:message name="GetDeviceSNInformationSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDeviceSNInformationResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetNewBIOSECListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetNewBIOSECList" />
+  </wsdl:message>
+  <wsdl:message name="GetNewBIOSECListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetNewBIOSECListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetBIOSECListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetBIOSECList" />
+  </wsdl:message>
+  <wsdl:message name="GetBIOSECListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetBIOSECListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDowngardeBIOSListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDowngardeBIOSList" />
+  </wsdl:message>
+  <wsdl:message name="GetDowngardeBIOSListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDowngardeBIOSListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUpgradeAppListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUpgradeAppList" />
+  </wsdl:message>
+  <wsdl:message name="GetUpgradeAppListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUpgradeAppListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppDetailInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppDetailInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetAppDetailInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppDetailInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUpgradeDriverListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUpgradeDriverList" />
+  </wsdl:message>
+  <wsdl:message name="GetUpgradeDriverListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUpgradeDriverListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUpgradeDriverListWithOutBIOSKBCSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUpgradeDriverListWithOutBIOSKBC" />
+  </wsdl:message>
+  <wsdl:message name="GetUpgradeDriverListWithOutBIOSKBCSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUpgradeDriverListWithOutBIOSKBCResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveToIEMIMEIDDairlyReportSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveToIEMIMEIDDairlyReport" />
+  </wsdl:message>
+  <wsdl:message name="SaveToIEMIMEIDDairlyReportSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveToIEMIMEIDDairlyReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetESEPClientLatestVerSoapIn">
+    <wsdl:part name="parameters" element="tns:GetESEPClientLatestVer" />
+  </wsdl:message>
+  <wsdl:message name="GetESEPClientLatestVerSoapOut">
+    <wsdl:part name="parameters" element="tns:GetESEPClientLatestVerResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAppLatestVerDataSetSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAppLatestVerDataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetAppLatestVerDataSetSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAppLatestVerDataSetResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetESEPClientInfoDetailSoapIn">
+    <wsdl:part name="parameters" element="tns:GetESEPClientInfoDetail" />
+  </wsdl:message>
+  <wsdl:message name="GetESEPClientInfoDetailSoapOut">
+    <wsdl:part name="parameters" element="tns:GetESEPClientInfoDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDriverGroupListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDriverGroupList" />
+  </wsdl:message>
+  <wsdl:message name="GetDriverGroupListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDriverGroupListResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddDriverClassSoapIn">
+    <wsdl:part name="parameters" element="tns:AddDriverClass" />
+  </wsdl:message>
+  <wsdl:message name="AddDriverClassSoapOut">
+    <wsdl:part name="parameters" element="tns:AddDriverClassResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddDriverFromCDSoapIn">
+    <wsdl:part name="parameters" element="tns:AddDriverFromCD" />
+  </wsdl:message>
+  <wsdl:message name="AddDriverFromCDSoapOut">
+    <wsdl:part name="parameters" element="tns:AddDriverFromCDResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProductImgURLSoapIn">
+    <wsdl:part name="parameters" element="tns:GetProductImgURL" />
+  </wsdl:message>
+  <wsdl:message name="GetProductImgURLSoapOut">
+    <wsdl:part name="parameters" element="tns:GetProductImgURLResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveClientDriverDownloadLogSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveClientDriverDownloadLog" />
+  </wsdl:message>
+  <wsdl:message name="SaveClientDriverDownloadLogSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveClientDriverDownloadLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveHDIInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveHDIInfo" />
+  </wsdl:message>
+  <wsdl:message name="SaveHDIInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveHDIInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveHDIInfo_RegionSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveHDIInfo_Region" />
+  </wsdl:message>
+  <wsdl:message name="SaveHDIInfo_RegionSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveHDIInfo_RegionResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveHDIInfo_PROTYPE_RegionSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveHDIInfo_PROTYPE_Region" />
+  </wsdl:message>
+  <wsdl:message name="SaveHDIInfo_PROTYPE_RegionSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveHDIInfo_PROTYPE_RegionResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveHDIInfo_PROTYPE_Region_PartNumberSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveHDIInfo_PROTYPE_Region_PartNumber" />
+  </wsdl:message>
+  <wsdl:message name="SaveHDIInfo_PROTYPE_Region_PartNumberSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveHDIInfo_PROTYPE_Region_PartNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHDIListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHDIList" />
+  </wsdl:message>
+  <wsdl:message name="GetHDIListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHDIListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHDIListbyCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHDIListbyCustomer" />
+  </wsdl:message>
+  <wsdl:message name="GetHDIListbyCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHDIListbyCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHDIInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHDIInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetHDIInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHDIInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHDISoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateHDI" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHDISoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateHDIResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHDI_UploadStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateHDI_UploadStatus" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHDI_UploadStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateHDI_UploadStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHDI_DataSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateHDI_Data" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHDI_DataSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateHDI_DataResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHDI_UploadSpeedSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateHDI_UploadSpeed" />
+  </wsdl:message>
+  <wsdl:message name="UpdateHDI_UploadSpeedSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateHDI_UploadSpeedResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteHDISoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteHDI" />
+  </wsdl:message>
+  <wsdl:message name="DeleteHDISoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteHDIResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveBIOSKBCUpdateLogSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveBIOSKBCUpdateLog" />
+  </wsdl:message>
+  <wsdl:message name="SaveBIOSKBCUpdateLogSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveBIOSKBCUpdateLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerList" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerListResponse" />
+  </wsdl:message>
+  <wsdl:message name="VerificationGetacADAccountSoapIn">
+    <wsdl:part name="parameters" element="tns:VerificationGetacADAccount" />
+  </wsdl:message>
+  <wsdl:message name="VerificationGetacADAccountSoapOut">
+    <wsdl:part name="parameters" element="tns:VerificationGetacADAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="VerificationAccountCouldbeUploadFunctionSoapIn">
+    <wsdl:part name="parameters" element="tns:VerificationAccountCouldbeUploadFunction" />
+  </wsdl:message>
+  <wsdl:message name="VerificationAccountCouldbeUploadFunctionSoapOut">
+    <wsdl:part name="parameters" element="tns:VerificationAccountCouldbeUploadFunctionResponse" />
+  </wsdl:message>
+  <wsdl:message name="VerificationAccountCouldbeSyncAWSHDIFunctionSoapIn">
+    <wsdl:part name="parameters" element="tns:VerificationAccountCouldbeSyncAWSHDIFunction" />
+  </wsdl:message>
+  <wsdl:message name="VerificationAccountCouldbeSyncAWSHDIFunctionSoapOut">
+    <wsdl:part name="parameters" element="tns:VerificationAccountCouldbeSyncAWSHDIFunctionResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateANewCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateANewCustomer" />
+  </wsdl:message>
+  <wsdl:message name="CreateANewCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateANewCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddHDIFiletoCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:AddHDIFiletoCustomer" />
+  </wsdl:message>
+  <wsdl:message name="AddHDIFiletoCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:AddHDIFiletoCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="RemoveHDIFiletoCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:RemoveHDIFiletoCustomer" />
+  </wsdl:message>
+  <wsdl:message name="RemoveHDIFiletoCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:RemoveHDIFiletoCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsGetacAdCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:IsGetacAdCustomer" />
+  </wsdl:message>
+  <wsdl:message name="IsGetacAdCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:IsGetacAdCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCustomerAccountSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteCustomerAccount" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCustomerAccountSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteCustomerAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="Return_DataSoapIn">
+    <wsdl:part name="parameters" element="tns:Return_Data" />
+  </wsdl:message>
+  <wsdl:message name="Return_DataSoapOut">
+    <wsdl:part name="parameters" element="tns:Return_DataResponse" />
+  </wsdl:message>
+  <wsdl:message name="SyncServerAWSApprovedSoapIn">
+    <wsdl:part name="parameters" element="tns:SyncServerAWSApproved" />
+  </wsdl:message>
+  <wsdl:message name="SyncServerAWSApprovedSoapOut">
+    <wsdl:part name="parameters" element="tns:SyncServerAWSApprovedResponse" />
+  </wsdl:message>
+  <wsdl:message name="SyncServerAWSUsageSoapIn">
+    <wsdl:part name="parameters" element="tns:SyncServerAWSUsage" />
+  </wsdl:message>
+  <wsdl:message name="SyncServerAWSUsageSoapOut">
+    <wsdl:part name="parameters" element="tns:SyncServerAWSUsageResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateSyncServerAWSUsageSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateSyncServerAWSUsage" />
+  </wsdl:message>
+  <wsdl:message name="UpdateSyncServerAWSUsageSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateSyncServerAWSUsageResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetGetacBIOSECDriverListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetGetacBIOSECDriverList" />
+  </wsdl:message>
+  <wsdl:message name="GetGetacBIOSECDriverListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetGetacBIOSECDriverListResponse" />
+  </wsdl:message>
+  <wsdl:portType name="Service1Soap">
+    <wsdl:operation name="GetacWebServiceVersion">
+      <wsdl:input message="tns:GetacWebServiceVersionSoapIn" />
+      <wsdl:output message="tns:GetacWebServiceVersionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticDeviceCNT">
+      <wsdl:input message="tns:GetDiagnosticDeviceCNTSoapIn" />
+      <wsdl:output message="tns:GetDiagnosticDeviceCNTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticDeviceLDT">
+      <wsdl:input message="tns:GetDiagnosticDeviceLDTSoapIn" />
+      <wsdl:output message="tns:GetDiagnosticDeviceLDTSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticDeviceList">
+      <wsdl:input message="tns:GetDiagnosticDeviceListSoapIn" />
+      <wsdl:output message="tns:GetDiagnosticDeviceListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveDiagnosticDevice">
+      <wsdl:input message="tns:SaveDiagnosticDeviceSoapIn" />
+      <wsdl:output message="tns:SaveDiagnosticDeviceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveDiagnosticDetailInFormation">
+      <wsdl:input message="tns:SaveDiagnosticDetailInFormationSoapIn" />
+      <wsdl:output message="tns:SaveDiagnosticDetailInFormationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveDiagnosticDriverDetailInFormation">
+      <wsdl:input message="tns:SaveDiagnosticDriverDetailInFormationSoapIn" />
+      <wsdl:output message="tns:SaveDiagnosticDriverDetailInFormationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiagnosticERRCount">
+      <wsdl:input message="tns:UpdateDiagnosticERRCountSoapIn" />
+      <wsdl:output message="tns:UpdateDiagnosticERRCountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticLastDeviceRecordID">
+      <wsdl:input message="tns:GetDiagnosticLastDeviceRecordIDSoapIn" />
+      <wsdl:output message="tns:GetDiagnosticLastDeviceRecordIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticFailAbnormalImg">
+      <wsdl:input message="tns:GetDiagnosticFailAbnormalImgSoapIn" />
+      <wsdl:output message="tns:GetDiagnosticFailAbnormalImgSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticBoolean">
+      <wsdl:input message="tns:GetDiagnosticBooleanSoapIn" />
+      <wsdl:output message="tns:GetDiagnosticBooleanSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectDiagnosticResult">
+      <wsdl:input message="tns:GetProjectDiagnosticResultSoapIn" />
+      <wsdl:output message="tns:GetProjectDiagnosticResultSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectDiagnosticBoolean">
+      <wsdl:input message="tns:GetProjectDiagnosticBooleanSoapIn" />
+      <wsdl:output message="tns:GetProjectDiagnosticBooleanSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticResult">
+      <wsdl:input message="tns:GetDiagnosticResultSoapIn" />
+      <wsdl:output message="tns:GetDiagnosticResultSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDeviceSNInformation">
+      <wsdl:input message="tns:GetDeviceSNInformationSoapIn" />
+      <wsdl:output message="tns:GetDeviceSNInformationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNewBIOSECList">
+      <wsdl:input message="tns:GetNewBIOSECListSoapIn" />
+      <wsdl:output message="tns:GetNewBIOSECListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBIOSECList">
+      <wsdl:input message="tns:GetBIOSECListSoapIn" />
+      <wsdl:output message="tns:GetBIOSECListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDowngardeBIOSList">
+      <wsdl:input message="tns:GetDowngardeBIOSListSoapIn" />
+      <wsdl:output message="tns:GetDowngardeBIOSListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUpgradeAppList">
+      <wsdl:input message="tns:GetUpgradeAppListSoapIn" />
+      <wsdl:output message="tns:GetUpgradeAppListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppDetailInfo">
+      <wsdl:input message="tns:GetAppDetailInfoSoapIn" />
+      <wsdl:output message="tns:GetAppDetailInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUpgradeDriverList">
+      <wsdl:input message="tns:GetUpgradeDriverListSoapIn" />
+      <wsdl:output message="tns:GetUpgradeDriverListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUpgradeDriverListWithOutBIOSKBC">
+      <wsdl:input message="tns:GetUpgradeDriverListWithOutBIOSKBCSoapIn" />
+      <wsdl:output message="tns:GetUpgradeDriverListWithOutBIOSKBCSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveToIEMIMEIDDairlyReport">
+      <wsdl:input message="tns:SaveToIEMIMEIDDairlyReportSoapIn" />
+      <wsdl:output message="tns:SaveToIEMIMEIDDairlyReportSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetESEPClientLatestVer">
+      <wsdl:input message="tns:GetESEPClientLatestVerSoapIn" />
+      <wsdl:output message="tns:GetESEPClientLatestVerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAppLatestVerDataSet">
+      <wsdl:input message="tns:GetAppLatestVerDataSetSoapIn" />
+      <wsdl:output message="tns:GetAppLatestVerDataSetSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetESEPClientInfoDetail">
+      <wsdl:input message="tns:GetESEPClientInfoDetailSoapIn" />
+      <wsdl:output message="tns:GetESEPClientInfoDetailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDriverGroupList">
+      <wsdl:input message="tns:GetDriverGroupListSoapIn" />
+      <wsdl:output message="tns:GetDriverGroupListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddDriverClass">
+      <wsdl:input message="tns:AddDriverClassSoapIn" />
+      <wsdl:output message="tns:AddDriverClassSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddDriverFromCD">
+      <wsdl:input message="tns:AddDriverFromCDSoapIn" />
+      <wsdl:output message="tns:AddDriverFromCDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetProductImgURL">
+      <wsdl:input message="tns:GetProductImgURLSoapIn" />
+      <wsdl:output message="tns:GetProductImgURLSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveClientDriverDownloadLog">
+      <wsdl:input message="tns:SaveClientDriverDownloadLogSoapIn" />
+      <wsdl:output message="tns:SaveClientDriverDownloadLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo">
+      <wsdl:input message="tns:SaveHDIInfoSoapIn" />
+      <wsdl:output message="tns:SaveHDIInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo_Region">
+      <wsdl:input message="tns:SaveHDIInfo_RegionSoapIn" />
+      <wsdl:output message="tns:SaveHDIInfo_RegionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo_PROTYPE_Region">
+      <wsdl:input message="tns:SaveHDIInfo_PROTYPE_RegionSoapIn" />
+      <wsdl:output message="tns:SaveHDIInfo_PROTYPE_RegionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo_PROTYPE_Region_PartNumber">
+      <wsdl:input message="tns:SaveHDIInfo_PROTYPE_Region_PartNumberSoapIn" />
+      <wsdl:output message="tns:SaveHDIInfo_PROTYPE_Region_PartNumberSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHDIList">
+      <wsdl:input message="tns:GetHDIListSoapIn" />
+      <wsdl:output message="tns:GetHDIListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHDIListbyCustomer">
+      <wsdl:input message="tns:GetHDIListbyCustomerSoapIn" />
+      <wsdl:output message="tns:GetHDIListbyCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHDIInfo">
+      <wsdl:input message="tns:GetHDIInfoSoapIn" />
+      <wsdl:output message="tns:GetHDIInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI">
+      <wsdl:input message="tns:UpdateHDISoapIn" />
+      <wsdl:output message="tns:UpdateHDISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI_UploadStatus">
+      <wsdl:input message="tns:UpdateHDI_UploadStatusSoapIn" />
+      <wsdl:output message="tns:UpdateHDI_UploadStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI_Data">
+      <wsdl:input message="tns:UpdateHDI_DataSoapIn" />
+      <wsdl:output message="tns:UpdateHDI_DataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI_UploadSpeed">
+      <wsdl:input message="tns:UpdateHDI_UploadSpeedSoapIn" />
+      <wsdl:output message="tns:UpdateHDI_UploadSpeedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHDI">
+      <wsdl:input message="tns:DeleteHDISoapIn" />
+      <wsdl:output message="tns:DeleteHDISoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveBIOSKBCUpdateLog">
+      <wsdl:input message="tns:SaveBIOSKBCUpdateLogSoapIn" />
+      <wsdl:output message="tns:SaveBIOSKBCUpdateLogSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerList">
+      <wsdl:input message="tns:GetCustomerListSoapIn" />
+      <wsdl:output message="tns:GetCustomerListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VerificationGetacADAccount">
+      <wsdl:input message="tns:VerificationGetacADAccountSoapIn" />
+      <wsdl:output message="tns:VerificationGetacADAccountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VerificationAccountCouldbeUploadFunction">
+      <wsdl:input message="tns:VerificationAccountCouldbeUploadFunctionSoapIn" />
+      <wsdl:output message="tns:VerificationAccountCouldbeUploadFunctionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VerificationAccountCouldbeSyncAWSHDIFunction">
+      <wsdl:input message="tns:VerificationAccountCouldbeSyncAWSHDIFunctionSoapIn" />
+      <wsdl:output message="tns:VerificationAccountCouldbeSyncAWSHDIFunctionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateANewCustomer">
+      <wsdl:input message="tns:CreateANewCustomerSoapIn" />
+      <wsdl:output message="tns:CreateANewCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddHDIFiletoCustomer">
+      <wsdl:input message="tns:AddHDIFiletoCustomerSoapIn" />
+      <wsdl:output message="tns:AddHDIFiletoCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RemoveHDIFiletoCustomer">
+      <wsdl:input message="tns:RemoveHDIFiletoCustomerSoapIn" />
+      <wsdl:output message="tns:RemoveHDIFiletoCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsGetacAdCustomer">
+      <wsdl:input message="tns:IsGetacAdCustomerSoapIn" />
+      <wsdl:output message="tns:IsGetacAdCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerAccount">
+      <wsdl:input message="tns:DeleteCustomerAccountSoapIn" />
+      <wsdl:output message="tns:DeleteCustomerAccountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="Return_Data">
+      <wsdl:input message="tns:Return_DataSoapIn" />
+      <wsdl:output message="tns:Return_DataSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SyncServerAWSApproved">
+      <wsdl:input message="tns:SyncServerAWSApprovedSoapIn" />
+      <wsdl:output message="tns:SyncServerAWSApprovedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SyncServerAWSUsage">
+      <wsdl:input message="tns:SyncServerAWSUsageSoapIn" />
+      <wsdl:output message="tns:SyncServerAWSUsageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSyncServerAWSUsage">
+      <wsdl:input message="tns:UpdateSyncServerAWSUsageSoapIn" />
+      <wsdl:output message="tns:UpdateSyncServerAWSUsageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGetacBIOSECDriverList">
+      <wsdl:input message="tns:GetGetacBIOSECDriverListSoapIn" />
+      <wsdl:output message="tns:GetGetacBIOSECDriverListSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="Service1Soap" type="tns:Service1Soap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetacWebServiceVersion">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetacWebServiceVersion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticDeviceCNT">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetDiagnosticDeviceCNT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticDeviceLDT">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetDiagnosticDeviceLDT" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticDeviceList">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetDiagnosticDeviceList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveDiagnosticDevice">
+      <soap:operation soapAction="http://esep.getac.com.tw/SaveDiagnosticDevice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveDiagnosticDetailInFormation">
+      <soap:operation soapAction="http://esep.getac.com.tw/SaveDiagnosticDetailInFormation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveDiagnosticDriverDetailInFormation">
+      <soap:operation soapAction="http://esep.getac.com.tw/SaveDiagnosticDriverDetailInFormation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiagnosticERRCount">
+      <soap:operation soapAction="http://esep.getac.com.tw/UpdateDiagnosticERRCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticLastDeviceRecordID">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetDiagnosticLastDeviceRecordID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticFailAbnormalImg">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetDiagnosticFailAbnormalImg" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticBoolean">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetDiagnosticBoolean" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectDiagnosticResult">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetProjectDiagnosticResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectDiagnosticBoolean">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetProjectDiagnosticBoolean" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticResult">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetDiagnosticResult" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeviceSNInformation">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetDeviceSNInformation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNewBIOSECList">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetNewBIOSECList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBIOSECList">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetBIOSECList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDowngardeBIOSList">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetDowngardeBIOSList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUpgradeAppList">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetUpgradeAppList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppDetailInfo">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetAppDetailInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUpgradeDriverList">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetUpgradeDriverList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUpgradeDriverListWithOutBIOSKBC">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetUpgradeDriverListWithOutBIOSKBC" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveToIEMIMEIDDairlyReport">
+      <soap:operation soapAction="http://esep.getac.com.tw/SaveToIEMIMEIDDairlyReport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetESEPClientLatestVer">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetESEPClientLatestVer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppLatestVerDataSet">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetAppLatestVerDataSet" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetESEPClientInfoDetail">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetESEPClientInfoDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDriverGroupList">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetDriverGroupList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddDriverClass">
+      <soap:operation soapAction="http://esep.getac.com.tw/AddDriverClass" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddDriverFromCD">
+      <soap:operation soapAction="http://esep.getac.com.tw/AddDriverFromCD" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProductImgURL">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetProductImgURL" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveClientDriverDownloadLog">
+      <soap:operation soapAction="http://esep.getac.com.tw/SaveClientDriverDownloadLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo">
+      <soap:operation soapAction="http://esep.getac.com.tw/SaveHDIInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo_Region">
+      <soap:operation soapAction="http://esep.getac.com.tw/SaveHDIInfo_Region" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo_PROTYPE_Region">
+      <soap:operation soapAction="http://esep.getac.com.tw/SaveHDIInfo_PROTYPE_Region" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo_PROTYPE_Region_PartNumber">
+      <soap:operation soapAction="http://esep.getac.com.tw/SaveHDIInfo_PROTYPE_Region_PartNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHDIList">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetHDIList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHDIListbyCustomer">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetHDIListbyCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHDIInfo">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetHDIInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI">
+      <soap:operation soapAction="http://esep.getac.com.tw/UpdateHDI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI_UploadStatus">
+      <soap:operation soapAction="http://esep.getac.com.tw/UpdateHDI_UploadStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI_Data">
+      <soap:operation soapAction="http://esep.getac.com.tw/UpdateHDI_Data" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI_UploadSpeed">
+      <soap:operation soapAction="http://esep.getac.com.tw/UpdateHDI_UploadSpeed" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHDI">
+      <soap:operation soapAction="http://esep.getac.com.tw/DeleteHDI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveBIOSKBCUpdateLog">
+      <soap:operation soapAction="http://esep.getac.com.tw/SaveBIOSKBCUpdateLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerList">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetCustomerList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerificationGetacADAccount">
+      <soap:operation soapAction="http://esep.getac.com.tw/VerificationGetacADAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerificationAccountCouldbeUploadFunction">
+      <soap:operation soapAction="http://esep.getac.com.tw/VerificationAccountCouldbeUploadFunction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerificationAccountCouldbeSyncAWSHDIFunction">
+      <soap:operation soapAction="http://esep.getac.com.tw/VerificationAccountCouldbeSyncAWSHDIFunction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateANewCustomer">
+      <soap:operation soapAction="http://esep.getac.com.tw/CreateANewCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddHDIFiletoCustomer">
+      <soap:operation soapAction="http://esep.getac.com.tw/AddHDIFiletoCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveHDIFiletoCustomer">
+      <soap:operation soapAction="http://esep.getac.com.tw/RemoveHDIFiletoCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsGetacAdCustomer">
+      <soap:operation soapAction="http://esep.getac.com.tw/IsGetacAdCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerAccount">
+      <soap:operation soapAction="http://esep.getac.com.tw/DeleteCustomerAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Return_Data">
+      <soap:operation soapAction="http://esep.getac.com.tw/Return_Data" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SyncServerAWSApproved">
+      <soap:operation soapAction="http://esep.getac.com.tw/SyncServerAWSApproved" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SyncServerAWSUsage">
+      <soap:operation soapAction="http://esep.getac.com.tw/SyncServerAWSUsage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSyncServerAWSUsage">
+      <soap:operation soapAction="http://esep.getac.com.tw/UpdateSyncServerAWSUsage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGetacBIOSECDriverList">
+      <soap:operation soapAction="http://esep.getac.com.tw/GetGetacBIOSECDriverList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="Service1Soap12" type="tns:Service1Soap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetacWebServiceVersion">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetacWebServiceVersion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticDeviceCNT">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetDiagnosticDeviceCNT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticDeviceLDT">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetDiagnosticDeviceLDT" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticDeviceList">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetDiagnosticDeviceList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveDiagnosticDevice">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SaveDiagnosticDevice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveDiagnosticDetailInFormation">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SaveDiagnosticDetailInFormation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveDiagnosticDriverDetailInFormation">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SaveDiagnosticDriverDetailInFormation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateDiagnosticERRCount">
+      <soap12:operation soapAction="http://esep.getac.com.tw/UpdateDiagnosticERRCount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticLastDeviceRecordID">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetDiagnosticLastDeviceRecordID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticFailAbnormalImg">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetDiagnosticFailAbnormalImg" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticBoolean">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetDiagnosticBoolean" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectDiagnosticResult">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetProjectDiagnosticResult" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProjectDiagnosticBoolean">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetProjectDiagnosticBoolean" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDiagnosticResult">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetDiagnosticResult" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeviceSNInformation">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetDeviceSNInformation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNewBIOSECList">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetNewBIOSECList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBIOSECList">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetBIOSECList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDowngardeBIOSList">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetDowngardeBIOSList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUpgradeAppList">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetUpgradeAppList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppDetailInfo">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetAppDetailInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUpgradeDriverList">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetUpgradeDriverList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUpgradeDriverListWithOutBIOSKBC">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetUpgradeDriverListWithOutBIOSKBC" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveToIEMIMEIDDairlyReport">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SaveToIEMIMEIDDairlyReport" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetESEPClientLatestVer">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetESEPClientLatestVer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAppLatestVerDataSet">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetAppLatestVerDataSet" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetESEPClientInfoDetail">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetESEPClientInfoDetail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDriverGroupList">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetDriverGroupList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddDriverClass">
+      <soap12:operation soapAction="http://esep.getac.com.tw/AddDriverClass" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddDriverFromCD">
+      <soap12:operation soapAction="http://esep.getac.com.tw/AddDriverFromCD" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProductImgURL">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetProductImgURL" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveClientDriverDownloadLog">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SaveClientDriverDownloadLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SaveHDIInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo_Region">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SaveHDIInfo_Region" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo_PROTYPE_Region">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SaveHDIInfo_PROTYPE_Region" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveHDIInfo_PROTYPE_Region_PartNumber">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SaveHDIInfo_PROTYPE_Region_PartNumber" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHDIList">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetHDIList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHDIListbyCustomer">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetHDIListbyCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHDIInfo">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetHDIInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI">
+      <soap12:operation soapAction="http://esep.getac.com.tw/UpdateHDI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI_UploadStatus">
+      <soap12:operation soapAction="http://esep.getac.com.tw/UpdateHDI_UploadStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI_Data">
+      <soap12:operation soapAction="http://esep.getac.com.tw/UpdateHDI_Data" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateHDI_UploadSpeed">
+      <soap12:operation soapAction="http://esep.getac.com.tw/UpdateHDI_UploadSpeed" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteHDI">
+      <soap12:operation soapAction="http://esep.getac.com.tw/DeleteHDI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveBIOSKBCUpdateLog">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SaveBIOSKBCUpdateLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerList">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetCustomerList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerificationGetacADAccount">
+      <soap12:operation soapAction="http://esep.getac.com.tw/VerificationGetacADAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerificationAccountCouldbeUploadFunction">
+      <soap12:operation soapAction="http://esep.getac.com.tw/VerificationAccountCouldbeUploadFunction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerificationAccountCouldbeSyncAWSHDIFunction">
+      <soap12:operation soapAction="http://esep.getac.com.tw/VerificationAccountCouldbeSyncAWSHDIFunction" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateANewCustomer">
+      <soap12:operation soapAction="http://esep.getac.com.tw/CreateANewCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddHDIFiletoCustomer">
+      <soap12:operation soapAction="http://esep.getac.com.tw/AddHDIFiletoCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemoveHDIFiletoCustomer">
+      <soap12:operation soapAction="http://esep.getac.com.tw/RemoveHDIFiletoCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsGetacAdCustomer">
+      <soap12:operation soapAction="http://esep.getac.com.tw/IsGetacAdCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerAccount">
+      <soap12:operation soapAction="http://esep.getac.com.tw/DeleteCustomerAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Return_Data">
+      <soap12:operation soapAction="http://esep.getac.com.tw/Return_Data" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SyncServerAWSApproved">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SyncServerAWSApproved" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SyncServerAWSUsage">
+      <soap12:operation soapAction="http://esep.getac.com.tw/SyncServerAWSUsage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSyncServerAWSUsage">
+      <soap12:operation soapAction="http://esep.getac.com.tw/UpdateSyncServerAWSUsage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGetacBIOSECDriverList">
+      <soap12:operation soapAction="http://esep.getac.com.tw/GetGetacBIOSECDriverList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Service1">
+    <wsdl:port name="Service1Soap" binding="tns:Service1Soap">
+      <soap:address location="http://esep.getac.com.tw/GetacESEPService/GetacESEPService.asmx" />
+    </wsdl:port>
+    <wsdl:port name="Service1Soap12" binding="tns:Service1Soap12">
+      <soap12:address location="http://esep.getac.com.tw/GetacESEPService/GetacESEPService.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,105 @@
+.loginButton {
+    width: 57px;
+    height: 21px;
+    background-color: #e77108;
+    word-break: break-all;
+    position: relative;
+    cursor: hand;
+    text-align: center;
+    vertical-align: middle;
+    text-align: center;
+    font-weight: bold;
+    font-family: Franklin Gothic Medium Cond;
+    color: #ffffff;
+    text-align: center;
+    cursor: hand;
+    word-break: break-all;
+    border: 0px;
+}
+
+.newUserButton {
+    width: 72px;
+    height: 21px;
+    background-color: #e77108;
+    word-break: break-all;
+    cursor: hand;
+    text-align: center;
+    vertical-align: middle;
+    text-align: center;
+    font-weight: bold;
+    font-family: Franklin Gothic Medium Cond;
+    color: #ffffff;
+    text-align: center;
+    cursor: hand;
+    word-break: break-all;
+}
+
+.loginTitle {
+    width: 243px;
+    height: 24px;
+    background-color: #767476;
+    text-align: inherit;
+    vertical-align: middle;
+}
+
+.newUserTitle {
+    width: 243px;
+    height: 24px;
+    background-color: #bcbbbb;
+    text-align: inherit;
+    vertical-align: middle;
+}
+
+.newUserRegTitle {
+    width: 165px;
+    height: 21px;
+    text-align: left;
+}
+
+.orangeColor {
+    color: #e77108;
+    aligh: center;
+    font-weight: bold;
+    font-family: Franklin Gothic Medium Cond;
+}
+
+.whiteColorForButton {
+    bottom: 0px;
+    font-size: 13;
+    text-align: center;
+    font-weight: bold;
+    font-family: Franklin Gothic Medium Cond;
+    color: #ffffff;
+    cursor: hand;
+    vertical-align: middle;
+}
+
+.whiteColorForTitle {
+    color: #ffffff;
+    text-align: left;
+    font-weight: bold;
+    font-size: 20;
+    vertical-align: text-bottom;
+    font-family: Franklin Gothic Medium Cond;
+}
+
+.grayColorForTitle {
+    font-size-adjust: inherit;
+    color: #5D5D5D;
+    font-size: 12;
+    text-align: left;
+    font-weight: bold;
+    cursor: hand;
+    font-family: Franklin Gothic Medium Cond;
+}
+.blackColorForLogo {
+ 
+    height: 40px;
+    color: #000000;
+    text-align: left;
+    font-weight: bold;
+    font-size: 35;
+    vertical-align: text-bottom;
+    font-family: Franklin Gothic Medium Cond;
+    
+}
