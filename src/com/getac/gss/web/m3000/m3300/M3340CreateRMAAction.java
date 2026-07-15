@@ -28,13 +28,13 @@ import com.getac.gss.service.paypal.Address;
 import com.getac.gss.service.paypal.PayPalItem;
 import com.getac.gss.service.paypal.PaypalSDKHelper;
 import com.getac.gss.service.rma.*;
+import com.getac.gss.web.GSSBaseController;
 import com.ups.service.pickup.UPSPickupRESTResponse;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
 import org.apache.struts.util.LabelValueBean;
 
 import com.dhl.da.elpprocess.TypeElpProcessResponse;
@@ -52,7 +52,6 @@ import com.mitac.db.DBBean;
 import com.mitac.mail.DownPage;
 import com.mitac.struts.ActionFormEncoder;
 import com.mitac.struts.GSSActionForm;
-import com.mitac.struts.MSSAction;
 import com.mitac.utils.ConfigSet;
 import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.ListTool;
@@ -67,6 +66,12 @@ import MSS.Query.UnitWarrantyInfoBean;
 import MSS.Query.UploadUtilBean;
 import MSS.Query.M3300.getRMAInfoBean;
 import org.json.JSONObject;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
 import static com.mitac.utils.JavaLangUtil.round;
 
 import static com.mitac.utils.NullTranslator.avoidNull;
@@ -76,14 +81,28 @@ import static com.mitac.utils.NullTranslator.avoidNull;
  * @author LianFei
  *
  */
-
-public class M3340CreateRMAAction extends MSSAction
+@Controller
+public class M3340CreateRMAAction  extends GSSBaseController
 {
 	final private String M3341_UPGRADE_FUNC_ID="M3341";
+
+	Map<String, Object>  m3340Map = JavaLangUtil.buildMap(
+			"m3340CreateRMAProduct", "GUSAWeb/web/pages/M3340CreateRMAProduct",
+			"m3340CreateRMAAddress", "GUSAWeb/web/pages/M3340CreateRMAAddress",
+			"m3340CreateRMAProblem", "GUSAWeb/web/pages/M3340CreateRMAProblem",
+			"m3340CreateRMAShipment", "GUSAWeb/web/pages/M3340CreateRMAShipment",
+			"m3340CreateRMAConfirmation", "GUSAWeb/web/pages/M3340CreateRMAConfirmation",
+			"m3340CreateRMASuccess", "GUSAWeb/web/pages/M3340CreateRMASuccess",
+			"m3340CreateBankTransferRMAResult", "GUSAWeb/web/pages/M3340CreateBankTransferRMAResult",
+			"m3340CreatePACRMASuccess", "GUSAWeb/web/pages/M3340CreatePACRMASuccess",
+			"m3340CreateRMAFailure", "GUSAWeb/web/pages/M3340CreateRMAFailure",
+			"m3340CreateRMASuccessMail", "/M3000/M3300/M3340CreateRMASuccessMail",
+			"m3340CreateQuoteResult", "GUSAWeb/web/pages/M3340CreateQuoteResult"
+	);
+
 	/**
 	 * for send Email, we don't need to check login
 	 */
-	@Override
 	public boolean checkLogin(ActionForm form)
 	{
 		M3340CreateRMAActionForm m3340Form = (M3340CreateRMAActionForm)form;
@@ -98,10 +117,9 @@ public class M3340CreateRMAAction extends MSSAction
 	 * throw error message when sn was not found
 	 * @param form
 	 * @param nextPage
-	 * @param mapping
 	 * @return
 	 */
-	private ActionForward throwError(M3340CreateRMAActionForm form, String nextPage,ActionMapping mapping, 
+	private String throwError(M3340CreateRMAActionForm form, String nextPage, 
 		String msg,HttpSession session )
 	{
 		if(msg==null){
@@ -109,7 +127,7 @@ public class M3340CreateRMAAction extends MSSAction
 			+ "<span>Please contact Getac Help Desk at "+session.getAttribute("gro_service_contact")+" to submit the RMA or Upgrade.</span>";
 		}
 		form.setMessage(msg, GSSActionForm.ERROR_MESSAGE);
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	
 	/**
@@ -360,13 +378,12 @@ public class M3340CreateRMAAction extends MSSAction
 	 * @param actionForm
 	 * @param db
 	 * @param nextPage
-	 * @param mapping
 	 * @param session
 	 * @param funcId
 	 * @return
 	 * @throws SQLException
 	 */
-	private ActionForward searchSn(String sn, M3340CreateRMAActionForm actionForm, DBBean db, String nextPage, ActionMapping mapping, HttpSession session, String funcId) 
+	private String searchSn(String sn, M3340CreateRMAActionForm actionForm, DBBean db, String nextPage, HttpSession session, String funcId)
 			throws SQLException {
 		String countryGroup = (String) session.getAttribute("country_group");
 		String tagLang = (String) session.getAttribute("TAG_LANG");
@@ -403,14 +420,14 @@ public class M3340CreateRMAAction extends MSSAction
         	//check if the sn is video serial, then error to create video sr
 			String msg = new RMACreationUtil().checkVideoSN(sn, db);
 			if(null!=msg){
-				return throwError(actionForm, nextPage, mapping,msg,session);
+				return throwError(actionForm, nextPage, msg,session);
 			}
             // check if it is a battery
             String productType = warrantyBean.getProductType(db,sn);
             if("BATTERY".equals(productType)){
                 msg=" Error: <br> Can NOT create RMA for battery, please "
                         + " use menu item <b>Order Parts</b> to request the battery. ";
-                return throwError(  actionForm,   nextPage,  mapping,msg,session );
+                return throwError(  actionForm,   nextPage,  msg,session );
             }
         	//check SN starts with "CK" (and other detachable kc)
         	String sysSn=null;
@@ -440,7 +457,7 @@ public class M3340CreateRMAAction extends MSSAction
 				String strPattern = new ConfigSet().getConfig("VEHICLE_DOCK_SN_PATTERN");
 				Pattern pattern1 = Pattern.compile(strPattern);
 				if (!pattern1.matcher(sn).matches()) {
-					return throwError(actionForm, nextPage, mapping, null, session);
+					return throwError(actionForm, nextPage,  null, session);
 				}else{
 					specialSerialNumber = true;
 					actionForm.setSpecialSerialNumber(specialSerialNumber);
@@ -450,7 +467,7 @@ public class M3340CreateRMAAction extends MSSAction
 				//check expiry date or warranty info
 				if(CollectionUtils.isEmpty(warrantyList))
 				{
-					return throwError(  actionForm,   nextPage,  mapping,null,session );
+					return throwError(  actionForm,   nextPage,  null,session );
 				}
 				Object oDate = warrantyList.get(0).get("WARRANTY_EXPIRED_DATE") ;
 				expiryDate = (oDate instanceof Date)?(Date)oDate:null;		
@@ -458,13 +475,13 @@ public class M3340CreateRMAAction extends MSSAction
 				shipDate = (sDate instanceof Date)?(Date)sDate:null;		
 				if(null==expiryDate)
 				{
-					return throwError(  actionForm,   nextPage,  mapping,null,session );
+					return throwError(  actionForm,   nextPage,  null,session );
 				}
 				actionForm.setWarrantyExpiryDate(expiryDate);
 				// we don't process RMA for OOW charger
 				msg = new RMACreationUtil().checkChargerOOW(expiryDate, productType,sn, tagLang, db);
 				if(null!=msg){
-					return throwError(actionForm, nextPage, mapping,msg,session);
+					return throwError(actionForm, nextPage, msg,session);
 				}
 
 				//search validated pn
@@ -493,7 +510,7 @@ public class M3340CreateRMAAction extends MSSAction
 				String atex = avoidNull(warrantyList.get(0).get("ATEX"));
 				if(EEACustomer && funcId.equals(M3341_UPGRADE_FUNC_ID) && atex.contains("EX")) {
 					msg=" Error: <br>   <b>ATEX</b> device CAN NOT be upgraded! ";
-					return throwError(  actionForm,   nextPage,  mapping,msg,session );
+					return throwError(  actionForm,   nextPage,  msg,session );
 				}
 				modelName=warrantyList.get(0).get("MODEL")+"";
 				actionForm.setModel(modelName);
@@ -502,14 +519,14 @@ public class M3340CreateRMAAction extends MSSAction
 				// check EOL Model
 				msg = new RMACreationUtil().checkEOLModel(expiryDate, shipDate, EEACustomer, actionForm, tagLang, db);
 				if(null!=msg){
-					return throwError(actionForm, nextPage, mapping,msg,session);
+					return throwError(actionForm, nextPage, msg,session);
 				}
 
 				// check EX80 OOW
 				String contact = avoidNull(session.getAttribute("gro_service_contact"));
 				msg = new RMACreationUtil().checkUnrepairableOOW(expiryDate, shipDate,  modelName,contact, tagLang, db);
 				if(null!=msg){
-					return throwError(actionForm, nextPage, mapping,msg,session);
+					return throwError(actionForm, nextPage, msg,session);
 				}
 			}
 			
@@ -539,7 +556,7 @@ public class M3340CreateRMAAction extends MSSAction
 						+ "<span>Please contact Getac Help Desk at "+session.getAttribute("gro_service_contact")
 						+"  to submit the RMA.</span>",
 						GSSActionForm.ERROR_MESSAGE);
-					return mapping.findForward(nextPage);
+					return nextPage;
 				}	
 				List<LabelValueBean> lvUpgradeList = ListTool.convert2LabelValueList(upgradeList,  
 					"UPGRADE_ITEM","PRICE_ID" ,true);
@@ -585,7 +602,7 @@ public class M3340CreateRMAAction extends MSSAction
 						&& !EOL_PN_PATTERN.isEmpty()
 						&& JavaLangUtil.containsRegEx(actionForm.getPn(), EOL_PN_PATTERN,true))  //EOL PN
 				{
-					return throwError(actionForm, nextPage, mapping,
+					return throwError(actionForm, nextPage, 
 							CommonUtil.getMultiLanguageMsgTag("WEB.M3340.EOL_DEVICE_PN", tagLang, db),
 							session);
 				}
@@ -607,11 +624,19 @@ public class M3340CreateRMAAction extends MSSAction
 	 *action process, main entrance of the Action 
 	 * @throws Exception 
 	 */
+	@RequestMapping(value = {"/m3340CreateRMAAction", "/m3340CreateRMAAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m3340CreateRMAForm") M3340CreateRMAActionForm form, HttpServletRequest request,
+	                            HttpServletResponse response, Model model) {
+		String fw =  super.execute(form,request, response);
+		model.addAttribute("m3340CreateRMAForm", form);
+		return m3340Map.get(fw).toString();
+	}
+
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm form, HttpServletRequest request,
-		HttpServletResponse response, DBBean db) throws Exception 
+	public String processAction(@ModelAttribute ActionForm form, HttpServletRequest request,
+	                            HttpServletResponse response, DBBean db) throws Exception
 	{
-		M3340CreateRMAActionForm actionForm = (M3340CreateRMAActionForm) form;
+		M3340CreateRMAActionForm actionForm = (M3340CreateRMAActionForm)form;
 		String method = actionForm.getMethod();
 		String nextPage = "m3340CreateRMAProduct";
 		RMAQueryBean queryBean = new RMAQueryBean();
@@ -622,9 +647,6 @@ public class M3340CreateRMAAction extends MSSAction
 		String groId = (String) session.getAttribute("gro_id");
 		String funcId = avoidNull(actionForm.getFuncId());
 		String countryGroup = (String) session.getAttribute("country_group");
-//		String tagLang = (String) session.getAttribute("TAG_LANG");
-//		final String EEA_GROUP = "EEA"; // European Economic Area
-//		boolean EEACustomer = EEA_GROUP.equalsIgnoreCase(countryGroup);
 		//decode action form, don't overwrite not-empty fields
 		final String CHARGER_CATEGORY_ID = "pc00000097";
 		new ActionFormEncoder().decodeActionForm(actionForm, actionForm.getFormEncode(), false);
@@ -636,9 +658,9 @@ public class M3340CreateRMAAction extends MSSAction
 			String sn = avoidNull(actionForm.getSn()).toUpperCase().trim();
 			if(!sn.isEmpty())
 			{
-				ActionForward nextPageForward = this.searchSn(sn, actionForm, db, nextPage, mapping, session, funcId);
+				String nextPageForward = this.searchSn(sn, actionForm, db, nextPage,  session, funcId);
 				if(null!=nextPageForward)
-					return nextPageForward; 
+					return nextPageForward;
 			}
 		}
 		else if ("layoutAddress".equals(method))
@@ -859,7 +881,7 @@ public class M3340CreateRMAAction extends MSSAction
                     rmaCreationBean.toggleRMAStatus(db, rmaId, false, null, null, null, null);
 
                     //go to paypal to pay the fee
-                    nextPage = placeOrder(mapping, actionForm, rmaId, db, request, response, groId);
+                    nextPage = placeOrder( actionForm, rmaId, db, request, response, groId);
                     if (null == nextPage)//successfull
                         return null;
                     else
@@ -1063,7 +1085,7 @@ public class M3340CreateRMAAction extends MSSAction
 		actionForm.setFormEncode(encode);
 		actionForm.setMessage(msg);
 		
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	//get upgrade discount
 	private double getUpgradeDiscount(DBBean db, String groId, String currencyId) 
@@ -1846,7 +1868,6 @@ public class M3340CreateRMAAction extends MSSAction
 	}
 	/**
 	 * use PayPal to charge customer
-	 * @param mapping
 	 * @param form
 	 * @param rmaId
 	 * @param db
@@ -1857,7 +1878,7 @@ public class M3340CreateRMAAction extends MSSAction
 	 * @throws MSSException 
 	 */
 	@SuppressWarnings("unused")
-	private String placeOrder(ActionMapping mapping, M3340CreateRMAActionForm form, String rmaId, DBBean db,
+	private String placeOrder( M3340CreateRMAActionForm form, String rmaId, DBBean db,
 							  HttpServletRequest request, HttpServletResponse response, String groId ) throws SQLException
 	{
 		String nextPage;

@@ -157,14 +157,14 @@ jQuery(document).ready(function() {
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3340CreateRMAAction.do" styleId="m3340CreateRMAForm" styleClass="form-horizontal form-inline" method="post"  >								
+								<form:form action="${ctx}/m3340CreateRMAAction" id="m3340CreateRMAForm" class="form-horizontal form-inline" modelAttribute="m3340CreateRMAForm" method="post"  >
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
 												<label for="sn" class="control-label"><!-- Serial Number --> <mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER" /></label>
 												<div class="input-group m-t-10">
-													<html:text styleId="sn" property="sn" onchange="$('#divUnitInfo').hide();$('#docking_sn').hide();" 
-														styleClass="validate[required] form-control AUTO_UPPERCASE"/> 
+													<form:input id="sn" path="sn" onchange="$('#divUnitInfo').hide();$('#docking_sn').hide();"
+														class="validate[required] form-control AUTO_UPPERCASE"/> 
 													<span
 														class="input-group-btn">
 														<button type="button" onclick="searchSN(this.form)" class="btn waves-effect waves-light btn-danger btn-custom collapseble"><!--  Search --> <mtag:message key="WEB.M1801SEARCHSN.SEARCH" /></button>
@@ -266,10 +266,12 @@ jQuery(document).ready(function() {
 													<tr>
 														<td ><label class="requiredLabel" for="selUpgradeOption" >  <!--  Upgrade Option --> <mtag:message key="WEB.M3340CREATEPACRMASUCCESS.UPGRADE_OPTION" /></label></td>
 														<td class="field" >
-															<html:select property="selUpgradeOption"  styleClass="validate[required] form-control" 
-																 style="display:inline-block;width:200px;" styleId="selUpgradeOption"  >
-																<html:optionsCollection property="upgradeOptionList" />
-															</html:select>
+															<form:select path="selUpgradeOption"  class="validate[required] form-control"
+																 style="display:inline-block;width:200px;" id="selUpgradeOption" >
+																 <form:options items="${upgradeOptionList}" itemValue="value" itemLabel="label" />
+                                                             </form:select>
+
+
 															<input type="button" id="btnAddUpgradeOption" class="btn btn-danger btn-custom form-control" value='<mtag:message key="WEB.BUTTON_ADD" />'
 																onclick="addUpgradeOption($('#selUpgradeOption').val());"/>
 														</td>
@@ -280,9 +282,11 @@ jQuery(document).ready(function() {
 													</tr>
 													<tr id="trTotal">	
 														<td><label><!-- Total: --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.TOTAL" /></label></td>
-														<td class="field" nowrap="nowrap" ><html:select property="currency" styleId="currency" onchange="searchSN(this.form)">
-																<html:optionsCollection property="currencyList"/>
-															</html:select><label class="text-danger" id="lbTotalPrice"></label></td>
+														<td class="field" nowrap="nowrap" >
+														    <form:select path="currency" id="currency" onchange="searchSN(this.form)">
+																<form:options items="${currencyList}" itemValue="value" itemLabel="label" />
+                                                            </form:select>
+                                                            <label class="text-danger" id="lbTotalPrice"></label></td>
 													</tr>
 													</table>
 													
@@ -332,12 +336,11 @@ jQuery(document).ready(function() {
 
 
 									</div>
-									<html:hidden property="specialSerialNumber" styleId="specialSerialNumber" />
-									<html:hidden property="funcId" styleId="funcId" />
-									<html:hidden property="method" styleId="method" />
-									<!--input type="hidden"   name="upgradeOption" id="upgradeOption"-->
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="specialSerialNumber" id="specialSerialNumber" />
+									<form:hidden path="funcId" id="funcId" />
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>

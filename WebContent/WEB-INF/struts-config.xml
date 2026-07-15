@@ -225,20 +225,7 @@
 		</action>
 		
 		<!-- GUSA RMA Web Portal -->
-		<action name="m3340CreateRMAForm" path="/m3340CreateRMAAction"
-			scope="request" type="com.getac.gss.web.m3000.m3300.M3340CreateRMAAction" >
-			<forward name="m3340CreateRMAProduct" path="/GUSAWeb/web/pages/M3340CreateRMAProduct.jsp" />
-			<forward name="m3340CreateRMAAddress" path="/GUSAWeb/web/pages/M3340CreateRMAAddress.jsp" />
-			<forward name="m3340CreateRMAProblem" path="/GUSAWeb/web/pages/M3340CreateRMAProblem.jsp" />
-			<forward name="m3340CreateRMAShipment" path="/GUSAWeb/web/pages/M3340CreateRMAShipment.jsp" />
-			<forward name="m3340CreateRMAConfirmation" path="/GUSAWeb/web/pages/M3340CreateRMAConfirmation.jsp" />
-			<forward name="m3340CreateRMASuccess" path="/GUSAWeb/web/pages/M3340CreateRMASuccess.jsp" />
-            <forward name="m3340CreateBankTransferRMAResult" path="/GUSAWeb/web/pages/M3340CreateBankTransferRMAResult.jsp" />
-			<forward name="m3340CreatePACRMASuccess" path="/GUSAWeb/web/pages/M3340CreatePACRMASuccess.jsp" />
-			<forward name="m3340CreateRMAFailure" path="/GUSAWeb/web/pages/M3340CreateRMAFailure.jsp" />
-			<forward name="m3340CreateRMASuccessMail" path="/M3000/M3300/M3340CreateRMASuccessMail.jsp" />
-			<forward name="m3340CreateQuoteResult" path="/GUSAWeb/web/pages/M3340CreateQuoteResult.jsp" />
-		</action>
+
 		<action name="m3340CreateRMAForm" path="/m3350CreateAESRMAAction"
 			scope="request" type="com.getac.gss.web.m3000.m3300.M3350CreateAESRMAAction" >
 			<forward name="m3350CreateAESRMAProduct" path="/GUSAWeb/web/pages/M3350CreateAESRMAProduct.jsp" />

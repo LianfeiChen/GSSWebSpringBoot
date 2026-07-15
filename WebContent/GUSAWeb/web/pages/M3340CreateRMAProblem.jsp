@@ -54,7 +54,7 @@ function updateProblemList(problemCtrlId, primaryFault){
 				specialSerialNumber:$('#specialSerialNumber').val()
 			};
 		jQuery.ajax({
-		    url: "m3340CreateRMAAction.do",
+		    url: "m3340CreateRMAAction",
 		    type: "post",
 	        dataType: "json",
 	        data: param,
@@ -176,7 +176,7 @@ function uploadPicture() {
 		// showLoading();
 		var fadeOutLoading = function (){$(".preloader").fadeOut();}
 		$(".preloader").fadeIn();
-		callJQueryAjaxUpload("m3340CreateRMAAction.do", fd, uploadPictureBack,null,200000,fadeOutLoading);
+		callJQueryAjaxUpload("m3340CreateRMAAction", fd, uploadPictureBack,null,200000,fadeOutLoading);
 	}
 }
 
@@ -276,7 +276,7 @@ function gotoPrevPage(){
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3340CreateRMAAction.do" styleId="m3340CreateRMAForm" styleClass="form-horizontal" method="post"  >
+								<form:form action="/m3340CreateRMAAction" id="m3340CreateRMAForm" class="form-horizontal" method="post"  >
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
@@ -295,36 +295,38 @@ function gotoPrevPage(){
 																<!--div class="form-group">
 																	<label class="control-label col-md-3"> *-- Primary Fault --<mtag:message key="WEB.M3340CREATERRMAPROBLEM.FAULT" /> </label>
 																	<div class="col-md-7">
-																		<html:select property="primaryFaultArea" onchange="updateProblemList('problemCode', this.value)"
-																			styleClass="validate[required] form-control" styleId="primaryFaultArea">
-																			<html:optionsCollection property="faultAreaList" />
-																		</html:select>
+																		<form:select path="primaryFaultArea" onchange="updateProblemList('problemCode', this.value)"
+																			class="validate[required] form-control" id="primaryFaultArea">
+
+																			<form:options items="${faultAreaList}" itemValue="value" itemLabel="label" />
+																		</form:select>
 																	</div>
 																</div -->
 																<div class="form-group">
 																	<label class="control-label col-md-3"> *<!-- Problem --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.FAULT" />/<mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" /> </label>
 																	<div class="col-md-7">
-																		<html:select property="problemCode"  styleClass="validate[required] form-control  chzn-select " onchange="changeProblemCode();" styleId="problemCode">
-																			<html:optionsCollection property="problemList" />
-																		</html:select>
+																		<form:select path="problemCode"  class="validate[required] form-control  chzn-select " onchange="changeProblemCode();" id="problemCode">
+																			<form:options items="${problemList}" itemValue="value" itemLabel="label" />
+																		</form:select>
 																	</div>
 																	<span class="col-md-2" id="primaryPrice"></span>
 																</div>
                                                                 <!--div class="form-group">
                                                                     <label class="control-label col-md-3"> -- Secondary Fault --<mtag:message key="WEB.M3340CREATERRMAPROBLEM.2ND_FAULT" /> </label>
                                                                     <div class="col-md-7">
-                                                                        <html:select property="secondFaultArea" onchange="updateProblemList('secondProblemCode',this.value)"
-                                                                                     styleClass="form-control" styleId="secondFaultArea">
-                                                                            <html:optionsCollection property="faultAreaList" />
-                                                                        </html:select>
+                                                                        <form:select path="secondFaultArea" onchange="updateProblemList('secondProblemCode',this.value)"
+                                                                                     class="form-control" id="secondFaultArea">
+                                                                            
+                                                                            <form:options items="${faultAreaList}" itemValue="value" itemLabel="label" />
+                                                                        </form:select>
                                                                     </div>
                                                                 </div-->
                                                                 <div class="form-group">
                                                                     <label class="control-label col-md-3"> <!-- Secondary Problem --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.2ND_FAULT" />/<mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" /> </label>
                                                                     <div class="col-md-7">
-                                                                        <html:select property="secondProblemCode"  styleClass="form-control  chzn-select " onchange="changeProblemCode();" styleId="secondProblemCode">
-                                                                            <html:optionsCollection property="problemList" />
-                                                                        </html:select>
+                                                                        <form:select path="secondProblemCode"  class="form-control  chzn-select " onchange="changeProblemCode();" id="secondProblemCode">
+                                                                            <form:options items="${problemList}" itemValue="value" itemLabel="label" />
+                                                                        </form:select>
                                                                     </div>
 
 																	<span class="col-md-2" id="secondPrice"></span>
@@ -332,9 +334,9 @@ function gotoPrevPage(){
 																<c:if test="${m3340CreateRMAForm.funcId!='M3341' and m3340CreateRMAForm.warrantyId=='1'}">
 																<div class="col-md-offset-3">
 																	<h2><!-- Total: --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.TOTAL" />
-                                                                            <html:select property="currency" styleId="currency" onchange="changeProblemCode()">
-																				<html:optionsCollection property="currencyList"/>
-																			</html:select>
+                                                                            <form:select path="currency" id="currency" onchange="changeProblemCode()">
+																				<form:options items="${currencyList}" itemValue="value" itemLabel="label" />
+																			</form:select>
 																			<span id="lbTotalPrice"></span></h2>
 																</div>
 																</c:if>
@@ -346,8 +348,8 @@ function gotoPrevPage(){
                                                                             <c:if test="${not empty m3340CreateRMAForm.accList}">
                                                                                 <c:forEach items="${m3340CreateRMAForm.accList}" var="item" varStatus="itemIndex">
                                                                                     <label class="checkbox-inline">
-                                                                                    <html:multibox property="accItem"
-                                                                                        styleId="accItem${itemIndex.index}" value="${item.value}" /> ${item.label}</label>
+                                                                                    <form:checkbox path="accItem"
+                                                                                        id="accItem${itemIndex.index}" value="${item.value}" /> ${item.label}</label>
                                                                                 </c:forEach>
                                                                             </c:if>
                                                                         </div>
@@ -358,9 +360,9 @@ function gotoPrevPage(){
 																	<label class="control-label col-md-3"> *<mtag:message key="WEB.M3340CREATERRMAPROBLEM.REIMAGE_PERMISSION" /> </label>
 																	<div class="col-md-9">
 																		<label class="radio-inline" >
-																			<html:radio property="reImage" value="1" styleClass=" validate[required]" />
+																			<form:radiobutton path="reImage" value="1" class=" validate[required]" />
 																			<mtag:message key="WEB.M3340CREATERRMAPROBLEM.YES" />  </label>
-																		<label class="radio-inline" ><html:radio property="reImage" value="0" styleClass=" validate[required]" />
+																		<label class="radio-inline" ><form:radiobutton path="reImage" value="0" class=" validate[required]" />
 																			<mtag:message key="WEB.M3340CREATERRMAPROBLEM.NO" />  </label>
 																	</div>
 																</div>
@@ -368,17 +370,17 @@ function gotoPrevPage(){
 																	<label class="control-label col-md-3"> *<mtag:message key="WEB.M3340CREATERRMAPROBLEM.REBIOS_PERMISSION" /> </label>
 																	<div class="col-md-9">
 																		<label class="radio-inline" >
-																			<html:radio property="reBios" value="1" styleClass=" validate[required]" />
+																			<form:radiobutton path="reBios" value="1" class=" validate[required]" />
 																			<mtag:message key="WEB.M3340CREATERRMAPROBLEM.YES" />  </label>
 																		<label class="radio-inline" >
-																			<html:radio property="reBios" value="0" styleClass=" validate[required]" />
+																			<form:radiobutton path="reBios" value="0" class=" validate[required]" />
 																			<mtag:message key="WEB.M3340CREATERRMAPROBLEM.NO" />  </label>
 																	</div>
 																</div>
 																<div class="form-group">
 																	<label class="control-label col-md-3"><mtag:message key="WEB.M3340CREATERRMAPROBLEM.REFERENCE_NO" /> <!-- Reference No. (optional) --> </label>
 																	<div class="col-md-9">
-																		<html:text property="customerRefNo" styleClass=" form-control validate[maxSize[20]]" maxlength="20"/>
+																		<form:input path="customerRefNo" class=" form-control validate[maxSize[20]]" maxlength="20"/>
 																	</div>
 																</div>
 															</c:if>
@@ -392,7 +394,7 @@ function gotoPrevPage(){
 																	</c:if> <%-- ${m3340CreateRMAForm.funcId!='M3341'?'Problem':'Upgrade'} --%> <!-- Notes -->
 																	<mtag:message key="WEB.M3340CREATERRMAPROBLEM.NOTES" /> </label>
 																<div class="col-md-9">
-																	<html:textarea styleClass="validate[required,minSize[30],maxSize[500]] form-control "  property="problemNotes"/>
+																	<form:textarea class="validate[required,minSize[30],maxSize[500]] form-control "  path="problemNotes"/>
 																</div>
 															</div>
 															<c:if test="${m3340CreateRMAForm.funcId!='M3341'}">
@@ -402,8 +404,8 @@ function gotoPrevPage(){
 																	<input type="file" style="display:inline-block;" id="problemPicture"   name="problemPicture" onchange="problemPictureChanged()"/>
 																	<span id="spanUpload" style="display:none">
 																		<input type="button" name="btnUpload" class="btn btn-danger" value='<mtag:message key="WEB.UPLOAD"/>' onclick="uploadPicture()">
-																		<html:hidden styleId="pictureFileId" property="pictureFileId" />
-																		<html:hidden styleId="pictureFileName" property="pictureFileName" />
+																		<form:hidden id="pictureFileId" path="pictureFileId" />
+																		<form:hidden id="pictureFileName" path="pictureFileName" />
 																	</span>
 																	<div id="divPicture">
 
@@ -452,7 +454,7 @@ function gotoPrevPage(){
 															<div class="form-group">
 																<label class="control-label col-md-3"><mtag:message key="WEB.M3340CREATERRMAPROBLEM.WINDOWS_USERNAME" /><!-- Windows Username (optional)  --></label>
 																<div class="col-md-9">
-																	<html:text styleClass="form-control" property="windowsUsername" styleId="windowsUserName" maxlength="100"/>
+																	<form:input class="form-control" path="windowsUsername" id="windowsUserName" maxlength="100"/>
 																</div>
 															</div>
 
@@ -460,7 +462,7 @@ function gotoPrevPage(){
 															<div class="form-group">
 																<label class="control-label col-md-3"><mtag:message key="WEB.M3340CREATERRMAPROBLEM.WINDOWS_PASSWORD" /> <!-- Windows Password (optional) --> </label>
 																<div class="col-md-9">
-																	<html:text styleClass="form-control" property="windowsPassword" styleId="windowsPassword"  maxlength="100"/>
+																	<form:input class="form-control" path="windowsPassword" id="windowsPassword"  maxlength="100"/>
 																</div>
 															</div>
 
@@ -476,11 +478,11 @@ function gotoPrevPage(){
 
 
 									</div>
-									<html:hidden property="specialSerialNumber" styleId="specialSerialNumber" />
-									<html:hidden property="funcId" styleId="funcId" />
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="specialSerialNumber" id="specialSerialNumber" />
+									<form:hidden path="funcId" id="funcId" />
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>
