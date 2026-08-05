@@ -45,13 +45,13 @@
 
 		<!-- Page Content -->
 		<div id="page-wrapper">
-			<html:form action="/m6755MyQuotesAction.do" styleId="m6755MyQuotesForm" method="POST">
+			<form:form action="${ctx}/m6755MyQuotesAction" id="m6755MyQuotesForm" modelAttribute="m6755MyQuotesForm" method="POST">
 				<input type="hidden" name="method" id="method" />
 				<input type="hidden" name="sub" id="sub" />
 				<input type="hidden" name="strQuotationSysID" id="strQuotationSysID" />
 				<input type="hidden" name="strRMALineSysID" id="strRMALineSysID" />
-				<html:hidden property="quoteId" styleId="quoteId" />
-			</html:form>
+				<form:hidden path="quoteId" id="quoteId" />
+			</form:form>
 			<!--  My Quotes section -->
 			<div class="container-fluid">
 				<div class="row bg-title">

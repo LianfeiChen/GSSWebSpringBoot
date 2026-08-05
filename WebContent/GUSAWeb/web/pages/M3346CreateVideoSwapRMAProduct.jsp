@@ -1,4 +1,4 @@
-
+﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
@@ -54,15 +54,15 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-								<html:form action="/m3346CreateVideoSwapRMAAction.do" styleId="m3344CreateAESRMAForm"
-									styleClass="form-horizontal" method="post">
+								<form:form action="${ctx}/m3346CreateVideoSwapRMAAction" id="m3344CreateAESRMAForm"
+									cssClass="form-horizontal" method="post" modelAttribute="m3344CreateAESRMAForm">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
 												<label for="sn" class="control-label"><!--Serial Number --><mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER" /></label>
 												<div class="input-group m-t-10">
-													<html:text styleId="sn" property="sn" onchange="$('#divUnitInfo').hide();"
-														styleClass="validate[required] form-control AUTO_UPPERCASE" />
+													<form:input id="sn" path="sn" onchange="$('#divUnitInfo').hide();"
+														cssClass="validate[required] form-control AUTO_UPPERCASE" />
 													<span class="input-group-btn">
 														<button type="button" onclick="searchSN(this.form)"
 															class="btn waves-effect waves-light btn-danger btn-custom collapseble"><!--Search --><mtag:message key="WEB.M1801SEARCHSN.SEARCH" /></button>
@@ -96,14 +96,14 @@
 																		<tr>
 																			<td>
 																				<label> *<mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" /> </label><br/>
-																				<html:select property="problemCode" styleClass="validate[required] form-control" styleId="problemCode">
-																					<html:optionsCollection property="problemList" />
-																				</html:select>
+																				<form:select path="problemCode" cssClass="validate[required] form-control" id="problemCode">
+																																	<form:options items="${m3344CreateAESRMAForm.problemList}" itemValue="value" itemLabel="label" />
+																				</form:select>
 																			</td>
 																		</tr>
 																		<tr>
 																			<td><label> *<mtag:message key="WEB.M3340CREATERMAPROBLEM.ENTER_PROBLEM" /><!-- Enter Problem Notes --></label><br/>
-																			<html:textarea styleClass="validate[required] form-control" property="problemNotes" /></td>
+																			<form:textarea cssClass="validate[required] form-control" path="problemNotes" /></td>
 																		</tr>
 																		<tr>
 																			<td class="text-right"><input type="button" name="btnNext" class="btn waves-effect waves-light btn-danger btn-custom collapseble"
@@ -118,12 +118,12 @@
 											</div>
 										</div>
 									</div>
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-									<html:hidden property="chosenVRItemId" styleId="chosenVRItemId" />
-									<html:hidden property="chosenItem" styleId="chosenItem" />
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+									<form:hidden path="chosenVRItemId" id="chosenVRItemId" />
+									<form:hidden path="chosenItem" id="chosenItem" />
 									
-								</html:form>
+								</form:form>
 							</div>
 
 						</div>
@@ -141,3 +141,4 @@
 	</script>
 </body>
 </html>
+

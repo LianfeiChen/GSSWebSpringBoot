@@ -1,4 +1,4 @@
-
+﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
  
@@ -144,7 +144,7 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3342CreateVWRMAAction.do" styleId="m3342CreateVWRMAForm"   styleClass="form-horizontal" method="post"  onsubmit="return checkPOFile(this)">
+								<form:form action="${ctx}/m3342CreateVWRMAAction" id="m3342CreateVWRMAForm"   cssClass="form-horizontal" method="post"  onsubmit="return checkPOFile(this)" modelAttribute="m3342CreateVWRMAForm">
 									<div class="wizard-content">
 									<div class="wizard-pane active" role="tabpanel">
                                 
@@ -198,7 +198,7 @@
 						<td><mtag:message key="WEB.M3340CREATERMACONFIRMATION.ACCESSORIES"/><!--Accessories--></td>
 						<td><c:if test="${not empty m3342CreateVWRMAForm.accList}">
 								<c:forEach items="${m3342CreateVWRMAForm.accList}" var="item" varStatus="itemIndex">
-									<label class="checkbox-inline"> <html:multibox property="accItem" disabled="true"
+									<label class="checkbox-inline"> <form:checkbox path="accItem" disabled="true"
 											value="${item.value}" />${item.label}
 									</label>
 								</c:forEach>
@@ -322,7 +322,7 @@
 						</tr>
 						<tr>
 							<td style="border-top-color: #ffffff;"><mtag:message key="WEB.VATNo" />: </td>
-							<td style="border-top-color: #ffffff;"><html:text styleId="vatNumber" property="vatNumber" styleClass="validate[required, minSize[2]]"
+							<td style="border-top-color: #ffffff;"><form:input id="vatNumber" path="vatNumber" cssClass="validate[required, minSize[2]]"
 							  maxlength="20" onchange="updateVATFee(this.value)"/></td>
 						</tr>
 						<c:if test="${country_group=='EEA'}">
@@ -359,7 +359,7 @@
 						</tr>
 						<tr id="trPO"  style="display:none;">
 							<td><label class="requiredLabel"><mtag:message key="WEB.M3340CREATERMACONFIRMATION.PO_NUMBER:"/></label></td>
-							<td> <html:text styleId="po" styleClass="validate[required]" property="po"/></td>
+							<td> <form:input id="po" cssClass="validate[required]" path="po"/></td>
 						</tr>
 						<tr id="trPOFile"  style="display:none;">
 							<td><label ><mtag:message key="WEB.UPLOAD"/> <mtag:message key="WEB.M3340CREATERMACONFIRMATION.PO"/></label></td>
@@ -412,9 +412,9 @@
                            
 									
 									</div>
-									<html:hidden property="method" styleId="method" value="finishRMA" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="method" id="method" value="finishRMA" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>

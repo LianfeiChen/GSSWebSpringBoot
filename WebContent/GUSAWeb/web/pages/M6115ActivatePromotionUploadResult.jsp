@@ -1,4 +1,4 @@
-<%@ include file="/Header/TagHeader.jsp"%>
+﻿<%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <head>
 	<c:if test="${m6115ActivatePSSActionForm.method!='getEmailContent'}">
@@ -154,7 +154,7 @@
 		</c:if>
 		<!-- .row -->
 
-		<html:form action="/activatePSS.do"  styleId="m6115ActivatePSSActionForm" styleClass="form-horizontal" method="post">
+		<form:form action="${ctx}/activatePSS"  id="m6115ActivatePSSActionForm" cssClass="form-horizontal" method="post" modelAttribute="m6115ActivatePSSActionForm">
 			<div class="border-box">
 				<div class="form-group m-b-0">
 						<div class="col-md-12 text-left">
@@ -178,15 +178,15 @@
 									</div>
 								</div>
 
-								<html:hidden property="method" styleId="method" value="layoutUploadSNs"/>
-								<html:hidden property="contactEmail" styleId="contactEmail"  />
-								<html:hidden property="companyName" styleId="companyName"  />
+								<form:hidden path="method" id="method" value="layoutUploadSNs"/>
+								<form:hidden path="contactEmail" id="contactEmail"  />
+								<form:hidden path="companyName" id="companyName"  />
 							</div>
 						</div>
 
 				</div>
 			</div>
-		</html:form>
+		</form:form>
 	</div>
 	<c:if test="${m6115ActivatePSSActionForm.method!='getEmailContent'}">
 	<footer class="footer text-center"><mtag:message key="WEB.CONTACT-APAC.COPRIGHT_RESERVED" /></footer>

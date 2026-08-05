@@ -1,4 +1,4 @@
-<%@ include file="/Header/TagHeader.jsp"%>
+﻿<%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <head>
 <head>
@@ -56,14 +56,14 @@
 	<div id="wrapper">
 
 
-		<html:form action="/commonAddressAction.do" styleId="commonAddressForm" styleClass="form-horizontal" method="post">
+		<form:form action="${ctx}/commonAddressAction" id="commonAddressForm" cssClass="form-horizontal" method="post" modelAttribute="commonAddressForm">
 		<!-- page content -->
 			<jsp:include page='/GUSAWeb/web/pages/misc/AddressTemplateInc.jsp'>
 				<jsp:param name="addressPrefix" value="ship" />
 			</jsp:include>
-			<html:hidden property="method" styleId="method" />
-			<html:hidden property="shipAddressId" styleId="shipAddressId" />
-		</html:form>
+			<form:hidden path="method" id="method" />
+			<form:hidden path="shipAddressId" id="shipAddressId" />
+		</form:form>
 	</div>
 
 </body>

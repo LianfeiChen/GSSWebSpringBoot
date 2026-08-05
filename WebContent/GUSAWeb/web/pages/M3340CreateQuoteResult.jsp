@@ -62,7 +62,7 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3340CreateRMAAction.do" styleId="m3340CreateRMAForm" styleClass="form-horizontal"
+								<form:form action="${ctx}/m3340CreateRMAAction" id="m3340CreateRMAForm" class="form-horizontal" modelAttribute="m3340CreateRMAForm"
 									method="post">
 									<div class="wizard-content" id="divPrint">
 										<div class="wizard-pane active" role="tabpanel">
@@ -118,11 +118,11 @@
 											</div>
 
 										</div>
-										<html:hidden property="funcId" styleId="funcId" />
-										<html:hidden property="method" styleId="method" value="layoutConfirmation" />
-										<html:hidden property="formEncode" styleId="formEncode"   />
-									</div>	
-								</html:form>
+										<form:hidden path="funcId" id="funcId" />
+										<form:hidden path="method" id="method" />
+										<form:hidden path="formEncode" id="formEncode" />
+									</div>
+								</form:form>
 							</div>
 
 						</div>
@@ -136,6 +136,9 @@
 		</div>
 	</div>
 	<script type="text/javascript">
+		if(!$('#method').val()) {
+			$('#method').val('layoutConfirmation');
+		}
 		$('#liCreate${m3340CreateRMAForm.funcId!="M3341"?"RMA":"Upgrade"}').addClass('active');
 		$('#liEnterSNTab').addClass('done');
 		$('#liProblemTab').addClass('done');

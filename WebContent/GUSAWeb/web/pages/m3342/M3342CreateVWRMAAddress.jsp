@@ -1,4 +1,4 @@
-<%@ include file="/Header/TagHeader.jsp"%>
+﻿<%@ include file="/Header/TagHeader.jsp"%>
 <html>
  
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
@@ -185,7 +185,7 @@ function updateStateList(country)
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3342CreateVWRMAAction.do" styleId="m3342CreateVWRMAForm" styleClass="form-horizontal" method="post"  >								
+								<form:form action="${ctx}/m3342CreateVWRMAAction" id="m3342CreateVWRMAForm" cssClass="form-horizontal" method="post"   modelAttribute="m3342CreateVWRMAForm">								
 									<div class="wizard-content">
                             <div class="wizard-pane active" role="tabpanel">
                                 <div class="form-group">
@@ -197,51 +197,51 @@ function updateStateList(country)
 					              <div class="col-sm-12 col-xs-12">
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M3210CREATEPARTSORDERADDRESS.CONTACT_NAME"/><!--*Contact Name--></label>
-					                    <html:text property="contactName" styleId="contactName" maxlength="30"  styleClass="validate[required] form-control"/>
+					                    <form:input path="contactName" id="contactName" maxlength="30"  cssClass="validate[required] form-control"/>
 					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M1110ADDMODIFYBRANCH.COMPANY_NAME"/><!--*Company Name--></label>
-					                    <html:text property="companyName" styleId="companyName" maxlength="100"  styleClass="validate[required] form-control" /> 
+					                    <form:input path="companyName" id="companyName" maxlength="100"  cssClass="validate[required] form-control" /> 
 					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M1110ADDMODIFYBRANCH.COUNTRY"/><!--*Country--></label>
-					                    <html:select property="country"  styleClass="validate[required] form-control" styleId="country" onchange="updateStateList(this.value);">
-												<html:optionsCollection property="countryList" />
-										</html:select> 
+					                    <form:select path="country"  cssClass="validate[required] form-control" id="country" onchange="updateStateList(this.value);">
+												<form:options items="${m3342CreateVWRMAForm.countryList}" itemValue="value" itemLabel="label" />
+										</form:select>
 					                  </div>	
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M3210CREATEPARTSORDERADDRESS.SHIPPING_ADDRESS_LINE_1"/><!--*Shipping Address Line 1--></label>
-					                    <html:text property="address1" styleId="address1" maxlength="50"  styleClass="validate[required] form-control" /> 
+					                    <form:input path="address1" id="address1" maxlength="50"  cssClass="validate[required] form-control" /> 
 					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M3210CREATEPARTSORDERADDRESS.SHIPPING_ADDRESS_LINE_2"/><!--Shipping Address Line 2--></label>
-					                    <html:text property="address2" styleId="address2" maxlength="50"  styleClass="form-control"  /> 
+					                    <form:input path="address2" id="address2" maxlength="50"  cssClass="form-control"  /> 
 					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M1110ADDMODIFYBRANCH.CITY"/><!--*City--></label>
-					                    <html:text property="city" styleId="city" maxlength="30"  styleClass="validate[required] form-control" />
+					                    <form:input path="city" id="city" maxlength="30"  cssClass="validate[required] form-control" />
 					                  </div>
 					                  
 					                  
 					                  <div class="form-group">
 					                    <label id="lblState"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.STATE/PROVINCE"/><!-- State / Province --></label>
 					                    <div id="divState">
-					                    <html:select property="state"  styleClass="validate[required] form-control" styleId="state">
-											<html:optionsCollection property="stateList" />
-										</html:select> 
+					                    <form:select path="state"  cssClass="validate[required] form-control" id="state">
+											<form:options items="${m3342CreateVWRMAForm.stateList}" itemValue="value" itemLabel="label" />
+										</form:select>
 										</div>
 					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M1110ADDMODIFYBRANCH.ZIP/POSTAL_CODE"/><!--*Zip/ Postal Code--></label>
-					                    <html:text property="postalcode" styleId="postalcode" maxlength="10"  styleClass="validate[required] form-control" />
+					                    <form:input path="postalcode" id="postalcode" maxlength="10"  cssClass="validate[required] form-control" />
 					                  </div>
  									  <div class="form-group">
 					                    <label><mtag:message key="WEB.M3210CREATEPARTSORDERADDRESS.CONTACT_PHONE"/><!--*Contact Phone--></label>
-					                    <html:text property="phone" styleId="phone" maxlength="14"  styleClass="validate[required] form-control"/>
+					                    <form:input path="phone" id="phone" maxlength="14"  cssClass="validate[required] form-control"/>
 					                  </div>
                					      <div class="form-group">
 					                    <label><mtag:message key="WEB.M3210CREATEPARTSORDERADDRESS.CONTACT_EMAIL"/><!--*Contact Email--></label>
-					                    <html:text property="email" styleId="email" maxlength="100"  styleClass="validate[required,custom[email]] form-control"/>
+					                    <form:input path="email" id="email" maxlength="100"  cssClass="validate[required,custom[email]] form-control"/>
 					                  </div>
 
 										<div class="wizard-buttons">
@@ -257,10 +257,10 @@ function updateStateList(country)
 
 
 									</div>
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-									<html:hidden property="shipAddressId" styleId="shipAddressId" />
-								</html:form>
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+									<form:hidden path="shipAddressId" id="shipAddressId" />
+								</form:form>
 							</div>
 
 						</div>

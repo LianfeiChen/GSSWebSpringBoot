@@ -17,11 +17,11 @@ import javax.servlet.http.HttpSession;
 import javax.xml.bind.JAXBException;
 
 import com.getac.gss.constants.RmaStatus;
+import com.getac.gss.web.GSSBaseController;
+import com.mitac.utils.*;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
 import org.apache.struts.util.LabelValueBean;
 
 import com.getac.gss.service.rma.RMACreationBean;
@@ -31,26 +31,47 @@ import com.mitac.mail.DownPage;
 import com.mitac.struts.ActionFormEncoder;
 import com.mitac.struts.GSSActionForm;
 import com.mitac.struts.MSSAction;
-import com.mitac.utils.Calendar;
-import com.mitac.utils.ListTool;
-import com.mitac.utils.MSSException;
-import com.mitac.utils.NullTranslator;
-import com.mitac.utils.WebUtil;
 
 import MSS.M3000.M3300.M3347Bean;
 import MSS.Query.InitFormUtilBean;
 import MSS.Query.UnitWarrantyInfoBean;
 import MSS.Query.M3300.getRMAInfoBean;
 import barcode.html.DragBarcode;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 /**
  * Create GSS 2.0 AES (Advanced Exchange) RMA action
  * @author LianFei
  *
  */
-
-public class M3350CreateAESRMAAction extends MSSAction
+@Controller
+public class M3350CreateAESRMAAction extends GSSBaseController
 {
+	private final Map<String, Object>  m3350Map = JavaLangUtil.buildMap(
+			"m3350CreateAESRMAProduct" ,"/GUSAWeb/web/pages/m3350/M3350CreateAESRMAProduct",
+			"m3350CreateAESRMAAddress" ,"/GUSAWeb/web/pages/m3350/M3350CreateAESRMAAddress",
+			"m3350CreateAESRMAProblem" ,"/GUSAWeb/web/pages/m3350/M3350CreateAESRMAProblem",
+			"m3350CreateAESRMAShipment" ,"/GUSAWeb/web/pages/m3350/M3350CreateAESRMAShipment",
+			"m3350CreateAESRMAConfirmation" ,"/GUSAWeb/web/pages/m3350/M3350CreateAESRMAConfirmation",
+			"m3350CreateAESRMASuccess" ,"/GUSAWeb/web/pages/m3350/M3350CreateAESRMASuccess",
+			"aesLusApproved" ,"/M3000/M3300/M3347AES_LUS_success"
+	);
+	/**
+	 *action process, main entrance of the Action
+	 * @throws Exception
+	 */
+	@RequestMapping(value = {"/m3350CreateAESRMAAction", "/m3350CreateAESRMAAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m3340CreateRMAForm") M3340CreateRMAActionForm form, HttpServletRequest request,
+	                      HttpServletResponse response, Model model) {
+		String fw =  super.execute(form,request, response);
+		model.addAttribute("m3340CreateRMAForm", form);
+		Object mapFw =  m3350Map.get(fw);
+		return null!=mapFw?mapFw.toString():fw;
+	}
 	/**
 	 * for send Email, we don't need to check login
 	 */
@@ -66,10 +87,9 @@ public class M3350CreateAESRMAAction extends MSSAction
 	 * throw error message when sn was not found
 	 * @param form
 	 * @param nextPage
-	 * @param mapping
 	 * @return
 	 */
-	private ActionForward throwError(M3340CreateRMAActionForm form, String nextPage,ActionMapping mapping, 
+	private String throwError(M3340CreateRMAActionForm form, String nextPage,
 		String msg,HttpSession session )
 	{
 		if(msg==null){
@@ -77,7 +97,7 @@ public class M3350CreateAESRMAAction extends MSSAction
 			+ "<span>Please contact Getac Help Desk at "+session.getAttribute("gro_service_contact")+" to submit the RMA.</span>";
 		}
 		form.setMessage(msg, GSSActionForm.ERROR_MESSAGE);
-		return mapping.findForward(nextPage);
+		return  nextPage;
 	}
 	 
 	 
@@ -116,7 +136,7 @@ public class M3350CreateAESRMAAction extends MSSAction
 	 * @throws Exception 
 	 */
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm form, HttpServletRequest request,
+	public String processAction(@ModelAttribute ActionForm form, HttpServletRequest request,
 		HttpServletResponse response, DBBean db) throws Exception 
 	{
 		M3340CreateRMAActionForm actionForm = (M3340CreateRMAActionForm) form;
@@ -165,7 +185,7 @@ public class M3350CreateAESRMAAction extends MSSAction
 	            	if(isVR){
 	            		String msg=" Error: <br> Can NOT create Video Solution RMA here, please "
 		                        + " use menu item <b>Video</b> to create its RMA. ";
-	            		return throwError(  actionForm,   nextPage,  mapping,msg,session );
+	            		return throwError(  actionForm,   nextPage,   msg,session );
 	            	}
 	            	
 	            	
@@ -175,20 +195,20 @@ public class M3350CreateAESRMAAction extends MSSAction
 					//check expiry date or warranty info
 					if(CollectionUtils.isEmpty(warrantyList))
 					{
-						return throwError(  actionForm,   nextPage,  mapping,null,session );
+						return throwError(  actionForm,   nextPage,null,session );
 					}
 					Object oDate = warrantyList.get(0).get("WARRANTY_EXPIRED_DATE") ;
 					Date expiryDate = (oDate instanceof Date)?(Date)oDate:null;
 					if(null==expiryDate)
 					{
-						return throwError(  actionForm,   nextPage,  mapping,null,session );
+						return throwError(  actionForm,   nextPage,null,session );
 					}
 					
 					if( expiryDate.before(new Date())){
 						//out of warranty
 						String msg="Error: <br> SERIAL NUMBER [" + sn + "] is out of warranty.";
 							msg =  msg+" <br>\r\n Getac can't provide AES service for it.\r\n"  ;
-		                return throwError(  actionForm,   nextPage,  mapping,msg,session );
+		                return throwError(  actionForm,   nextPage,   msg,session );
 					}
 					
 					//check if covered by AES
@@ -198,7 +218,7 @@ public class M3350CreateAESRMAAction extends MSSAction
 						//not confirmed by AES
 						String msg="Error: <br>Advance Exchange Service is NOT confirmed for    SERIAL NUMBER [" + sn + "]."
 							+  "<span>Please contact Getac Help Desk at "+session.getAttribute("gro_service_contact")+" to submit the RMA.</span>";
-		                return throwError(  actionForm,   nextPage,  mapping,msg,session );
+		                return throwError(  actionForm,   nextPage,   msg,session );
 					}
 					actionForm.setWarrantyExpiryDate(expiryDate);
 					
@@ -344,7 +364,7 @@ public class M3350CreateAESRMAAction extends MSSAction
 		actionForm.setFormEncode(encode);
 		actionForm.setMessage(msg);
 		
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	 
 	 
@@ -421,8 +441,7 @@ public class M3350CreateAESRMAAction extends MSSAction
 	  
 	/**
 	 * send auto email to customer and TPM Admin 
-	 * @param db
-	 * @param actionForm
+	 * @param oDB
 	 * @param request
 	 * @throws MalformedURLException 
 	 */
@@ -459,31 +478,4 @@ public class M3350CreateAESRMAAction extends MSSAction
 		// send mail by invoking web url
 		downPage.download();		
 	}
-	
-	 
- 
-	 
- 
-	 
-	/**
-	 * get TPM Address of an RMA
-	 * @param rmaId
-	 * @param db
-	 * @return
-	 * @throws SQLException
-	 */
-//	private Map<String,Object> getTpmAddress(String rmaId, DBBean db) throws SQLException
-//	{
-//		getRMAInfoBean rmaBean = new getRMAInfoBean();
-//		rmaBean.setRmaBatchSysId(rmaId);
-//		Hashtable<String, Object>[] rmaInfo = rmaBean.getRMAInfo(db);
-//		if(rmaInfo==null)
-//			return null;
-//		String depotAddressId = (String)rmaInfo[0].get("DEPOT_SYS_ID");
-//		Map<String, Object> recipientAddr = new RMAQueryBean().getOrgDefaultAddress(depotAddressId, "1", db);
-//		return recipientAddr;
-//	}
-	 
- 
- 
 }

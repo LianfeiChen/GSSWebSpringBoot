@@ -1,4 +1,4 @@
-
+﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
@@ -199,7 +199,7 @@ function gotoPrevPage(){
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3342CreateVWRMAAction.do" styleId="m3342CreateVWRMAForm" styleClass="form-horizontal" method="post"  >
+								<form:form action="${ctx}/m3342CreateVWRMAAction" id="m3342CreateVWRMAForm" cssClass="form-horizontal" method="post"   modelAttribute="m3342CreateVWRMAForm">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
@@ -217,36 +217,36 @@ function gotoPrevPage(){
 																<div class="form-group">
 																	<label class="control-label col-md-3"> *<!-- Primary Fault --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.FAULT" /> </label>
 																	<div class="col-md-7">
-																		<html:select property="primaryFaultArea" onchange="updateProblemList('problemCode', this.value)"
-																			styleClass="validate[required] form-control" styleId="primaryFaultArea">
-																			<html:optionsCollection property="faultAreaList" />
-																		</html:select>
+																		<form:select path="primaryFaultArea" onchange="updateProblemList('problemCode', this.value)"
+																			cssClass="validate[required] form-control" id="primaryFaultArea">
+																																					<form:options items="${m3342CreateVWRMAForm.faultAreaList}" itemValue="value" itemLabel="label" />
+																		</form:select>
 																	</div>
 																</div>
 																<div class="form-group">
 																	<label class="control-label col-md-3"> *<!-- Problem --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" /> </label>
 																	<div class="col-md-7">
-																		<html:select property="problemCode"  styleClass="validate[required] form-control" onchange="changeProblemCode();" styleId="problemCode">
-																			<html:optionsCollection property="problemList" />
-																		</html:select>
+																		<form:select path="problemCode"  cssClass="validate[required] form-control" onchange="changeProblemCode();" id="problemCode">
+																																					<form:options items="${m3342CreateVWRMAForm.problemList}" itemValue="value" itemLabel="label" />
+																		</form:select>
 																	</div>
                                                                     <span class="col-md-2" id="primaryPrice"></span>
 																</div>
                                                                 <div class="form-group">
                                                                     <label class="control-label col-md-3"> <!-- Secondary Fault --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.2ND_FAULT" /> </label>
                                                                     <div class="col-md-7">
-                                                                        <html:select property="secondFaultArea" onchange="updateProblemList('secondProblemCode',this.value)"
-                                                                                     styleClass="form-control" styleId="secondFaultArea">
-                                                                            <html:optionsCollection property="faultAreaList" />
-                                                                        </html:select>
+                                                                        <form:select path="secondFaultArea" onchange="updateProblemList('secondProblemCode',this.value)"
+                                                                                     cssClass="form-control" id="secondFaultArea">
+																																					<form:options items="${m3342CreateVWRMAForm.faultAreaList}" itemValue="value" itemLabel="label" />
+                                                                        </form:select>
                                                                     </div>
                                                                 </div>
                                                                 <div class="form-group">
                                                                     <label class="control-label col-md-3"> <!-- Secondary Problem --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" /> </label>
                                                                     <div class="col-md-7">
-                                                                        <html:select property="secondProblemCode"  styleClass="form-control" onchange="changeProblemCode();" styleId="secondProblemCode">
-                                                                            <html:optionsCollection property="problemList" />
-                                                                        </html:select>
+                                                                        <form:select path="secondProblemCode"  cssClass="form-control" onchange="changeProblemCode();" id="secondProblemCode">
+																																					<form:options items="${m3342CreateVWRMAForm.problemList}" itemValue="value" itemLabel="label" />
+                                                                        </form:select>
                                                                     </div>
 
                                                                     <span class="col-md-2" id="secondPrice"></span>
@@ -254,9 +254,9 @@ function gotoPrevPage(){
 																<c:if test="${m3342CreateVWRMAForm.warrantyId=='1'}">
 																<div class="col-md-offset-3">
 																	<h2><!-- Total: --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.TOTAL" />
-																	        <html:select property="currency" styleId="currency" onchange="changeProblemCode()">
-																				<html:optionsCollection property="currencyList"/>
-																			</html:select>
+																	        <form:select path="currency" id="currency" onchange="changeProblemCode()">
+																										<form:options items="${m3342CreateVWRMAForm.currencyList}" itemValue="value" itemLabel="label" />
+																			</form:select>
 																			<span id="lbTotalPrice"></span></h2>
 																</div>
 																</c:if>
@@ -269,8 +269,8 @@ function gotoPrevPage(){
 																					<c:if test="${not empty m3342CreateVWRMAForm.accList}">
 																						<c:forEach items="${m3342CreateVWRMAForm.accList}" var="item" varStatus="itemIndex">
 																							<label class="checkbox-inline">
-																							<html:multibox property="accItem"
-																								styleId="accItem${itemIndex.index}" value="${item.value}" /> ${item.label}</label>
+																							<form:checkbox path="accItem"
+																								id="accItem${itemIndex.index}" value="${item.value}" /> ${item.label}</label>
 																						</c:forEach>
 																					</c:if>
 																				</div>
@@ -295,7 +295,7 @@ function gotoPrevPage(){
 																<div class="form-group">
 																	<label class="control-label col-md-3"><mtag:message key="WEB.M3342CREATEVWRMA.CUSTOMER_REF" /> <!-- Reference No. (optional) --> </label>
 																	<div class="col-md-9">
-																		<html:text property="customerRefNo" styleClass=" form-control validate[maxSize[20]]" maxlength="20"/>
+																		<form:input path="customerRefNo" cssClass=" form-control validate[maxSize[20]]" maxlength="20"/>
 																	</div>
 																</div>
 															<div class="form-group">
@@ -303,7 +303,7 @@ function gotoPrevPage(){
 																	<mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" />
 																	<mtag:message key="WEB.M3340CREATERRMAPROBLEM.NOTES" /> </label>
 																<div class="col-md-9">
-																	<html:textarea styleClass="validate[required,maxSize[500]] form-control "  property="problemNotes"/>
+																	<form:textarea cssClass="validate[required,maxSize[500]] form-control "  path="problemNotes"/>
 																</div>
 															</div>
 															<c:if test="${m3342CreateVWRMAForm.warrantyId=='0'}">
@@ -347,7 +347,7 @@ function gotoPrevPage(){
 															<div class="form-group">
 																<label class="control-label col-md-3"><mtag:message key="WEB.M3340CREATERRMAPROBLEM.WINDOWS_USERNAME" /><!-- Windows Username (optional)  --></label>
 																<div class="col-md-9">
-																	<html:text styleClass="form-control" property="windowsUsername" styleId="windowsUserName" maxlength="100"/>
+																	<form:input cssClass="form-control" path="windowsUsername" id="windowsUserName" maxlength="100"/>
 																</div>
 															</div>
 
@@ -355,7 +355,7 @@ function gotoPrevPage(){
 															<div class="form-group">
 																<label class="control-label col-md-3"><mtag:message key="WEB.M3340CREATERRMAPROBLEM.WINDOWS_PASSWORD" /> <!-- Windows Password (optional) --> </label>
 																<div class="col-md-9">
-																	<html:text styleClass="form-control" property="windowsPassword" styleId="windowsPassword"  maxlength="100"/>
+																	<form:input cssClass="form-control" path="windowsPassword" id="windowsPassword"  maxlength="100"/>
 																</div>
 															</div>
 
@@ -371,9 +371,9 @@ function gotoPrevPage(){
 
 
 									</div>
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>
@@ -393,3 +393,4 @@ function gotoPrevPage(){
 	</script>
 </body>
 </html>
+

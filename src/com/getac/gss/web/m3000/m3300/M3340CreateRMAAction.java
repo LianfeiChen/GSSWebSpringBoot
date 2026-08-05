@@ -33,7 +33,6 @@ import com.ups.service.pickup.UPSPickupRESTResponse;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.struts.action.Action;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.util.LabelValueBean;
 

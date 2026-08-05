@@ -190,7 +190,7 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-								<html:form action="/m3340CreateRMAAction.do" styleId="m3340CreateRMAForm" styleClass="form-horizontal"
+								<form:form action="${ctx}/m3340CreateRMAAction" id="m3340CreateRMAForm" class="form-horizontal" modelAttribute="m3340CreateRMAForm"
 									method="post">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
@@ -207,9 +207,9 @@
 
 															<div class="form-group">
 																<label>*Shipping Address Line </label>
-																<html:text property="address1" styleId="address1" maxlength="200"
-																	styleClass="validate[required] form-control" />
-																	
+																<form:input path="address1" id="address1" maxlength="200"
+																	cssClass="validate[required] form-control" />
+
 																	
 																<input type="text" name="shiptocity" tabindex="11" value="" id="shiptocity" class="fieldinput2 validate[required]" style="margin: 0px; padding: 5px; box-sizing: border-box; border-style: solid; border-width: 1px; display: inline-block; color: rgb(143, 143, 143); float: left; font-size: 13px; font-weight: bold; width: 200px; outline: none;" />
 																<input type="text" name="shiptozip" tabindex="14" value="" id="shiptozip" class="fieldinput2 validate[required]" style="margin: 0px; padding: 5px; box-sizing: border-box; border-style: solid; border-width: 1px; display: inline-block; color: rgb(143, 143, 143); float: left; font-size: 13px; font-weight: bold; width: 200px; outline: none;" />
@@ -234,11 +234,11 @@
 
 
 									</div>
-									<html:hidden property="funcId" styleId="funcId" />
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-									<html:hidden property="shipAddressId" styleId="shipAddressId" />
-								</html:form>
+									<form:hidden path="funcId" id="funcId" />
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+									<form:hidden path="shipAddressId" id="shipAddressId" />
+								</form:form>
 							</div>
 							<div id="result">
 							</div>

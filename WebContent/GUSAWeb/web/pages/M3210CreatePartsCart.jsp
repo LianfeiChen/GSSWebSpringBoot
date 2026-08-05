@@ -1,4 +1,4 @@
-
+﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <c:if test="${is_KA=='Y'}">
@@ -54,8 +54,8 @@
 					<!-- /.col-lg-12 -->
 				</div>
  <!-- /.row -->
-				<html:form action="/m3210CreatePartsOrderAction.do" styleId="m3210CreatePartsOrderForm"
-					styleClass="form-horizontal " method="post">
+				<form:form action="${ctx}/m3210CreatePartsOrderAction" id="m3210CreatePartsOrderForm"
+					cssClass="form-horizontal " method="post" modelAttribute="m3210CreatePartsOrderForm">
 
 					<div class="row">
 						<div class="col-md-9 col-lg-9 col-sm-7">
@@ -145,9 +145,9 @@
 					<input type="hidden" name="selfMaintainPartId" id="selfMaintainPartId" />
 					<input type="hidden" name="sn" id="sn" />
 
-					<html:hidden property="method" styleId="method" />
-					<html:hidden property="formEncode" styleId="formEncode" />
-				</html:form>
+					<form:hidden path="method" id="method" />
+					<form:hidden path="formEncode" id="formEncode" />
+				</form:form>
 
 			</div>
 			<!-- /.row -->

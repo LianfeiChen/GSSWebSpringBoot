@@ -1,4 +1,4 @@
-
+﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <c:if test="${isVideo=='true'}">
@@ -68,8 +68,8 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-								<html:form action="/m3344CreateAESRMAAction.do" styleId="m3344CreateAESRMAForm" styleClass="form-horizontal"
-									method="post">
+								<form:form action="${ctx}/m3344CreateAESRMAAction" id="m3344CreateAESRMAForm" cssClass="form-horizontal"
+									method="post" modelAttribute="m3344CreateAESRMAForm">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 
@@ -189,9 +189,9 @@
 
 
 									</div>
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>

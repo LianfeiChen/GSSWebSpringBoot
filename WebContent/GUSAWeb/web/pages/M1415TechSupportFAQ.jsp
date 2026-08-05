@@ -1,4 +1,4 @@
-
+﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
 
@@ -38,7 +38,7 @@
 					</header>
 
 
-					<html:form action="/m1415TechSupportFAQAction.do">
+					<form:form action="${ctx}/m1415TechSupportFAQAction">
 						<div class="faq-search-box-container">
 							<input type="submit" value="Find" class="faq-serial-search-button"></input>
 							<div class="faq-search-container">
@@ -46,7 +46,7 @@
 							</div>
 						</div>
 						<input type="hidden" name="method" id="method" value="searchSN" />
-					</html:form>
+					</form:form>
 
 					<br/>
 					<div class="faq-search-box-container faq-search-container">

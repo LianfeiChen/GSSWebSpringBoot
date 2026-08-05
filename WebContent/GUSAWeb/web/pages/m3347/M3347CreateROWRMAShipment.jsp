@@ -1,4 +1,4 @@
-
+﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
  
@@ -61,7 +61,7 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3347CreateROWRMAAction.do" styleId="m3347CreateROWRMAForm"   styleClass="form-horizontal" method="post"  >
+								<form:form action="${ctx}/m3347CreateROWRMAAction" id="m3347CreateROWRMAForm"   cssClass="form-horizontal" method="post"   modelAttribute="m3347CreateROWRMAForm">
 									<div class="wizard-content">
 										<div class="row wizard-pane active" role="tabpanel">
 											
@@ -115,52 +115,52 @@
                                                             	<table>
 														<tr>
 															<td><!-- Contact Name:  --> <mtag:message key="WEB.M3210CREATEPARTSORDERCONFIRMATION.CONTACT_NAME" /></td>
-															<td><html:text styleClass="validate[required] form-control" property="pickupContactName" />
+															<td><form:input cssClass="validate[required] form-control" path="pickupContactName" />
 															</td>
 														</tr>
 														<tr>
 															<td><!-- Company Name:  --> <mtag:message key="WEB.M1190GUSAUSERADDRESS.COMPANY_NAME" /></td>
-															<td><html:text styleClass="validate[required] form-control" property="pickupCompanyName" />
+															<td><form:input cssClass="validate[required] form-control" path="pickupCompanyName" />
 															</td>
 														</tr>
 														<tr>
 															<td><!-- Country:  --> <mtag:message key="WEB.M1190GUSAUSERADDRESS.COUNTRY" /></td>
 															
-															<td><html:select property="pickupCountry" styleClass="validate[required] form-control"  styleId="pickupCountry"  >
-																	<html:optionsCollection property="countryList" />
-																</html:select>  </td>
+															<td><form:select path="pickupCountry" cssClass="validate[required] form-control"  id="pickupCountry"  >
+																	<form:options items="${m3347CreateROWRMAForm.countryList}" itemValue="value" itemLabel="label" />
+																</form:select>  </td>
 														</tr>
 														<tr>
 															<td><!--  Address 1: --> <mtag:message key="WEB.M1190GUSAUSERADDRESS.ADDRESS_1" /></td>
-															<td><html:text styleClass="validate[required]  form-control" property="pickupAddress1" /></td>
+															<td><form:input cssClass="validate[required]  form-control" path="pickupAddress1" /></td>
 														</tr>
 														<tr>
 															<td><!--  Address 2: --> <mtag:message key="WEB.M1110ADDMODIFYBRANCH.ADDRESS_2" /></td>
-															<td><html:text styleClass="form-control" property="pickupAddress2" /></td>
+															<td><form:input cssClass="form-control" path="pickupAddress2" /></td>
 														</tr>
 														<tr>
 															<td><!-- City:  --> <mtag:message key="WEB.M1190GUSAUSERADDRESS.CITY" /></td>
-															<td><html:text styleClass="validate[required] form-control" property="pickupCity" /></td>
+															<td><form:input cssClass="validate[required] form-control" path="pickupCity" /></td>
 														</tr>
 														<tr>
 															<td><!--  State/Province: --> <mtag:message key="WEB.M1110ADDMODIFYBRANCH.STATE/PROVINCE" /></td>
-															<td><html:text   property="pickupState" styleClass="form-control" styleId="pickupState" />
+															<td><form:input   path="pickupState" cssClass="form-control" id="pickupState" />
 															</td>
 														</tr>
 
 														<tr>
 															<td><!-- Zip/Postal Code:  --> <mtag:message key="WEB.M1190GUSAUSERADDRESS.ZIP/POSTAL_CODE" /></td>
-															<td><html:text styleClass="validate[required] form-control width" property="pickupPostalcode" />
+															<td><form:input cssClass="validate[required] form-control width" path="pickupPostalcode" />
 															</td>
 														</tr>
 														<tr>
 															<td><!-- Contact Phone:  --> <mtag:message key="WEB.M3210CREATEPARTSORDERCONFIRMATION.CONTACT_PHONE" /></td>
-															<td><html:text styleClass="validate[required] form-control width" property="pickupPhone" />
+															<td><form:input cssClass="validate[required] form-control width" path="pickupPhone" />
 															</td>
 														</tr>
 														<tr>
 															<td><!--  Contact Email: --> <mtag:message key="WEB.M3210CREATEPARTSORDERCONFIRMATION.CONTACT_EMAIL" /></td>
-															<td><html:text styleClass="validate[required,custom[email]] form-control width" maxlength="100"  property="pickupEmail" />
+															<td><form:input cssClass="validate[required,custom[email]] form-control width" maxlength="100"  path="pickupEmail" />
 															</td>
 														</tr>
 															</table>
@@ -186,9 +186,9 @@
 										</div>
 									</div>
 									<input type="hidden" name="selfPackaging" id="selfPackaging1" value="N" />
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>

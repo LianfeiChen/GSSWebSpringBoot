@@ -1,4 +1,4 @@
-<%@ include file="/Header/TagHeader.jsp"%>
+﻿<%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <head>
     <%@ include file="/GUSAWeb/web/header/MobileWebHead.jsp"%>
@@ -70,7 +70,7 @@
 
 						<div class="white-box content-box">
 							<div id="exampleValidator" class="wizard">
-								<html:form action="/activatePSS.do" styleId="m6115ActivatePSSActionForm" styleClass="form-horizontal"  enctype="multipart/form-data" method="post">
+								<form:form action="${ctx}/activatePSS" id="m6115ActivatePSSActionForm" cssClass="form-horizontal"  enctype="multipart/form-data" method="post" modelAttribute="m6115ActivatePSSActionForm">
 									<div class="border-box">
 										 	<div class="form-group  m-b-0">
 												<div class="col-md-10 text-left">
@@ -79,20 +79,20 @@
 															<div class="form-group">
 																<label class="col-md-4 control-label requiredLabel"><mtag:message key="WEB.M1190GUSAUSERADDRESS.COMPANY_NAME" /></label>
 																<div class="col-md-8">
-																	<html:text styleClass="max-width-md form-control validate[required]" property="companyName" styleId="companyName" maxlength="100" />
+																	<form:input cssClass="max-width-md form-control validate[required]" path="companyName" id="companyName" maxlength="100" />
 																</div>
 															</div>
 															<div class="form-group">
 																<label class="col-md-4 control-label requiredLabel"><mtag:message key="WEB.M3210CREATEPARTSORDERCONFIRMATION.CONTACT_EMAIL" /></label>
 																<div class="col-md-8">
-																	<html:text styleClass="max-width-md form-control validate[required,custom[email]]" property="contactEmail" styleId="contactEmail" maxlength="100" />
+																	<form:input cssClass="max-width-md form-control validate[required,custom[email]]" path="contactEmail" id="contactEmail" maxlength="100" />
 																</div>
 															</div>
 															<div class="form-group">
 																<label class="col-md-4 control-label requiredLabel"><mtag:message key="WEB.M3230REGISTERPRODUCT.EXCEL_SHEET" /></label>
 																<div class="col-md-8">
 																	<a href="/MSS/downloadFileAction.do?REFERENCE_ID=PSS_CODE_UPLOAD_TEMPLATE"><mtag:message key="WEB.DownloadExample" /></a><br>
-																	<html:file styleClass="max-width-md form-control validate[required]" property="snFile" styleId="snFile"   />
+																	<form:input type="file" cssClass="max-width-md form-control validate[required]" path="snFile" id="snFile"   />
 																</div>
 															</div>
 
@@ -127,7 +127,7 @@
 																	</div>
 																</div>
 															</div>
-															<html:hidden property="method" styleId="method" value="uploadSNs"/>
+															<form:hidden path="method" id="method" value="uploadSNs"/>
 														</div>
 														
 														<div class="col-md-6 col-xs-12">
@@ -158,7 +158,7 @@
 												</div>
 											</div>
 									</div>
-								</html:form>
+								</form:form>
 							</div>
 						</div>
 

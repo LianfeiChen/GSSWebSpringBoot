@@ -1,4 +1,4 @@
-
+﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <c:if test="${is_KA=='Y'}">
@@ -131,8 +131,8 @@
 						</div>
 					</div>
 				</div>
-				<html:form action="/m3210CreatePartsOrderAction.do" styleId="m3210CreatePartsOrderForm"
-					styleClass="form-horizontal " method="post">
+				<form:form action="${ctx}/m3210CreatePartsOrderAction" id="m3210CreatePartsOrderForm"
+					cssClass="form-horizontal " method="post" modelAttribute="m3210CreatePartsOrderForm">
 					<c:if test="${empty m3210CreatePartsOrderForm.partsCategoryList}">
 
 						<div class="row">
@@ -147,8 +147,8 @@
 												<div class="form-group">
 													<label for="sn" class="control-label"><mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER"/><!--Serial Number--></label>
 													<div class="input-group m-t-10">
-														<html:text styleId="sn" property="sn" onchange="$('#divUnitInfo').hide();"
-															styleClass="validate[required] form-control AUTO_UPPERCASE" />
+														<form:input id="sn" path="sn" onchange="$('#divUnitInfo').hide();"
+															cssClass="validate[required] form-control AUTO_UPPERCASE" />
 														<span class="input-group-btn">
 															<button type="button" onclick="submitAction('layoutOrderItems')"
 																class="btn waves-effect waves-light btn-danger btn-custom collapseble"><mtag:message key="WEB.M1801SEARCHSN.SEARCH"/><!--Search--></button>
@@ -193,10 +193,10 @@
 										</ul>
 									</div>
 									<div class="col-md-6">
-										<html:select property="partsCategory" styleClass="form-control" styleId="partsCategory"
+										<form:select path="partsCategory" cssClass="form-control" id="partsCategory"
 											onchange="submitAction('layoutOrderItems');">
-											<html:optionsCollection property="partsCategoryList" />
-										</html:select>
+														<form:options items="${m3210CreatePartsOrderForm.partsCategoryList}" itemValue="value" itemLabel="label" />
+										</form:select>
 									</div>
 
 									<div class="col-md-6 text-right">
@@ -254,10 +254,10 @@
 						</div>
 					</c:if>
 
-					<html:hidden property="selfMaintainPartId" styleId="selfMaintainPartId" />
-					<html:hidden property="method" styleId="method" />
-					<html:hidden property="formEncode" styleId="formEncode" />
-				</html:form>
+					<form:hidden path="selfMaintainPartId" id="selfMaintainPartId" />
+					<form:hidden path="method" id="method" />
+					<form:hidden path="formEncode" id="formEncode" />
+				</form:form>
 			</div>
 			<!-- /.row -->
             <c:if test="${not empty m3210CreatePartsOrderForm.ecrNoticeMsgTag}">
@@ -274,3 +274,4 @@
 	</script>
 </body>
 </html>
+

@@ -1,4 +1,4 @@
-
+﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html xmlns:html="http://www.w3.org/1999/html">
 
@@ -98,17 +98,17 @@
 					<!-- /.col-lg-12 -->
 				</div>
  <!-- /.row -->
-				<html:form action="/m3260CreateVideoPartsOrderAction.do" styleId="m3260CreateVideoPartsOrderForm"
-					styleClass="form-horizontal " method="post">
+				<form:form action="${ctx}/m3260CreateVideoPartsOrderAction" id="m3260CreateVideoPartsOrderForm"
+					cssClass="form-horizontal " method="post" modelAttribute="m3260CreateVideoPartsOrderForm">
 					<div class="centerDiv">${m3260CreateVideoPartsOrderForm.message}</div>
 
 					<div class="row">
 						<div class="col-md-12 col-lg-12 col-sm-9">
 							<div class="panel panel-danger">
 								<div class="panel-heading">Your Cart (<span id="itemCount">${m3260CreateVideoPartsOrderForm.itemSize}</span>  items  )
-                                    Supply Site: <html:select property="tpmOrgId" styleId="tpmOrgId" styleClass="normalSelect" onchange="changeTPM()">
-										<html:optionsCollection property="tpmList" />
-									</html:select>
+																																				Supply Site: <form:select path="tpmOrgId" id="tpmOrgId" cssClass="normalSelect" onchange="changeTPM()">
+																																				<form:options items="${m3260CreateVideoPartsOrderForm.tpmList}" itemValue="value" itemLabel="label" />
+									</form:select>
 									<div class="pull-right">
 
 										<a href="${ctx}/m3260CreateVideoPartsOrderAction.do?method=checkOut">
@@ -172,9 +172,9 @@
 					<!--row -->
 
 
-					<html:hidden property="method" styleId="method" />
-					<html:hidden property="formEncode" styleId="formEncode" />
-				</html:form>
+					<form:hidden path="method" id="method" />
+					<form:hidden path="formEncode" id="formEncode" />
+				</form:form>
 
 			</div>
 			<!-- /.row -->

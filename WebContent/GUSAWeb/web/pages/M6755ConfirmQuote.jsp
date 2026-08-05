@@ -1,4 +1,4 @@
-
+﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
@@ -65,7 +65,7 @@
 							<div class="tab-content">
 								<div class="tab-pane active" role="tabpanel">
 									<div class="clearfix"></div>
-									<html:form action="/m6755MyQuotesAction.do" styleId="m6755MyQuotesForm" styleClass="form-horizontal" method="POST">
+									<form:form action="${ctx}/m6755MyQuotesAction" id="m6755MyQuotesForm" cssClass="form-horizontal" method="POST" modelAttribute="m6755MyQuotesForm">
 										<div class="form-group">
 											<div class="col-md-12">
 												<h3 class="box-title m-b-0"><!--Please confirm your RMA Quote  --><mtag:message key="WEB.M6755CONFIRMQUOTE.PLEASE_CONFIRM" /></h3>
@@ -137,7 +137,7 @@
 																	</tr>
 																	<tr id="trPO" style="display: none;">
 																		<td><label class="requiredLabel"><!--PO Number:  --><mtag:message key="WEB.M3340CREATERMACONFIRMATION.PO_NUMBER:" /></label></td>
-																		<td><html:text styleId="customerPo" styleClass="validate[required]" property="customerPo" /></td>
+																		<td><form:input id="customerPo" cssClass="validate[required]" path="customerPo" /></td>
 																	</tr>
 																</c:if>
                                                                 <c:if test="${m6755MyQuotesForm.isPOCustomer!='1'}">
@@ -157,7 +157,7 @@
 											<div class="col-md-12">
 												<h3 class="box-title text-danger"> <mtag:message key="WEB.M6755CONFIRMQUOTES.YOUR_REMARK" /></h3>
 												<div class="col-lg-12">
-													<html:textarea styleClass="form-control" property="customerRemark" styleId="customerRemark" />
+													<form:textarea cssClass="form-control" path="customerRemark" id="customerRemark" />
 												</div>
 											</div>
 											<div class="col-md-12">
@@ -176,10 +176,10 @@
 
 											</div>
 										</div>
-										<html:hidden property="quoteId" styleId="quoteId" />
+										<form:hidden path="quoteId" id="quoteId" />
 										<input type="hidden" name="isPOCustomer" />
-										<html:hidden property="method" styleId="method" value="payQuote" />
-									</html:form>
+										<form:hidden path="method" id="method" value="payQuote" />
+									</form:form>
 
 
 								</div>
