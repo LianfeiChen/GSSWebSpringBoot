@@ -25,7 +25,6 @@
 		<form-bean name="commonAjaxForm" type="com.mitac.struts.CommonAjaxActionForm" />
 		<!--  gusa web portal -->
 		<form-bean name="m1801SearchSNForm" type="com.getac.gss.web.m1000.m1800.M1801SearchSNActionForm" />
-		<form-bean name="m3340CreateRMAForm" type="com.getac.gss.web.m3000.m3300.M3340CreateRMAActionForm" />
         <form-bean name="m3342CreateVWRMAForm" type="com.getac.gss.web.m3000.m3300.M3342CreateVWRMAActionForm" />
         <form-bean name="m3347CreateROWRMAForm" type="com.getac.gss.web.m3000.m3300.M3347CreateROWRMAActionForm" />
 		<form-bean name="m3344CreateAESRMAForm" type="com.getac.gss.web.m3000.m3300.M3344CreateAESRMAActionForm" />
@@ -226,16 +225,6 @@
 		
 		<!-- GUSA RMA Web Portal -->
 
-		<action name="m3340CreateRMAForm" path="/m3350CreateAESRMAAction"
-			scope="request" type="com.getac.gss.web.m3000.m3300.M3350CreateAESRMAAction" >
-			<forward name="m3350CreateAESRMAProduct" path="/GUSAWeb/web/pages/M3350CreateAESRMAProduct.jsp" />
-			<forward name="m3350CreateAESRMAAddress" path="/GUSAWeb/web/pages/M3350CreateAESRMAAddress.jsp" />
-			<forward name="m3350CreateAESRMAProblem" path="/GUSAWeb/web/pages/M3350CreateAESRMAProblem.jsp" />
-			<forward name="m3350CreateAESRMAShipment" path="/GUSAWeb/web/pages/M3350CreateAESRMAShipment.jsp" />
-			<forward name="m3350CreateAESRMAConfirmation" path="/GUSAWeb/web/pages/M3350CreateAESRMAConfirmation.jsp" />
-			<forward name="m3350CreateAESRMASuccess" path="/GUSAWeb/web/pages/M3350CreateAESRMASuccess.jsp" />
-			<forward name="aesLusApproved" path="/M3000/M3300/M3347AES_LUS_success.jsp" />
-		</action>
         <action name="m3342CreateVWRMAForm" path="/m3342CreateVWRMAAction"
                 scope="request" type="com.getac.gss.web.m3000.m3300.M3342CreateVWRMAAction" >
 			<forward name="m3342CreateVWRMAProduct" path="/GUSAWeb/web/pages/m3342/M3342CreateVWRMAProduct.jsp" />
