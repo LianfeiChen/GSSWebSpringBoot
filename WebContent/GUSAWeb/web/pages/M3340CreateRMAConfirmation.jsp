@@ -1,12 +1,7 @@
 
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
-<c:if test="${is_KA=='Y'}">
-<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebHead.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y'}">
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
-</c:if>
 
 <body class="fix-sidebar">
 <%@ include file="/Header/JQueryValidationHeader.jsp"%>
@@ -15,6 +10,9 @@
 	var poChecked = false;
 	jQuery(document).ready(function() {
 		jQuery("#m3340CreateRMAForm").validationEngine();
+		if(!$('#method').val()) {
+			$('#method').val('finishRMA');
+		}
 		$("#m3340CreateRMAForm").bind("jqv.form.result", function(event , errorFound){
 			var encType = 'application/x-www-form-urlencoded';
 			if(!errorFound)
@@ -131,14 +129,8 @@
 	</div>
 	<div id="wrapper">
 
-<c:if test="${is_KA=='Y'}">
-      	<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebTop.jsp"%>
-		<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebLeftNav.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y'}">
 		<%@ include file="/GUSAWeb/web/header/WebTop.jsp"%>
 		<%@ include file="/GUSAWeb/web/header/WebLeftNav.jsp"%>
-</c:if>
 		<!-- page content -->
 		<div id="page-wrapper">
 			<div class="container-fluid">
@@ -175,7 +167,7 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3340CreateRMAAction.do" styleId="m3340CreateRMAForm"   styleClass="form-horizontal" method="post"  onsubmit="return checkPOFile(this)">								
+								<form:form action="${ctx}/m3340CreateRMAAction" id="m3340CreateRMAForm" class="form-horizontal" modelAttribute="m3340CreateRMAForm" method="post" onsubmit="return checkPOFile(this)">
 									<div class="wizard-content">
 									<div class="wizard-pane active" role="tabpanel">
                                 
@@ -243,8 +235,8 @@
 							<td><mtag:message key="WEB.M3340CREATERMACONFIRMATION.ACCESSORIES"/><!--Accessories--></td>
 							<td><c:if test="${not empty m3340CreateRMAForm.accList}">
 									<c:forEach items="${m3340CreateRMAForm.accList}" var="item" varStatus="itemIndex">
-										<label class="checkbox-inline"> <html:multibox property="accItem" disabled="true"
-												value="${item.value}" />${item.label}
+															<label class="checkbox-inline"> <form:checkbox path="accItem" disabled="true"
+																	value="${item.value}" />${item.label}
 										</label>
 									</c:forEach>
 								</c:if>
@@ -379,7 +371,7 @@
 						</tr>
 						<tr>
 							<td style="border-top-color: #ffffff;"><mtag:message key="WEB.VATNo" />: </td>
-							<td style="border-top-color: #ffffff;"><html:text styleId="vatNumber" property="vatNumber" styleClass="validate[required, minSize[2], custom[onlyLetterNumber]]"
+							<td style="border-top-color: #ffffff;"><form:input id="vatNumber" path="vatNumber" cssClass="validate[required, minSize[2], custom[onlyLetterNumber]]"
 							  maxlength="20" onchange="updateVATFee(this.value)"/></td>
 						</tr>
 						<c:if test="${country_group=='EEA'}">
@@ -419,7 +411,7 @@
 						</tr>
 						<tr id="trPO"  style="display:none;">
 							<td><label class="requiredLabel"><mtag:message key="WEB.M3340CREATERMACONFIRMATION.PO_NUMBER:"/></label></td>
-							<td> <html:text styleId="po" styleClass="validate[required]" property="po"/></td>
+							<td> <form:input id="po" cssClass="validate[required]" path="po"/></td>
 						</tr>
 						<tr id="trPOFile"  style="display:none;">
 							<td><label ><mtag:message key="WEB.UPLOAD"/> <mtag:message key="WEB.M3340CREATERMACONFIRMATION.PO"/></label></td>
@@ -488,11 +480,11 @@
                            
 									
 									</div>
-									<html:hidden property="specialSerialNumber" styleId="specialSerialNumber" />
-									<html:hidden property="funcId" styleId="funcId" />
-									<html:hidden property="method" styleId="method" value="finishRMA" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="specialSerialNumber" id="specialSerialNumber" />
+									<form:hidden path="funcId" id="funcId" />
+									<form:hidden path="method" id="method" value="finishRMA"/>
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>

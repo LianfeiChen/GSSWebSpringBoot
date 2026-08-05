@@ -629,7 +629,8 @@ public class M3340CreateRMAAction  extends GSSBaseController
 	                            HttpServletResponse response, Model model) {
 		String fw =  super.execute(form,request, response);
 		model.addAttribute("m3340CreateRMAForm", form);
-		return m3340Map.get(fw).toString();
+		Object mapFw =  m3340Map.get(fw);
+		return null!=mapFw?mapFw.toString():fw;
 	}
 
 	@Override

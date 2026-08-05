@@ -127,7 +127,6 @@ public class GSSBaseController
 		{
 			if (null != oDB)
 				oDB.closeConnection();
-			oDB = null;
 			iProcessingCounter--;
 			String com_sys_id = (String) session.getAttribute("com_sys_id");
 			if (com_sys_id == null)

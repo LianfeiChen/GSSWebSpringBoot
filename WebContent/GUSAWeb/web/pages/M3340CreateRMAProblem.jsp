@@ -1,12 +1,8 @@
 
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
-<c:if test="${is_KA=='Y'}">
-<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebHead.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y'}">
+
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
-</c:if>
 
 <body class="fix-sidebar">
 <%@ include file="/Header/JQuerySelectBox.jsp"%>
@@ -232,14 +228,8 @@ function gotoPrevPage(){
 	</div>
 	<div id="wrapper">
 
-<c:if test="${is_KA=='Y'}">
-      	<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebTop.jsp"%>
-		<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebLeftNav.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y'}">
 		<%@ include file="/GUSAWeb/web/header/WebTop.jsp"%>
 		<%@ include file="/GUSAWeb/web/header/WebLeftNav.jsp"%>
-</c:if>
 		<!-- page content -->
 		<div id="page-wrapper">
 			<div class="container-fluid">
@@ -276,7 +266,7 @@ function gotoPrevPage(){
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<form:form action="/m3340CreateRMAAction" id="m3340CreateRMAForm" class="form-horizontal" method="post"  >
+								<form:form action="${ctx}/m3340CreateRMAAction" id="m3340CreateRMAForm" class="form-horizontal" modelAttribute="m3340CreateRMAForm" method="post"  >
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
@@ -295,18 +285,16 @@ function gotoPrevPage(){
 																<!--div class="form-group">
 																	<label class="control-label col-md-3"> *-- Primary Fault --<mtag:message key="WEB.M3340CREATERRMAPROBLEM.FAULT" /> </label>
 																	<div class="col-md-7">
-																		<form:select path="primaryFaultArea" onchange="updateProblemList('problemCode', this.value)"
-																			class="validate[required] form-control" id="primaryFaultArea">
-
-																			<form:options items="${faultAreaList}" itemValue="value" itemLabel="label" />
+																		<form:select path="primaryFaultArea" onchange="updateProblemList('problemCode', this.value)" class="validate[required] form-control" id="primaryFaultArea">
+																			<form:options items="${m3340CreateRMAForm.faultAreaList}" itemValue="value" itemLabel="label" />
 																		</form:select>
 																	</div>
-																</div -->
+																</div-->
 																<div class="form-group">
 																	<label class="control-label col-md-3"> *<!-- Problem --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.FAULT" />/<mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" /> </label>
 																	<div class="col-md-7">
 																		<form:select path="problemCode"  class="validate[required] form-control  chzn-select " onchange="changeProblemCode();" id="problemCode">
-																			<form:options items="${problemList}" itemValue="value" itemLabel="label" />
+																			<form:options items="${m3340CreateRMAForm.problemList}" itemValue="value" itemLabel="label" />
 																		</form:select>
 																	</div>
 																	<span class="col-md-2" id="primaryPrice"></span>
@@ -317,7 +305,7 @@ function gotoPrevPage(){
                                                                         <form:select path="secondFaultArea" onchange="updateProblemList('secondProblemCode',this.value)"
                                                                                      class="form-control" id="secondFaultArea">
                                                                             
-                                                                            <form:options items="${faultAreaList}" itemValue="value" itemLabel="label" />
+                                                                            <form:options items="${m3340CreateRMAForm.faultAreaList}" itemValue="value" itemLabel="label" />
                                                                         </form:select>
                                                                     </div>
                                                                 </div-->
@@ -325,7 +313,7 @@ function gotoPrevPage(){
                                                                     <label class="control-label col-md-3"> <!-- Secondary Problem --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.2ND_FAULT" />/<mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" /> </label>
                                                                     <div class="col-md-7">
                                                                         <form:select path="secondProblemCode"  class="form-control  chzn-select " onchange="changeProblemCode();" id="secondProblemCode">
-                                                                            <form:options items="${problemList}" itemValue="value" itemLabel="label" />
+                                                                            <form:options items="${m3340CreateRMAForm.problemList}" itemValue="value" itemLabel="label" />
                                                                         </form:select>
                                                                     </div>
 
@@ -335,7 +323,7 @@ function gotoPrevPage(){
 																<div class="col-md-offset-3">
 																	<h2><!-- Total: --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.TOTAL" />
                                                                             <form:select path="currency" id="currency" onchange="changeProblemCode()">
-																				<form:options items="${currencyList}" itemValue="value" itemLabel="label" />
+																				<form:options items="${m3340CreateRMAForm.currencyList}" itemValue="value" itemLabel="label" />
 																			</form:select>
 																			<span id="lbTotalPrice"></span></h2>
 																</div>
@@ -394,7 +382,7 @@ function gotoPrevPage(){
 																	</c:if> <%-- ${m3340CreateRMAForm.funcId!='M3341'?'Problem':'Upgrade'} --%> <!-- Notes -->
 																	<mtag:message key="WEB.M3340CREATERRMAPROBLEM.NOTES" /> </label>
 																<div class="col-md-9">
-																	<form:textarea class="validate[required,minSize[30],maxSize[500]] form-control "  path="problemNotes"/>
+																	<form:textarea class="validate[required,minSize[30],maxSize[500]] form-control"  path="problemNotes" id="problemNotes" />
 																</div>
 															</div>
 															<c:if test="${m3340CreateRMAForm.funcId!='M3341'}">

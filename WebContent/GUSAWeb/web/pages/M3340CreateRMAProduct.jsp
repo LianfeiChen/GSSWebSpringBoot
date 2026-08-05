@@ -268,7 +268,7 @@ jQuery(document).ready(function() {
 														<td class="field" >
 															<form:select path="selUpgradeOption"  class="validate[required] form-control"
 																 style="display:inline-block;width:200px;" id="selUpgradeOption" >
-																 <form:options items="${upgradeOptionList}" itemValue="value" itemLabel="label" />
+																 <form:options items="${m3340CreateRMAForm.upgradeOptionList}" itemValue="value" itemLabel="label" />
                                                              </form:select>
 
 
@@ -284,7 +284,7 @@ jQuery(document).ready(function() {
 														<td><label><!-- Total: --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.TOTAL" /></label></td>
 														<td class="field" nowrap="nowrap" >
 														    <form:select path="currency" id="currency" onchange="searchSN(this.form)">
-																<form:options items="${currencyList}" itemValue="value" itemLabel="label" />
+																<form:options items="${m3340CreateRMAForm.currencyList}" itemValue="value" itemLabel="label" />
                                                             </form:select>
                                                             <label class="text-danger" id="lbTotalPrice"></label></td>
 													</tr>

@@ -1,12 +1,7 @@
 
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
-<c:if test="${is_KA=='Y'}">
-<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebHead.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y'}">
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
-</c:if>
 
 <body class="fix-sidebar">
 <%@ include file="/Header/JQueryValidationHeader.jsp"%>
@@ -173,14 +168,8 @@
 	</div>
 	<div id="wrapper">
 
-<c:if test="${is_KA=='Y'}">
-      	<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebTop.jsp"%>
-		<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebLeftNav.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y'}">
 		<%@ include file="/GUSAWeb/web/header/WebTop.jsp"%>
 		<%@ include file="/GUSAWeb/web/header/WebLeftNav.jsp"%>
-</c:if>
 		<!-- page content -->
 		<div id="page-wrapper">
 			<div class="container-fluid">
@@ -217,7 +206,7 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3340CreateRMAAction.do" styleId="m3340CreateRMAForm" styleClass="form-horizontal" method="post"  >								
+								<form:form action="${ctx}/m3340CreateRMAAction" id="m3340CreateRMAForm" class="form-horizontal" modelAttribute="m3340CreateRMAForm" method="post" >
 									<div class="wizard-content">
                             <div class="wizard-pane active" role="tabpanel">
                                 <div class="form-group">
@@ -229,51 +218,51 @@
 					              <div class="col-sm-12 col-xs-12">
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M3210CREATEPARTSORDERADDRESS.CONTACT_NAME"/><!--*Contact Name--></label>
-					                    <html:text property="contactName" styleId="contactName" maxlength="50"  styleClass="validate[required, maxByteSize[50]] form-control"/>
+					                    <form:input path="contactName" id="contactName" maxlength="50" cssClass="validate[required, maxByteSize[50]] form-control"/>
 					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M1110ADDMODIFYBRANCH.COMPANY_NAME"/><!--*Company Name--></label>
-					                    <html:text property="companyName" styleId="companyName" maxlength="100"  styleClass="validate[required, maxByteSize[100]] form-control" />
+					                    <form:input path="companyName" id="companyName" maxlength="100" cssClass="validate[required, maxByteSize[100]] form-control" />
 					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M1110ADDMODIFYBRANCH.COUNTRY"/><!--*Country--></label>
-					                    <html:select property="country"  styleClass="validate[required] form-control" styleId="country" onchange="updateStateList(this.value);">
-												<html:optionsCollection property="countryList" />
-										</html:select> 
-					                  </div>	
+					                    <form:select path="country" cssClass="validate[required] form-control" id="country" onchange="updateStateList(this.value);">
+												<form:options items="${m3340CreateRMAForm.countryList}" itemValue="value" itemLabel="label" />
+										</form:select>
+					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M3210CREATEPARTSORDERADDRESS.SHIPPING_ADDRESS_LINE_1"/><!--*Shipping Address Line 1--></label>
-					                    <html:text property="address1" styleId="address1" maxlength="50"  styleClass="validate[required, maxByteSize[50]] form-control" />
+					                    <form:input path="address1" id="address1" maxlength="50" cssClass="validate[required, maxByteSize[50]] form-control" />
 					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M3210CREATEPARTSORDERADDRESS.SHIPPING_ADDRESS_LINE_2"/><!--Shipping Address Line 2--></label>
-					                    <html:text property="address2" styleId="address2" maxlength="50"  styleClass="validate[maxByteSize[50]] form-control"  />
+					                    <form:input path="address2" id="address2" maxlength="50" cssClass="validate[maxByteSize[50]] form-control" />
 					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M1110ADDMODIFYBRANCH.CITY"/><!--*City--></label>
-					                    <html:text property="city" styleId="city" maxlength="30"  styleClass="validate[required, maxByteSize[30]] form-control" />
+					                    <form:input path="city" id="city" maxlength="30" cssClass="validate[required, maxByteSize[30]] form-control" />
 					                  </div>
 					                  
 					                  
 					                  <div class="form-group">
 					                    <label id="lblState"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.STATE/PROVINCE"/><!-- State / Province --></label>
 					                    <div id="divState">
-					                    <html:select property="state"  styleClass="validate[required] form-control" styleId="state">
-											<html:optionsCollection property="stateList" />
-										</html:select> 
+					                    <form:select path="state" cssClass="validate[required] form-control" id="state">
+											<form:options items="${m3340CreateRMAForm.stateList}" itemValue="value" itemLabel="label" />
+										</form:select>
 										</div>
 					                  </div>
 					                  <div class="form-group">
 					                    <label><mtag:message key="WEB.M1110ADDMODIFYBRANCH.ZIP/POSTAL_CODE"/><!--*Zip/ Postal Code--></label>
-					                    <html:text property="postalcode" styleId="postalcode" maxlength="10"  onchange="checkUKIMS()" styleClass="validate[required, maxByteSize[10]] form-control" />
+					                    <form:input path="postalcode" id="postalcode" maxlength="10" onchange="checkUKIMS()" cssClass="validate[required, maxByteSize[10]] form-control" />
 					                  </div>
- 									  <div class="form-group">
+					 				  <div class="form-group">
 					                    <label><mtag:message key="WEB.M3210CREATEPARTSORDERADDRESS.CONTACT_PHONE"/><!--*Contact Phone--></label>
-					                    <html:text property="phone" styleId="phone" maxlength="50"  styleClass="validate[required, maxByteSize[50]] form-control"/>
+					                    <form:input path="phone" id="phone" maxlength="50" cssClass="validate[required, maxByteSize[50]] form-control"/>
 					                  </div>
-               					      <div class="form-group">
+				      				      <div class="form-group">
 					                    <label><mtag:message key="WEB.M3210CREATEPARTSORDERADDRESS.CONTACT_EMAIL"/><!--*Contact Email--></label>
-					                    <html:text property="email" styleId="email" maxlength="200"  styleClass="validate[required, maxByteSize[200],custom[email]] form-control"/>
+					                    <form:input path="email" id="email" maxlength="200" cssClass="validate[required, maxByteSize[200],custom[email]] form-control"/>
 					                  </div>
 
 									  <div class="form-group" id="divUKIMS" style="display:none">
@@ -284,7 +273,7 @@
 										  </div>
 										  <br/>
 										  <label>UKIMS Number</label>
-										  <html:text property="ukIMS" styleId="ukIMS" maxlength="100"  styleClass="validate[maxByteSize[100]] form-control"/>
+										  <form:input path="ukIMS" id="ukIMS" maxlength="100" cssClass="validate[maxByteSize[100]] form-control"/>
 									  </div>
 										<div class="wizard-buttons">
 											<a class="wizard-back" href="javascript:return;" role="button" onclick="gotoPrevPage()"><mtag:message key="WEB.M3340CREATERMAPROBLEM.BACK"/><!--Back--></a> &nbsp;
@@ -299,12 +288,12 @@
 
 
 									</div>
-									<html:hidden property="specialSerialNumber" styleId="specialSerialNumber" />
-									<html:hidden property="funcId" styleId="funcId" />
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-									<html:hidden property="shipAddressId" styleId="shipAddressId" />
-								</html:form>
+									<form:hidden path="specialSerialNumber" id="specialSerialNumber" />
+									<form:hidden path="funcId" id="funcId" />
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+									<form:hidden path="shipAddressId" id="shipAddressId" />
+								</form:form>
 							</div>
 
 						</div>
