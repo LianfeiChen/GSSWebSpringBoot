@@ -329,7 +329,6 @@ public class M6755MyQuotesAction extends GSSBaseController
 
 	/**
 	 * place an order using PayPal
-	 * @param mapping
 	 * @param form
 	 * @param quoteId
 	 * @param totalToPay
