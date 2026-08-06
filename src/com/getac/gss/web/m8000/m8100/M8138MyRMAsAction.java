@@ -10,12 +10,16 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
 import com.getac.gss.service.rma.RMAQueryBean;
+import com.getac.gss.web.GSSBaseController;
 
 import com.mitac.db.DBBean;
-import com.mitac.struts.MSSAction;
 import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.MSSException;
 import com.mitac.utils.NullTranslator;
@@ -28,8 +32,25 @@ import MSS.Query.UploadUtilBean;
  * @author LianFei
  *
  */
-public class M8138MyRMAsAction extends MSSAction
+@Controller
+public class M8138MyRMAsAction extends GSSBaseController
 {
+	private final Map<String, Object> m8138Map = JavaLangUtil.buildMap(
+			"m8138MyRMAs", "/GUSAWeb/web/pages/M8138MyRMAs.jsp",
+			"m8138TrackRMALogistics", "/M8000/M8100/M8138TrackRMALogistics.jsp"
+	);
+
+	/**
+	 * Controller entry point for M8138 My RMAs Action
+	 */
+	@RequestMapping(value = {"/m8138MyRMAsAction", "/m8138MyRMAsAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m8138MyRMAsForm") M8138MyRMAsActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("m8138MyRMAsForm", form);
+		Object mapFw = m8138Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
 
 	//todownload 4KHH, don't need to check login
 	@Override
@@ -41,13 +62,12 @@ public class M8138MyRMAsAction extends MSSAction
 	}
 
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm form, HttpServletRequest request,
+	public String processAction(ActionForm form, HttpServletRequest request,
 		HttpServletResponse response, DBBean db) throws SQLException, MSSException, IOException
 	{
-		String nextPage = null;
 		M8138MyRMAsActionForm actionForm = (M8138MyRMAsActionForm) form;
 		String method = actionForm.getMethod();
-		nextPage = "m8138MyRMAs";
+		String nextPage = "m8138MyRMAs";
 		RMAQueryBean queryBean = new RMAQueryBean();
 		HttpSession session = request.getSession(true);
 		String com_sys_id = (String) session.getAttribute("com_sys_id");
@@ -80,7 +100,7 @@ public class M8138MyRMAsAction extends MSSAction
 			uploadBean.downloadFile(db, fileId , response);
 			return null;
 		}
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 
 }

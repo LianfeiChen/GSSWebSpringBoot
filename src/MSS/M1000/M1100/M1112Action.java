@@ -1,8 +1,9 @@
 package MSS.M1000.M1100;
 
 import MSS.Login.LoginBean;
+import com.getac.gss.web.GSSBaseController;
 import com.mitac.db.DBBean;
-import com.mitac.struts.MSSAction;
+import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.MSSException;
 import com.mitac.utils.NullTranslator;
 
@@ -12,12 +13,38 @@ import java.util.Map;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
 import javax.servlet.http.*;
 import MSS.Query.M1100.M1112sendInfo;
 import nl.captcha.Captcha;
+import com.mitac.struts.MSSAction;
 
-public class M1112Action extends MSSAction
+@Controller
+public class M1112Action extends GSSBaseController
 {
+	private final Map<String, Object> m1112Map = JavaLangUtil.buildMap(
+			"show", "/M1000/M1100/M1112_help.jsp",
+			"send", "/M1000/M1100/M1112_result.jsp",
+			"automail", "/M1000/M1100/M1112_letter.jsp",
+			"resetPassword", "/M1000/M1100/M1112_resetPassword.jsp"
+	);
+
+	/**
+	 * Controller entry point for M1112 Action
+	 */
+	@RequestMapping(value = {"/M1112action", "/M1112action.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("M1112ActionForm") M1112ActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("M1112ActionForm", form);
+		Object mapFw = m1112Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
 	//check validation
 	private void validateResetcode(M1112ActionForm form, DBBean db) throws MSSException, SQLException{
 		String empSysId = form.getEmpSysId();
@@ -39,7 +66,7 @@ public class M1112Action extends MSSAction
 		
 	}
 	@Override
-	public ActionForward processAction(ActionMapping actionMapping, ActionForm actionForm, HttpServletRequest request,
+	public String processAction(ActionForm actionForm, HttpServletRequest request,
 		HttpServletResponse response, DBBean db) throws SQLException, UnsupportedEncodingException, MSSException
 	{
 		M1112ActionForm form = (M1112ActionForm) actionForm;
@@ -52,20 +79,20 @@ public class M1112Action extends MSSAction
 			Captcha captcha = (Captcha) session.getAttribute(Captcha.NAME);
 			if(null==captcha) {
 				request.setAttribute("errorMessage", "Invalid Request!");
-				return actionMapping.findForward("show");
+				return "show";
 			}
 			request.setCharacterEncoding("UTF-8");
 			String capAnswer = NullTranslator.avoidNull(request.getParameter("captchaId"));//avoid null
 			if(!captcha.isCorrect(capAnswer)) {
 				request.setAttribute("errorMessage", "Incorrect Captcha!");
-				return actionMapping.findForward("show");
+				return "show";
 			}
 			else {
 				//send email to customer
 				new M1112sendInfo().sendInfo(form, request,  db);
 			}
 			//then show result page
-			return actionMapping.findForward("send");
+			return "send";
 		}
 		else if(method.equals("automail_content"))
 		{
@@ -115,7 +142,7 @@ public class M1112Action extends MSSAction
 			nextPage = "show";
 			
 		}
-		return actionMapping.findForward(nextPage);
+		return nextPage;
 	}
 
 	@Override

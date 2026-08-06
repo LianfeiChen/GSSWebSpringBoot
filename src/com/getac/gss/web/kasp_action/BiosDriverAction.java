@@ -12,25 +12,45 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
 import org.apache.commons.io.FileUtils;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 
 import com.getac.gss.dao.kasp_dao.BiosDriverDao;
+import com.getac.gss.web.GSSBaseController;
 import com.mitac.db.DBBean;
-import com.mitac.struts.MSSAction;
+import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.MSSException;
 
 import org.json.JSONArray;
 
-public class BiosDriverAction extends MSSAction {
+@Controller
+public class BiosDriverAction extends GSSBaseController {
+	private final Map<String, Object> biosDriverMap = JavaLangUtil.buildMap(
+			"biosDriverPage", "/GUSAWeb/web/kasp_pages/download.jsp"
+	);
+
+	/**
+	 * Controller entry point for BiosDriver Action
+	 */
+	@RequestMapping(value = {"/biosDriverAction", "/biosDriverAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("biosDriverActionForm") BiosDriverActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("biosDriverActionForm", form);
+		Object mapFw = biosDriverMap.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
 
 	/**
 	 *action process, main entrance of the Action 
 	 */
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm form, HttpServletRequest request,
+	public String processAction(ActionForm form, HttpServletRequest request,
 		HttpServletResponse response, DBBean db) throws SQLException, MSSException, IOException {
 		
 		BiosDriverActionForm downloadActionForm = (BiosDriverActionForm) form;
@@ -84,7 +104,7 @@ public class BiosDriverAction extends MSSAction {
 			out.println(new JSONArray(fileList).toString());
 			out.flush();
 		}else if("init".equals(method)){
-			return mapping.findForward("biosDriverPage");
+			return "biosDriverPage";
 		}
 		else if("downloadAWS".equals(method)){
 			//download ESEP item from AWS cloud

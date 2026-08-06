@@ -1,6 +1,5 @@
 package com.getac.gss.web.m3000.m3200;
 
-import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.Date;
@@ -15,11 +14,10 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import com.getac.gss.constants.RmaStatus;
+import com.getac.gss.web.GSSBaseController;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
 import org.apache.struts.util.LabelValueBean;
 
 import com.getac.gss.constants.PSServiceType;
@@ -30,17 +28,20 @@ import com.getac.gss.service.utils.SelectTypeUtil;
 import com.mitac.db.DBBean;
 import com.mitac.struts.ActionFormEncoder;
 import com.mitac.struts.GSSActionForm;
-import com.mitac.struts.MSSAction;
 import com.mitac.utils.ConfigSet;
 import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.ListTool;
-import com.mitac.utils.MSSException;
 import com.mitac.utils.WebUtil;
 
 import MSS.M3000.M3300.M3347Bean;
 import MSS.Query.InitFormUtilBean;
 import MSS.Query.UnitWarrantyInfoBean;
 import org.json.JSONObject;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import static com.mitac.utils.NullTranslator.avoidNull;
 
@@ -50,8 +51,26 @@ import static com.mitac.utils.NullTranslator.avoidNull;
  *
  */
 
-public class M3210CreatePartsOrderAction extends MSSAction
+@Controller
+public class M3210CreatePartsOrderAction extends GSSBaseController
 {
+	private final Map<String, Object> m3210Map = JavaLangUtil.buildMap(
+		"m3210CreatePartsOrderItems", "GUSAWeb/web/pages/M3210CreatePartsOrderItems",
+		"m3210CreatePartsCart", "GUSAWeb/web/pages/M3210CreatePartsCart",
+		"m3210CreatePartsOrderAddress", "GUSAWeb/web/pages/M3210CreatePartsOrderAddress",
+		"m3210CreatePartsOrderConfirmation", "GUSAWeb/web/pages/M3210CreatePartsOrderConfirmation",
+		"m3210CreatePartsOrderSuccess", "GUSAWeb/web/pages/M3210CreatePartsOrderSuccess",
+		"m3210CreateAccPartsOrderItems", "GUSAWeb/web/pages/M3210CreateAccPartsOrderItems"
+	);
+
+	@RequestMapping(value = {"/m3210CreatePartsOrderAction", "/m3210CreatePartsOrderAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m3210CreatePartsOrderForm") M3210CreatePartsOrderActionForm form,
+						 HttpServletRequest request, HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("m3210CreatePartsOrderForm", form);
+		Object mapFw = m3210Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
 
 	
 	/**
@@ -77,32 +96,15 @@ public class M3210CreatePartsOrderAction extends MSSAction
 	private void setOrderedItems(HttpSession session, String strOrderedItems){
 		session.setAttribute(ORDER_SESSION_NAME, strOrderedItems);
 	}
-//	final String COOKIE_NAME="ORDERED_ITEMS_JSON";
-//	private String getOrderedItemsByCookies(HttpServletRequest request,HttpServletResponse response)
-//	{
-//		CookieUtil cookieUtil  = new CookieUtil(request,response);
-//		Cookie cookie=cookieUtil.getCookie(COOKIE_NAME);
-//
-//		String cookieVal = cookie==null?"": cookie.getValue();
-//		if(StringUtils.isEmpty(cookieVal))
-//			cookieVal  ="[]";
-//		return cookieVal;
-//	}
-//	private void saveOrderedItemsCookie(HttpServletRequest request,HttpServletResponse response, String strOrderedItems)
-//	{
-//		//=cart.toJSONString();
-//		CookieUtil cookieUtil  = new CookieUtil(request,response);
-//		cookieUtil.saveCookie(COOKIE_NAME, strOrderedItems);
-//	}
+
 	
 	/**
 	 * throw error message when sn was not found
 	 * @param actionForm
 	 * @param nextPage
-	 * @param mapping
 	 * @return
 	 */
-	private ActionForward throwError(M3210CreatePartsOrderActionForm actionForm, String nextPage,ActionMapping mapping, 
+	private String throwError(M3210CreatePartsOrderActionForm actionForm, String nextPage,
 		String message,HttpSession session )
 	{
 		if(message==null)
@@ -111,19 +113,19 @@ public class M3210CreatePartsOrderAction extends MSSAction
 			GSSActionForm.ERROR_MESSAGE);
 		else 
 			actionForm.setMessage(message, GSSActionForm.ERROR_MESSAGE);
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
  
 	/**
 	 *action process, main entrance of the Action 
 	 */
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm actionForm, HttpServletRequest request,
-		HttpServletResponse response, DBBean db) throws SQLException, MSSException, IOException 
+	public String processAction(@ModelAttribute ActionForm actionForm, HttpServletRequest request,
+		HttpServletResponse response, DBBean db) throws Exception
 	{
 		String nextPage ;
 		
-		final String powerCordPattern = "^(power)[\\s]*(cord)";
+		final String powerCordPattern = "^(power)\\s*(cord)";
 		Pattern pattern = Pattern.compile(powerCordPattern,Pattern.CASE_INSENSITIVE);//ignore case
 
 		M3210CreatePartsOrderActionForm form = (M3210CreatePartsOrderActionForm) actionForm;
@@ -148,9 +150,9 @@ public class M3210CreatePartsOrderAction extends MSSAction
 			String sn = avoidNull(form.getSn()).toUpperCase().trim();
 			if(!sn.isEmpty())
 			{
-				ActionForward fwd = layoutOrderItems(sn, db, com_sys_id, mapping, form, session,
+				String fwd = layoutOrderItems(sn, db, com_sys_id, form, session,
 					 gro_sys_id, pattern,stu);
-				if(null!=fwd) return fwd;
+				if(StringUtils.isNotEmpty(fwd)) return fwd;
 			}
 		}
 		else if ("addPart".equals(method))
@@ -307,17 +309,17 @@ public class M3210CreatePartsOrderAction extends MSSAction
 		}
 		form.setMessage(msg);
 		
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 
-	// check warranty. if system has no warranty or out of warranty, return error action forward, else return null
-	private ActionForward checkWarranty(List<Map<String, Object>> standardWarrantyList, String sn,
-		M3210CreatePartsOrderActionForm form, String nextPage,ActionMapping mapping, HttpSession session ){
+	// check warranty. if system has no warranty or out of warranty, return error forward, else return null
+	private String checkWarranty(List<Map<String, Object>> standardWarrantyList, String sn,
+		M3210CreatePartsOrderActionForm form, String nextPage, HttpSession session ){
 		Object oDate = standardWarrantyList.get(0).get("WARRANTY_EXPIRED_DATE") ;
 		Date expiryDate = (oDate instanceof Date)?(Date)oDate:null;
 		if(null==expiryDate )
 		{
-			return throwError(  form,   nextPage,  mapping,null,session );
+			return throwError(form, nextPage, null, session);
 		}
 		if(expiryDate.before(new Date()))
 		{
@@ -327,14 +329,14 @@ public class M3210CreatePartsOrderAction extends MSSAction
 				msg =  msg+" Please visit e-Store to buy.";
 			else
 				msg =  msg+" <br>\r\n Getac recommends to contact your relevant route to purchase a replacement\r\n"  ;
-			return throwError(  form,   nextPage,  mapping,msg,session );
+			return throwError(form, nextPage, msg, session);
 		}
 		return null;
 	}
 	// layout acc order items
-	private ActionForward layoutAccOrderItems(String sn, DBBean db,  ActionMapping mapping,
+	private String layoutAccOrderItems(String sn, DBBean db,
 		  M3210CreatePartsOrderActionForm form, HttpSession session, String orgEngName, String productType) throws SQLException {
-		String nextPage = "/GUSAWeb/web/pages/M3210CreateAccPartsOrderItems.jsp";
+		String nextPage = "m3210CreateAccPartsOrderItems";
 
 		// get warranty info
 		UnitWarrantyInfoBean warrantyBean = new UnitWarrantyInfoBean();
@@ -346,13 +348,13 @@ public class M3210CreatePartsOrderAction extends MSSAction
 			// get its system sn by kc sn
 			Map<String, Object> sysSNRec = warrantyBean.getSystemSNByKCSN(db, sn);
 			if(null==sysSNRec){
-				return throwError(  form,   nextPage,  mapping,null,session );
+				return throwError(form, nextPage, null, session);
 			}
 			pn = avoidNull(sysSNRec.get("PART_NO"));//component pn
 			sysSN = avoidNull(sysSNRec.get("SN"));
 			warrantyList = warrantyBean.getWarrantyInfoList(sysSN,db);
 			if(CollectionUtils.isEmpty(warrantyList)){
-				return throwError(  form,   nextPage,  mapping, null,session ); //unable to find the sn
+				return throwError(form, nextPage, null, session); //unable to find the sn
 			}
 			modelId = avoidNull(warrantyList.get(0).get("MODEL_ID"));
 
@@ -361,17 +363,17 @@ public class M3210CreatePartsOrderAction extends MSSAction
 			pn = avoidNull(warrantyList.get(0).get("PN")); //fru PN
 		}
 		// check warranty
-		ActionForward warForwarder = checkWarranty( warrantyList, sn,form, nextPage, mapping,  session);
-		if(null!=warForwarder)
+		String warForwarder = checkWarranty(warrantyList, sn, form, nextPage, session);
+		if(StringUtils.isNotEmpty(warForwarder))
 			return warForwarder;
 
 		RMAQueryBean queryBean = new RMAQueryBean();
 		List<Map<String, Object>> list = queryBean.getAccSelfMaintainPartsList(db, productType,sysSN, pn, modelId, orgEngName);
 		form.setAvailableItemList(list);
-		return new ActionForward(nextPage);
+		return nextPage;
 	}
 	//layout the items
-	private ActionForward layoutOrderItems(String sn, DBBean db, String com_sys_id,ActionMapping mapping, M3210CreatePartsOrderActionForm form,  
+	private String layoutOrderItems(String sn, DBBean db, String com_sys_id, M3210CreatePartsOrderActionForm form,
 		HttpSession session, String gro_sys_id,Pattern pattern, SelectTypeUtil stu) throws SQLException {
 		String nextPage = "m3210CreatePartsOrderItems";
 		//check if the SN has pool warranty
@@ -399,7 +401,7 @@ public class M3210CreatePartsOrderAction extends MSSAction
 
             String msg="<font color=red size=+1> Error: <br> CANNOT create "+PARTS_ORDER
                     + " because Service Request [" + rmaNo + "] was already created for SERIAL NUMBER [" + sn + "]</font>";
-            return throwError(  form,   nextPage,  mapping,msg,session );
+            return throwError(form, nextPage, msg, session);
         }
         //check if it has applied 30 days ago if it has NO Pool warranty
         if(hasNoPoolWar) {
@@ -416,36 +418,34 @@ public class M3210CreatePartsOrderAction extends MSSAction
 	            	if(reqType.toUpperCase().endsWith("ORDER"))
 	            	{
 		                String msg="<font color=red size=+1> Error: <br> CANNOT create "+PARTS_ORDER
-	                        + " because there's a "+PARTS_ORDER+" [" + rmaNo + "] for SERIAL NUMBER ["  
-		                	+ sn + "] created within "+SELF_MAINTAIN_ORDER_DAYS+" days</font>";
-		                return throwError(  form,   nextPage,  mapping,msg,session);
-	            	}
-            	}
-            }
+	                        + " because there's a "+PARTS_ORDER+" [" + rmaNo + "] for SERIAL NUMBER ["
+							+ sn + "] created within "+SELF_MAINTAIN_ORDER_DAYS+" days</font>";
+						return throwError(form, nextPage, msg, session);
+					}
+				}
+			}
         }
 		//check if it is Battery
 		String productType = warrantyBean.getProductType(db, sn);
 		if("BATTERY".equals(productType)) // layout acc items
-			return layoutAccOrderItems(  sn,   db,     mapping,   form, session,   orgEngName, productType );
+			return layoutAccOrderItems(sn, db, form, session, orgEngName, productType);
 
 		//check warranty first
 		List<Map<String, Object>> standardWarrantyList = warrantyBean.getWarrantyInfoList(sn,db);
 		
-//		Date expiryDate = warrantyBean.getExpiryDate(sn, db);
-		//check expiry date or warranty info
 		if(CollectionUtils.isEmpty(standardWarrantyList))
 		{
-			return throwError(  form,   nextPage,  mapping,null,session );
+			return throwError(form, nextPage, null, session);
 		}
 		// check warranty
-		ActionForward warForwarder = checkWarranty( standardWarrantyList, sn,form, nextPage, mapping,  session);
-		if(null!=warForwarder)
+		String warForwarder = checkWarranty(standardWarrantyList, sn, form, nextPage, session);
+		if(StringUtils.isNotEmpty(warForwarder))
 			return warForwarder;
 
 		//search parts list by sn
 		List<Map<String, Object>> pnInfoList = warrantyBean.getProductInfoList(sn,db);
-		if(  CollectionUtils.isEmpty(pnInfoList))
-			return throwError(  form,   nextPage,  mapping,null,session );
+		if(CollectionUtils.isEmpty(pnInfoList))
+			return throwError(form, nextPage, null, session);
 		String modelId="";
 		String modelName="";
 		for(Map<String, Object> pnInfoItem : pnInfoList)
@@ -458,7 +458,7 @@ public class M3210CreatePartsOrderAction extends MSSAction
 			}
 		}
 		if(modelId.isEmpty())
-			return throwError(  form,   nextPage,  mapping,null,session );
+			return throwError(form, nextPage, null, session);
 		form.setModelName(modelName);
 		String orgCountry = (String) session.getAttribute("org_country");
 		String countryGroup = (String) session.getAttribute("country_group");
@@ -536,8 +536,6 @@ public class M3210CreatePartsOrderAction extends MSSAction
 		return null;
 	}
 
-
-
 	/**
 	 * @desc replace EMEA power cord info(ex:POWER CORD replace to UK POWER CORD)
 	 * @param lstOrderedParts
@@ -569,7 +567,6 @@ public class M3210CreatePartsOrderAction extends MSSAction
 	
 	/**
 	 * send auto email to customer and TPM Admin 
-	 * @param db
 	 * @param actionForm
 	 * @param request
 	 */

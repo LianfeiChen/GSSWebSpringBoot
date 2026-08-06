@@ -18,8 +18,11 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 
 import com.getac.gss.service.paypal.PaypalHelper;
@@ -27,10 +30,11 @@ import com.getac.gss.service.rma.PreRMAQuoteBean;
 
 import com.getac.gss.service.rma.RMAQueryBean;
 import com.getac.gss.service.rma.RMAQuoteBean;
+import com.getac.gss.web.GSSBaseController;
 import com.mitac.db.DBBean;
 import com.mitac.mail.DownPage;
 import com.mitac.struts.GSSActionForm;
-import com.mitac.struts.MSSAction;
+import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.ListTool;
 import com.mitac.utils.MSSException;
 import com.mitac.utils.NullTranslator;
@@ -40,8 +44,28 @@ import com.mitac.utils.WebUtil;
  * @author LianFei
  *
  */
-public class M6755MyQuotesAction extends MSSAction
+@Controller
+public class M6755MyQuotesAction extends GSSBaseController
 {
+	private final Map<String, Object> m6755Map = JavaLangUtil.buildMap(
+			"m6755MyQuotes", "/GUSAWeb/web/pages/M6755MyQuotes.jsp",
+			"m6755ConfirmQuote", "/GUSAWeb/web/pages/M6755ConfirmQuote.jsp",
+			"m6755ApproveQuoteSuccess", "/GUSAWeb/web/pages/M6755ApproveQuoteSuccess.jsp",
+			"m6755PayFailure", "/GUSAWeb/web/pages/M6755PayFailure.jsp"
+	);
+
+	/**
+	 * Controller entry point for M6755 My Quotes Action
+	 */
+	@RequestMapping(value = {"/m6755MyQuotesAction", "/m6755MyQuotesAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m6755MyQuotesForm") M6755MyQuotesActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("m6755MyQuotesForm", form);
+		Object mapFw = m6755Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
+
 	/**
 	 * for send Email, we don't need to check login
 	 */
@@ -56,7 +80,7 @@ public class M6755MyQuotesAction extends MSSAction
 	 * main entrance of M6755 My Quotes
 	 */
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm actionForm, HttpServletRequest request,
+	public String processAction(ActionForm actionForm, HttpServletRequest request,
 		HttpServletResponse response, DBBean db) throws SQLException, MSSException
 	{
 		String nextPage = "m6755MyQuotes";
@@ -100,8 +124,8 @@ public class M6755MyQuotesAction extends MSSAction
 				e.printStackTrace();
 			}
 
-			return new ActionForward(url,true);
-			
+			return "redirect:" + url;
+
 		}
 		else if ("cancelQuote".equals(method))
 		{
@@ -196,7 +220,7 @@ public class M6755MyQuotesAction extends MSSAction
 			form.setOpenRMAQuoteList(quoteList);
 		}
 
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	
 	/**
@@ -317,8 +341,8 @@ public class M6755MyQuotesAction extends MSSAction
 	 * @throws MSSException 
 	 */
 	@SuppressWarnings("unused")
-	private String placeOrder(ActionMapping mapping, M6755MyQuotesActionForm form, String quoteId, double totalToPay,
-							  String currencyName, DBBean db, HttpServletRequest request, HttpServletResponse response)
+	private String placeOrder(M6755MyQuotesActionForm form, String quoteId, double totalToPay,
+						  String currencyName, DBBean db, HttpServletRequest request, HttpServletResponse response)
 		throws SQLException, MSSException
 	{
 		String nextPage;

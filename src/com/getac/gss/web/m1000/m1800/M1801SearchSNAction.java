@@ -14,30 +14,53 @@ import javax.servlet.http.HttpSession;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.getac.gss.service.rma.RMAQueryBean;
+import com.getac.gss.web.GSSBaseController;
 //import com.getac.gss.service.rma.RMAQueryBean;
 import com.mitac.db.DBBean;
-import com.mitac.struts.MSSAction;
 import com.mitac.utils.ConfigSet;
 import com.mitac.utils.CookieUtil;
+import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.NullTranslator;
 
 import MSS.Query.UnitWarrantyInfoBean;
-import org.json.JSONObject;
 
 /**
  * M1801 Search SN to search unit warranty and rma history by serial number
  * @author LianFei
  *
  */
-public class M1801SearchSNAction extends MSSAction
+@Controller
+public class M1801SearchSNAction extends GSSBaseController
 {
+	private final Map<String, Object> m1801Map = JavaLangUtil.buildMap(
+			"m1801SearchSN", "/M1000/M1100/M1801SearchSN.jsp",
+			"m1801SearchSNWithLogin", "/GUSAWeb/web/pages/M1801SearchSN.jsp",
+			"m1801SearchSNNA", "/M1000/M1100/M1801SearchSNNA.jsp",
+			"m1801SearchVideoSN", "/GUSAWeb/web/pages/M1801SearchVideoSN.jsp"
+	);
+
+	/**
+	 * Controller entry point for M1801 Search SN Action
+	 */
+	@RequestMapping(value = {"/m1801SearchSNAction", "/m1801SearchSNAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m1801SearchSNForm") M1801SearchSNActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("m1801SearchSNForm", form);
+		Object mapFw = m1801Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
+
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm form, HttpServletRequest request,
-		HttpServletResponse response, DBBean oDB) throws SQLException, IOException 
+	public String processAction(ActionForm form, HttpServletRequest request,
+		HttpServletResponse response, DBBean oDB) throws SQLException, IOException
 	{
 		M1801SearchSNActionForm m1801Form = (M1801SearchSNActionForm) form;
 		String method = m1801Form.getMethod();
@@ -112,27 +135,14 @@ public class M1801SearchSNAction extends MSSAction
 				}
 			}
 			m1801Form.setStandardWarrantyList(warrantyList);
-//			String isPilotRun=warrantyBean.isPilotRunSN(oDB, sn);
-//			m1801Form.setIsPilotRunSN(isPilotRun);
 			//search sn pss
 			warrantyList = warrantyBean.getPsWarrantyFromOracleList(oDB, sn);
 			m1801Form.setPsWarrantyList(warrantyList);
 		}
-//		else if ("isPilotRunSN".equalsIgnoreCase(method)){
-//			//check if this SN is trial run serial numbers
-//			String sn = NullTranslator.avoidNull(m1801Form.getSn());
-//			UnitWarrantyInfoBean warrantyBean = new UnitWarrantyInfoBean ();
-//			String isTrialRun=warrantyBean.isPilotRunSN(oDB, sn);
-//			JSONObject root=new JSONObject();
-//			root.put("success", true);
-//			root.put("isPilotRun", false);
-//			this.outputJson(root, response);
-//			return null;
-//		}
 		if("m1801SearchSN".equals(nextPage) && isVideo.equals("true") )
 			nextPage = "m1801SearchVideoSN";
 			
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	
 	/**

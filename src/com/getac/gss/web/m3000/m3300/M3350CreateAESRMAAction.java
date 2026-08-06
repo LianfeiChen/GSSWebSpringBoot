@@ -464,10 +464,7 @@ public class M3350CreateAESRMAAction extends GSSBaseController
 			+ "&lang=" + lang 
 			+ "&RMA_LINE_SYS_ID="+ rma_Line_sys_id 
 			+ "&TPM_ID=" + tpmId;
-//		String customerSupporter = NullTranslator.avoidNull(new ConfigSet().getConfig("customerSupporter"));
-//		if("M3347_REGISTERED_RTB_RMA".equals(funcId))
-//			url = url +"&CUSTOMER_SUPPORTERS="+customerSupporter;
-		
+
 		String moduleURL = WebUtil.getRootUrl(request);
 
 		// send auto mail to SAM

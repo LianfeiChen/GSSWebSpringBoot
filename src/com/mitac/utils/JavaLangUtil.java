@@ -31,8 +31,7 @@ import javax.xml.bind.Marshaller;
 import javax.xml.bind.annotation.XmlRootElement;
 
 import org.apache.commons.lang3.StringUtils;
-
-
+import org.jetbrains.annotations.NotNull;
 
 
 public class JavaLangUtil
@@ -73,15 +72,16 @@ public class JavaLangUtil
 	 * Note: objs must have an even number; and the keys are must String type, and not null
 	 * Ex: Map<String,Object> params = JavaLangUtil.buildMap("COM_ID", "com0002881","QTY",4);
 	 * @param objs: {String, Object} pairs
-	 * @return the map if built successfull. else exception is thrown
+	 * @return the map if built successfully. else exception is thrown
 	 * @throws IllegalArgumentException
 	 */
-	public static Map<String,Object> buildMap(Object ... objs) throws IllegalArgumentException
+
+	public static @NotNull Map<String,Object> buildMap(Object ... objs) throws IllegalArgumentException
 	{
-		if(objs.length<=0)return null;
+		Map<String,Object> params = new HashMap<>();
+		if(objs.length == 0)return params;
 		if((objs.length%2)!=0)
-			throw new IllegalArgumentException("Not enough paramters!");
-		Map<String,Object> params = new HashMap<String,Object>();
+			throw new IllegalArgumentException("Not enough parameters!");
 		for(int iObj=0;iObj<objs.length;iObj+=2)
 		{
 			if(! (objs[iObj] instanceof String))
@@ -100,27 +100,25 @@ public class JavaLangUtil
 	 * Ex: Map<String,String> params = JavaLangUtil.buildGenericMap(new String[]{"COM_ID","QTY"}, "com0002881","4");
 	 * 
      * @param <T>
-     * @param keys : keys
 	 * @param values: values
-	 * @return the map if built successfull. else exception is thrown
+	 * @return the map if built successfully. else exception is thrown
 	 * @throws IllegalArgumentException
 	 */
 	@SafeVarargs
 	public static <T> Map<String, T> buildGenericMap(Pair<String,T>... values)
 	{
-		if (values.length <= 0)
+		if (values.length == 0)
 			return null;
-		Map<String, T> params = new HashMap<String, T>();
-		for (int iObj = 0; iObj < values.length; iObj ++)
-		{
-			String key = values[iObj].getLeft();
-			params.put(key, values[iObj].getRight());
-		}
+		Map<String, T> params = new HashMap<>();
+        for (Pair<String, T> value : values) {
+            String key = value.getLeft();
+            params.put(key, value.getRight());
+        }
 		return params;
 	}
 	/**
-	 *get request schema/protocol + server name+ port , no context 
-	 * like http://tpm.getacuk.com:80 or http://tpm.getacuk.com 
+	 *get request schema/protocol + server name+ port , no context
+	 * like http://tpm.getacuk.com:80 or http://tpm.getacuk.com
 	 * @param request
 	 * @return schema/protocol + server name+ port
 	 */
@@ -153,7 +151,7 @@ public class JavaLangUtil
 		// Read a chunk of data from the sample file input stream, and write the
 		// chunk to the Blob column output stream. Repeat till file has been
 		// fully read.
-		int nread = 0; // Number of bytes read
+		int nread; // Number of bytes read
 		while ((nread = inFile.read(buffer)) != -1) // Read from file
 		{
 			out.write(buffer, 0, nread); // Write to data
@@ -167,10 +165,9 @@ public class JavaLangUtil
      * @param obj : XML Object with annotation of @XmlRootElement(name = "xxx" ...)
      * @return byte array stream
      * @throws JAXBException
-     * @throws IOException
-     * @throws MSSException 
+     * @throws MSSException
      */
-    public static ByteArrayOutputStream convertToXMLStream(Object obj) throws JAXBException, IOException, MSSException 
+    public static ByteArrayOutputStream convertToXMLStream(Object obj) throws JAXBException,  MSSException
     {
     	//check input obj
     	if(null==obj)
@@ -243,6 +240,7 @@ public class JavaLangUtil
 		}
 		catch (NumberFormatException ex)
 		{
+			ex.printStackTrace();
 		}
 		return ret;
 	}
@@ -271,8 +269,7 @@ public class JavaLangUtil
 		SimpleDateFormat formatter = new SimpleDateFormat(dateFmt);
 		try
 		{
-			Date date = formatter.parse(strValue);
-			return date;
+            return formatter.parse(strValue);
 		}
 		catch (ParseException e)
 		{
@@ -313,7 +310,7 @@ public class JavaLangUtil
 			if(nCounter==nthOccurrence)
 				return matcher.group(nGroup);
 			nCounter++;
-            matcher.find();
+//            matcher.find();
 		}
 		return null;
 	}
@@ -437,7 +434,7 @@ public class JavaLangUtil
 			///check if this param exists in sqlParams.keySet
 			String key = optionStr.substring(2, optionStr.length()-1);
 			String replacement= NullTranslator.avoidNull(sqlParams.get(key));
-			sql=StringUtils.replace(sql, optionStr, replacement);
+			sql= StringUtils.replace(sql, optionStr, replacement);
 		}
 		
 		//revise sql for item "{xxx}" where xxx contains ":"
@@ -457,7 +454,7 @@ public class JavaLangUtil
 			{
 				String paramItem = innerMatcher.group(1);
 				///check if this param exists in sqlParams.keySet
-				if(!sqlParams.keySet().contains(paramItem))
+				if(!sqlParams.containsKey(paramItem))
 				{
 					//this option Str should be removed from sql
 					sql = StringUtils.remove(sql, optionStr);

@@ -18,23 +18,53 @@ import org.json.JSONObject;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.*;
 import org.apache.struts.util.LabelValueBean;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import javax.servlet.http.*;
 
 
 import MSS.Query.InitFormUtilBean;
 
+import com.getac.gss.web.GSSBaseController;
 import com.mitac.struts.GSSActionForm;
 import com.mitac.struts.MSSAction;
 import com.mitac.utils.ConfigSet;
+import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.ListTool;
 import com.mitac.utils.NullTranslator;
 import com.mitac.utils.Translator;
 import com.getac.gss.service.rma.RMAQueryBean;
 import com.mitac.db.DBBean;
 
-public class M1110Action extends MSSAction
+@Controller
+public class M1110Action extends GSSBaseController
 {
+	private final Map<String, Object> m1110Map = JavaLangUtil.buildMap(
+			"m1110", "/M1000/M1100/M1110.jsp",
+			"addcompany", "/M1000/M1100/M1110_success.jsp",
+			"m1110ViewOTSRegisteredSN", "/M1000/M1100/M1110ViewOTSRegisteredSN.jsp",
+			"registerSuccessful", "/M1000/M1100/M1110_success.jsp",
+			"addModifyBranch", "/GUSAWeb/web/pages/M1110AddModifyBranch.jsp",
+			"listBranch", "/GUSAWeb/web/pages/M1110ListBranch.jsp",
+			"addModifyUser", "/GUSAWeb/web/pages/M1110AddModifyUser.jsp",
+			"listUser", "/GUSAWeb/web/pages/M1110ListUsers.jsp"
+	);
+
+	/**
+	 * Controller entry point for M1110 Action
+	 */
+	@RequestMapping(value = {"/M1110action", "/M1110action.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("M1110ActionForm") M1110ActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("M1110ActionForm", form);
+		Object mapFw = m1110Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
 	//init create customer page
 	private String initCreateCompany(String method,M1110ActionForm oForm ,M1110Bean oBean,String lang,String countryGroup, DBBean oDB) 
 		throws SQLException
@@ -43,7 +73,7 @@ public class M1110Action extends MSSAction
 		//adjust lang
 		String selLang=MSSAction.getSelectBoxLang(lang);
 		//init country list
-		Vector<Hashtable<String, Object>> vCountry=null;
+		Vector<Hashtable<String, Object>> vCountry;
 		// EMEA customer branch country list. It should be all countries, not (USA, Canada) only.
 		if (method.equals("init") || ((method.equals("init_modify_gusa_branch") || method.equals("init_gusa_branch"))
 				&& EEA_GROUP.equalsIgnoreCase(countryGroup)))
@@ -51,20 +81,17 @@ public class M1110Action extends MSSAction
 		else
 		{
 			//for GUSA, only cover 2 countries
-			vCountry = new Vector<Hashtable<String, Object>> ();
+			vCountry = new Vector<>();
 			String gusCountries=new ConfigSet().getConfig("GUSA_COVER_COUNTRIES");
 			String[] aCountry=gusCountries.split(",");
 			for(String country: aCountry){
-				Hashtable<String,Object> hash = new Hashtable<String,Object> ();
+				Hashtable<String,Object> hash = new Hashtable<>();
 				hash.put("VALUE", country);
 				hash.put("LABEL", country);
 				vCountry.add(hash);
 			}
 		}
 		//init usa state list or canada province list
-//		List<Map<String, Object>> usaStateList = new InitFormUtilBean().getUSAStateList(oDB);
-//		List<LabelValueBean>  lstUsaState= ListTool.convert2LabelValueList(usaStateList, "SELECT_NAME", "SELECT_ID", false);
-//		oForm.setStateList(lstUsaState);
 		String selectType="State";
 		if("CANADA".equalsIgnoreCase(oForm.getShiptocountry()))
 			selectType="CANADA_PROVINCE";
@@ -120,7 +147,7 @@ public class M1110Action extends MSSAction
 //		response.sendRedirect(request.getContextPath()+url);
 //	}
 	//main function entrance to process actions
-	public ActionForward processAction(ActionMapping actionMapping, ActionForm actionForm,
+	public String processAction(ActionForm actionForm,
 		HttpServletRequest request, HttpServletResponse response, DBBean oDB) throws SQLException, IOException
 	{
 		M1110ActionForm oForm = (M1110ActionForm) actionForm;
@@ -204,41 +231,9 @@ public class M1110Action extends MSSAction
 				request.setAttribute("flag", "false");
 				next_page = "addcompany";
 				oForm.setMessage(msg, GSSActionForm.ERROR_MESSAGE);
-				return actionMapping.findForward(next_page);
+				return next_page;
 			}
-			//check if it is from OTS
-			//String so = NullTranslator.avoidNull(oForm.getSoNumber());
-			/*
-			String customerId = NullTranslator.avoidNull(oForm.getCustomerId());
-			String otsNum = NullTranslator.avoidNull(oForm.getOtsTrackingNumber()).trim();
-			if(!otsNum.isEmpty()&&!customerId.isEmpty()){
-				oBean.checkOTSCustomer(customerId,otsNum);
-				ProductRegistrationBean prBean = new ProductRegistrationBean();
-				String empSysId=oForm.getUserEmpSysId();
-				String comSysId=oForm.getCustomerOrgId();
-				List<Map<String, Object>> list = oBean.getNotRegisteredSNList();
-				if(null!=list){
-					for(Map<String, Object> snItem:list){
-						prBean.addSn(oDB, comSysId, (String)snItem.get("SERIAL_NUMBER"), empSysId,otsNum);
-					}
-				}
-				//synchronize OTS table
-				prBean.syncOTS(oDB, comSysId, otsNum, empSysId);
-				
-				//commit db, then send mail
-				oDB.commit();
-				oBean.sendOTSMail(oDB, request, list);
-				
-				HttpSession session = request.getSession(true);
-				LoginBean loginBean = new LoginBean();
-				loginBean.loginUser(oDB, oForm.getUserEmpSysId(), session);
-				response.sendRedirect(request.getContextPath()+"/m3230RegisterProductAction.do?"
-					+ "method=listSN&message=All Serial Numbers have been registered!");
-				return null;
-//				return new ActionForward("/m3230RegisterProductAction.do?"
-//					+ "method=listSN&message=All Serial Numbers have been registered!");
-			}
-			*/
+
 			request.setAttribute("flag", "true");
 			next_page = "addcompany";
 		}
@@ -354,34 +349,38 @@ public class M1110Action extends MSSAction
 		
 		
 		//set branch list
-		if("listBranch".equals(next_page)){
-			HttpSession session = request.getSession(true);
-			String comSysId = (String) session.getAttribute("com_sys_id");
-			String customerName = new InitFormUtilBean().getTpmNameByCustomerId(oDB,comSysId);
-			oForm.setCustomer_name(customerName);
-			List<Map<String, Object>> branchList = oBean.getBranchList(comSysId);
-			oForm.setBranchList(branchList);
-		}
-		else if("listUser".equals(next_page)){
-			//list users
-			HttpSession session = request.getSession(true);
-			String comSysId = (String) session.getAttribute("com_sys_id");
-			List<Map<String, Object>> userList=oBean.getUserList(comSysId);
-			oForm.setUserList(userList);
-		}
-		else if ("addModifyUser".equals(next_page)){
-			//init modify page
-			String userEmpSysId = oForm.getUserEmpSysId();
-			List<Hashtable<String, Object>> userInfoList = new M1190Bean(null).getLoginUserById(oDB, userEmpSysId);
-			if(null!=userInfoList){
-				oForm.setUsername((userInfoList.get(0)).get("EMP_PID").toString());
+        switch (next_page) {
+            case "listBranch": {
+                HttpSession session = request.getSession(true);
+                String comSysId = (String) session.getAttribute("com_sys_id");
+                String customerName = new InitFormUtilBean().getTpmNameByCustomerId(oDB, comSysId);
+                oForm.setCustomer_name(customerName);
+                List<Map<String, Object>> branchList = oBean.getBranchList(comSysId);
+                oForm.setBranchList(branchList);
+                break;
+            }
+            case "listUser": {
+                //list users
+                HttpSession session = request.getSession(true);
+                String comSysId = (String) session.getAttribute("com_sys_id");
+                List<Map<String, Object>> userList = oBean.getUserList(comSysId);
+                oForm.setUserList(userList);
+                break;
+            }
+            case "addModifyUser":
+                //init modify page
+                String userEmpSysId = oForm.getUserEmpSysId();
+                List<Hashtable<String, Object>> userInfoList = new M1190Bean(null).getLoginUserById(oDB, userEmpSysId);
+                if (null != userInfoList) {
+                    oForm.setUsername((userInfoList.get(0)).get("EMP_PID").toString());
 
 
-				oForm.setFirstname(NullTranslator.avoidNull(userInfoList.get(0).get("EMP_ENG_NAME")));
-			}
-		}
+                    oForm.setFirstname(NullTranslator.avoidNull(userInfoList.get(0).get("EMP_ENG_NAME")));
+                }
+                break;
+        }
 		
-		return actionMapping.findForward(next_page);
+		return next_page;
 	}
 
 	//no need to login for create new customer, but need login to create branch or user

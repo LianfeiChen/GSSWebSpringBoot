@@ -5,14 +5,19 @@ import com.getac.gss.service.eshop.SOPaymentBean;
 import com.getac.gss.service.rma.RMAQueryBean;
 import com.getac.gss.service.rma.RMAQuoteBean;
 import com.getac.gss.service.utils.SelectTypeUtil;
+import com.getac.gss.web.GSSBaseController;
 import com.mitac.db.DBBean;
 import com.mitac.struts.GSSActionForm;
-import com.mitac.struts.MSSAction;
 import com.mitac.utils.*;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.*;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -30,14 +35,30 @@ import static com.mitac.utils.NullTranslator.avoidNull;
  * @author LianFei
  *
  */
-public class M6780PayGUKQuoteAction extends MSSAction
+@Controller
+public class M6780PayGUKQuoteAction extends GSSBaseController
 {
+	private final Map<String, Object> m6780Map = JavaLangUtil.buildMap(
+			"m6780ReviewRequote", "/M6000/M6700/M6780ReviewGUKRequote.jsp"
+	);
+
+	/**
+	 * Controller entry point for M6780 Pay GUK Quote Action
+	 */
+	@RequestMapping(value = {"/m6780PayGUKQuoteAction", "/m6780PayGUKQuoteAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m6780PayGUKQuoteActionForm") M6780PayGUKQuoteActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("m6780PayGUKQuoteActionForm", form);
+		Object mapFw = m6780Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
 	/**
 	 * main entrance of M6780 GUK RMA Quote Payment (and for GUSA RMA Requote)
 	 */
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm actionForm, HttpServletRequest request,
-									   HttpServletResponse response, DBBean db) throws SQLException, MSSException
+	public String processAction(ActionForm actionForm, HttpServletRequest request,
+								   HttpServletResponse response, DBBean db) throws SQLException, MSSException
 	{
 		String nextPage = "m6780ReviewRequote";
 
@@ -66,7 +87,7 @@ public class M6780PayGUKQuoteAction extends MSSAction
 		if("m6780ReviewRequote".equals(nextPage)){
 			setRequoteDetail(form,   paymentBean ,db);
 		}
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 
 
@@ -75,10 +96,9 @@ public class M6780PayGUKQuoteAction extends MSSAction
 	 * we 4 cases: pay standard order, pay direct ship order, pay service quote, pay rma quote. 
 	 * must test them all before commit
 	 * 
-	 * @param mapping
 	 * @param form
-	 * @param ggNumber: for standard order or direct ship order, this must not be null, but quoteId is null
 	 * @param quoteId : for service quote or rma quote, this must not be null, but gg is null
+	 * @param rmaNo : for service quote or rma quote, this must not be null, but gg is null
 	 * @param aAmount : amount to be paid
 	 * @param aItemName : items to be paid
 	 * @param db
@@ -338,7 +358,6 @@ public class M6780PayGUKQuoteAction extends MSSAction
 	 * set service requote detail
 	 * @param db
 	 * @param form
-	 * @param request
 	 * @throws SQLException ,MSSException
 	 */
 	private String setRequoteDetail(M6780PayGUKQuoteActionForm form, SOPaymentBean paymentBean, DBBean db)

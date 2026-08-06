@@ -11,18 +11,21 @@ import javax.servlet.http.HttpSession;
 import com.getac.gss.constants.RmaStatus;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
 import org.apache.struts.util.LabelValueBean;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.getac.gss.constants.USARMAShipPackage;
 import com.getac.gss.service.rma.RMACreationBean;
 import com.getac.gss.service.rma.RMAQueryBean;
+import com.getac.gss.web.GSSBaseController;
 
 import com.mitac.db.DBBean;
 import com.mitac.struts.ActionFormEncoder;
 import com.mitac.struts.GSSActionForm;
-import com.mitac.struts.MSSAction;
 import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.ListTool;
 import com.mitac.utils.MSSException;
@@ -37,9 +40,28 @@ import MSS.Query.UnitWarrantyInfoBean;
  * @author LianFei
  *
  */
-
-public class M3346CreateVideoSwapRMAAction extends MSSAction
+@Controller
+public class M3346CreateVideoSwapRMAAction extends GSSBaseController
 {
+	private final Map<String, Object> m3346Map = JavaLangUtil.buildMap(
+			"m3346CreateVideoSwapRMAProduct", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMAProduct.jsp",
+			"m3346CreateVideoSwapRMAAddress", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMAAddress.jsp",
+			"m3346CreateVideoSwapRMAConfirmation", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMAConfirmation.jsp",
+			"m3346CreateVideoSwapRMASuccess", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMASuccess.jsp",
+			"m3346CreateVideoSwapRMASuccessMail", "/M3000/M3300/M3346CreateVideoSwapRMASuccessMail.jsp"
+	);
+
+	/**
+	 * Controller entry point for M3346 Create Video Swap RMA Action
+	 */
+	@RequestMapping(value = {"/m3346CreateVideoSwapRMAAction", "/m3346CreateVideoSwapRMAAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m3344CreateAESRMAForm") M3344CreateAESRMAActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("m3344CreateAESRMAForm", form);
+		Object mapFw = m3346Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
 	/**
 	 * for send Email, we don't need to check login
 	 */
@@ -54,16 +76,15 @@ public class M3346CreateVideoSwapRMAAction extends MSSAction
 	 * throw error message when sn was not found
 	 * @param actionForm
 	 * @param nextPage
-	 * @param mapping
+	 * @param session
 	 * @return
 	 */
-	private ActionForward throwError(M3344CreateAESRMAActionForm actionForm, String nextPage,ActionMapping mapping
-		, HttpSession session )
+	private String throwError(M3344CreateAESRMAActionForm actionForm, String nextPage, HttpSession session)
 	{
 		actionForm.setMessage("<span>The serial number you entered was not found.</span><br/>"
 			+ "<span>Please contact Getac Help Desk at "+session.getAttribute("gro_service_contact")+"  to submit the RMA.</span>",
 			GSSActionForm.ERROR_MESSAGE);
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	
 	/**
@@ -89,8 +110,8 @@ public class M3346CreateVideoSwapRMAAction extends MSSAction
 	 *action process, main entrance of the Action 
 	 */
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm oform, HttpServletRequest request,
-		HttpServletResponse response, DBBean db) throws SQLException, MSSException, IOException 
+	public String processAction(ActionForm oform, HttpServletRequest request,
+		HttpServletResponse response, DBBean db) throws SQLException, MSSException, IOException
 	{
 		M3344CreateAESRMAActionForm form = (M3344CreateAESRMAActionForm) oform;
 		String method = form.getMethod();
@@ -127,8 +148,7 @@ public class M3346CreateVideoSwapRMAAction extends MSSAction
 					//search SN
 	            	//get swap original sn
 	    			UnitWarrantyInfoBean warrantyBean = new UnitWarrantyInfoBean();
-	    			String originSn= warrantyBean.getOriginSn(db,sn);
-	    			sn = originSn;
+                    sn = warrantyBean.getOriginSn(db,sn); // get original sn
 	    			String shipSn = warrantyBean.getVideoShippedSN(sn, db);
 	    			if(null!=shipSn)
 	    				sn = shipSn;
@@ -138,7 +158,7 @@ public class M3346CreateVideoSwapRMAAction extends MSSAction
 					if(null==expiryDate)
 					{
 						//search by system_sn if it is BWC
-						return throwError(  form,   nextPage,  mapping,session );
+						return throwError(  form,   nextPage, session );
 					}
 					if(expiryDate.before(new Date()))
 					{
@@ -154,7 +174,7 @@ public class M3346CreateVideoSwapRMAAction extends MSSAction
 						//check product_type
 						Map<String, Object> itemInfo = queryBean.getSoldVRItems(db,sn);
 						if(null!=itemInfo)
-							form.setAvailableItems(Arrays.asList(itemInfo));
+							form.setAvailableItems(Collections.singletonList(itemInfo));
 						if(null==itemInfo)
 						{
 							String msg = "Error: This Serial Number is not Getac Video Item, "
@@ -194,14 +214,6 @@ public class M3346CreateVideoSwapRMAAction extends MSSAction
 			List<LabelValueBean> lvCountryList = ListTool.convert2LabelValueList(countryList, 
 				"COUNTRY", "COUNTRY", false);
 			form.setCountryList(lvCountryList);
-			
-//			String selectType="State";
-//			if("CANADA".equalsIgnoreCase(form.getCountry()))
-//				selectType="CANADA_PROVINCE";
-//			List<Map<String, Object>> stateList = InitFormUtilBean.getSelectTypeDetailList(db, selectType);
-//			List<LabelValueBean> lvStateList = ListTool.convert2LabelValueList(stateList, 
-//				"SELECT_NAME",  "SELECT_ID", true);
-//			form.setStateList(lvStateList);
 			nextPage = "m3346CreateVideoSwapRMAAddress";
 		}
 		 
@@ -240,7 +252,7 @@ public class M3346CreateVideoSwapRMAAction extends MSSAction
 				form.setSn((String) rmaInfo.get("SERIAL_NUMBER"));
 			}
 			nextPage = "m3346CreateVideoSwapRMASuccessMail";
-			return mapping.findForward(nextPage);
+			return nextPage;
 		}
 		 
 		//encode
@@ -249,14 +261,13 @@ public class M3346CreateVideoSwapRMAAction extends MSSAction
 		String encode=new ActionFormEncoder().encodeActionForm(form,"formEncode");
 		form.setFormEncode(encode);
 		form.setMessage(msg);
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	
 	  
 	
 	/**
 	 * send auto email to customer and TPM Admin 
-	 * @param db
 	 * @param actionForm
 	 * @param request
 	 */

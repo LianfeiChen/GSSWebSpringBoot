@@ -14,36 +14,55 @@ import javax.servlet.http.HttpSession;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.getac.gss.service.rma.ProductRegistrationBean;
- 
+import com.getac.gss.web.GSSBaseController;
+
 import com.mitac.db.DBBean;
 import com.mitac.excel.HandleExcel;
 import com.mitac.struts.GSSActionForm;
-import com.mitac.struts.MSSAction;
+import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.MSSException;
 import com.mitac.utils.NullTranslator;
 
 import MSS.Query.Export2Excel;
 
-public class M3230RegisterProductAction extends MSSAction
+@Controller
+public class M3230RegisterProductAction extends GSSBaseController
 {
+	private final Map<String, Object> m3230Map = JavaLangUtil.buildMap(
+			"m3230RegisterProduct", "/GUSAWeb/web/pages/M3230RegisterProduct.jsp",
+			"m3230RegisterProductDetail", "/GUSAWeb/web/pages/M3230RegisterProductDetail.jsp"
+	);
+
+	/**
+	 * Controller entry point for M3230 Register Product Action
+	 */
+	@RequestMapping(value = {"/m3230RegisterProductAction", "/m3230RegisterProductAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m3230RegisterProductForm") M3230RegisterProductActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("m3230RegisterProductForm", form);
+		Object mapFw = m3230Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
 	//query limit number
 	final int QUERY_LIMIT=-1;
 	/**
 	 *action process, main entrance of the Action 
 	 */
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm actionForm, HttpServletRequest request,
-		HttpServletResponse response, DBBean db) throws SQLException, MSSException, IOException 
+	public String processAction(ActionForm actionForm, HttpServletRequest request,
+		HttpServletResponse response, DBBean db) throws SQLException, MSSException, IOException
 	{
-		String nextPage = null;
-
 		M3230RegisterProductActionForm form = (M3230RegisterProductActionForm) actionForm;
 		String method = form.getMethod();
-		nextPage = "m3230RegisterProduct";
+		String nextPage = "m3230RegisterProduct";
 		HttpSession session = request.getSession(true);
 		String emp_sys_id = (String) session.getAttribute("emp_sys_id");
 		String com_sys_id = (String) session.getAttribute("com_sys_id"); 
@@ -59,7 +78,7 @@ public class M3230RegisterProductAction extends MSSAction
 			List<Map<String, Object>> snList = prBean.getRegisteredSNList(db, com_sys_id, 0,null,true);
 			if(null==snList)
 			{
-				snList = new ArrayList<Map<String, Object>>();
+				snList = new ArrayList<>();
 			}
 			String[]aTitle={"SERIAL_NUMBER","MODEL","REGISTERED_DATE","IN WARRANTY","WARRANTY EXPIRED DATE"};
 			String[]aPrintOrder={"SN","MODEL","CREATE_DATE","IOW","WARRANTY_EXPIRED_DATE"};
@@ -70,11 +89,6 @@ public class M3230RegisterProductAction extends MSSAction
 			//output excel to web
 	        wb.write(response.getOutputStream());
 			return null;				
-			//}
-			//else
-			//{
-			//	form.setMessage("No Serial Number registered yet!", GSSActionForm.ERROR_MESSAGE);
-			//}
 		}
 		else if("addSN".equals(method))
 		{
@@ -122,7 +136,7 @@ public class M3230RegisterProductAction extends MSSAction
 			}
 		}
 		 
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	
 }

@@ -25,18 +25,22 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.getac.gss.constants.AddressType;
 import com.getac.gss.service.eshop.SOPaymentBean;
 import com.getac.gss.service.paypal.PaypalSDKHelper;
 import com.getac.gss.service.rma.AddressBean;
 import com.getac.gss.service.rma.RMAQueryBean;
+import com.getac.gss.web.GSSBaseController;
 import com.mitac.db.DBBean;
 import com.mitac.mail.DownPage;
 import com.mitac.struts.GSSActionForm;
-import com.mitac.struts.MSSAction;
+import com.mitac.utils.JavaLangUtil;
 
 import static com.mitac.utils.NullTranslator.avoidNull;
 
@@ -45,8 +49,29 @@ import static com.mitac.utils.NullTranslator.avoidNull;
  *
  */
 @SuppressWarnings("unused")
-public class M6760PaySOAction extends MSSAction
+@Controller
+public class M6760PaySOAction extends GSSBaseController
 {
+	private final Map<String, Object> m6760Map = JavaLangUtil.buildMap(
+			"m6760ReviewOrder", "/M6000/M6700/M6760ReviewOrder.jsp",
+			"m6760ReviewVideoOrder", "/M6000/M6700/M6760ReviewVideoOrder.jsp",
+			"m6760ReviewQuote", "/M6000/M6700/M6760ReviewQuote.jsp",
+			"m6760PaySuccess", "/M6000/M6700/M6760PaySuccess.jsp",
+			"m6760ReviewRequote", "/M6000/M6700/M6760ReviewRequote.jsp",
+			"m6760ReviewDirectShipOrder", "/M6000/M6700/M6760ReviewDirectShipOrder.jsp"
+	);
+
+	/**
+	 * Controller entry point for M6760 Pay SO Action
+	 */
+	@RequestMapping(value = {"/m6760PaySOAction", "/m6760PaySOAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m6760PaySOActionForm") M6760PaySOActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("m6760PaySOActionForm", form);
+		Object mapFw = m6760Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
 	//set request detail in actionForm
 	@SuppressWarnings("unused")
 	private void setRequestDetail(M6760PaySOActionForm form, SOPaymentBean paymentBean , DBBean db)
@@ -159,7 +184,6 @@ public class M6760PaySOAction extends MSSAction
 	 * we 4 cases: pay standard order, pay direct ship order, pay service quote, pay rma quote. 
 	 * must test them all before commit
 	 * 
-	 * @param mapping
 	 * @param form
 	 * @param paymentRefId: for standard order or direct ship order, this must not be null, but quoteId is null
 	 *                    it is ggNumber or orderNumber
@@ -172,7 +196,7 @@ public class M6760PaySOAction extends MSSAction
 	 * @return
 	 * @throws SQLException
 	 */
-	private String placeOrder(ActionMapping mapping,M6760PaySOActionForm form,String paymentRefId, String quoteId,
+	private String placeOrder(M6760PaySOActionForm form,String paymentRefId, String quoteId,
 		double[] aAmount,String [] aItemName, int []aItemQty,
 		DBBean db,HttpServletRequest request, HttpServletResponse response)
 	{
@@ -187,7 +211,7 @@ public class M6760PaySOAction extends MSSAction
 //			webRoot = webRoot.replaceAll("localhost:8080", "gsstest.getac.com:8080");
 		//crom update 2017/09/26 09:13
 		String returnURL = webRoot+"/m6760PaySOAction.do?method=paySuccess&ggNumber="+paymentRefId;
-		String cancelURL = null;
+		String cancelURL = webRoot+"/m6760PaySOAction.do?method=viewQuote&quoteId="+quoteId;
         String paypalRef = "ORDER " + paymentRefId;
 		if(null!=paymentRefId){
 			if(paymentType.equals(PaymentType.VIDEO_ORDER)){
@@ -210,8 +234,6 @@ public class M6760PaySOAction extends MSSAction
 				paypalRef = "RMA Requote " + quoteId;
 			}
 		}
-//		Map<String,Object> nvp = paypal.callShortcutExpressCheckout (aAmount,paypalRef,aItemName, aItemQty,
-//			PaypalSDKHelper.DEFAULT_CURRENCY_CODE,PaypalHelper.PAYMENT_TYPE, returnURL, cancelURL );
 
         Address shipAddress = new Address( "", "", "", "", "",
 				"", "", "", "", "");
@@ -262,7 +284,7 @@ public class M6760PaySOAction extends MSSAction
 	 * main entrance of M6760 Payment 
 	 */
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm actionForm, HttpServletRequest request,
+	public String processAction(ActionForm actionForm, HttpServletRequest request,
 		HttpServletResponse response, DBBean db) throws SQLException, MSSException
 	{
 		String nextPage = "m6760ReviewOrder";
@@ -296,12 +318,12 @@ public class M6760PaySOAction extends MSSAction
 		else if ("payOrder".equals(method))
 		{
 			//goto paypal to pay the order
-			nextPage = processPayOrder(  form,   paymentBean,  mapping,  request,    response,   db );
+			nextPage = processPayOrder(  form,   paymentBean,   request,    response,   db );
 		}
 
 		else if ("payQuote".equals(method))
 		{
-			nextPage = processPayQuote(  form,   paymentBean,  mapping,  request,    response,   db );
+			nextPage = processPayQuote(  form,   paymentBean,   request,    response,   db );
 		}
 		else if ("paySuccess".equals(method))
 		{
@@ -326,7 +348,7 @@ public class M6760PaySOAction extends MSSAction
 		else if("m6760ReviewRequote".equals(nextPage)){
 			setRequoteDetail(form,   paymentBean ,db);
 		}
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	
 	/**
@@ -501,7 +523,6 @@ public class M6760PaySOAction extends MSSAction
 	 * set service requote detail
 	 * @param db
 	 * @param form
-	 * @param request
 	 * @throws SQLException ,MSSException
 	 */
 	private String setRequoteDetail(M6760PaySOActionForm form, SOPaymentBean paymentBean, DBBean db)
@@ -512,10 +533,6 @@ public class M6760PaySOAction extends MSSAction
 		List<Map<String, Object>> itemList = paymentBean.getQuotaionDetailByQuotationId(quoteId);
 
 		Map<String, Object> quotationOowInfo = paymentBean.getQuotaionOowByQuotationId(quoteId);
-		/*//get currency
-		String currency = NullTranslator.avoidNull(quotationOowInfo.get("CURRENCY"));
-		//set currency
-		orderDetail.put("currency", currency);*/
 		// get remark
 		String remark = NullTranslator.avoidNull(quotationOowInfo.get("QUOT_REMARK"));
 		orderDetail.put("remark", remark);
@@ -762,7 +779,7 @@ public class M6760PaySOAction extends MSSAction
 
 
 	private String  processPayOrder(M6760PaySOActionForm form, SOPaymentBean paymentBean,
-									ActionMapping mapping,HttpServletRequest request,  HttpServletResponse response, DBBean db ) throws SQLException, MSSException {
+								HttpServletRequest request,  HttpServletResponse response, DBBean db ) throws SQLException, MSSException {
 //get order info
 		PaymentType paymentType = getPaymentType(form);
 		String nextPage;
@@ -825,7 +842,7 @@ public class M6760PaySOAction extends MSSAction
 		double[] aMount = ArrayUtils.toPrimitive(listAmount.toArray(new Double[0]));
 		int[] aItemQty = ArrayUtils.toPrimitive(listQty.toArray(new Integer[0]));
 		String paymentRefId = PaymentType.VIDEO_ORDER.equals(paymentType)? orderNumber : form.getGgNumber();
-		nextPage = placeOrder(mapping, form, paymentRefId, null, aMount, listItems.toArray(new String[0]), aItemQty, db,
+		nextPage = placeOrder(form, paymentRefId, null, aMount, listItems.toArray(new String[0]), aItemQty, db,
 				request, response);
 		if (null == nextPage)// successfull
 			return null;
@@ -838,7 +855,7 @@ public class M6760PaySOAction extends MSSAction
 
 	}
 	private String  processPayQuote(M6760PaySOActionForm form, SOPaymentBean paymentBean,
-			ActionMapping mapping,HttpServletRequest request,  HttpServletResponse response, DBBean db ) throws SQLException, MSSException {
+			HttpServletRequest request,  HttpServletResponse response, DBBean db ) throws SQLException, MSSException {
 		String nextPage = null;
 		if(form.getQuoteId().startsWith("QR")){
 			//goto paypal to pay the order
@@ -920,7 +937,7 @@ public class M6760PaySOAction extends MSSAction
 
 			double [] aMount=ArrayUtils.toPrimitive(listAmount.toArray(new Double[0]));
 			int[] aItemQty = ArrayUtils.toPrimitive(listQty.toArray(new Integer[0]));
-			nextPage = placeOrder(mapping,form,null,form.getQuoteId() ,  aMount,
+			nextPage = placeOrder(form,null,form.getQuoteId() ,  aMount,
 					listItems.toArray(new String[0]),aItemQty, db, request, response);
 			if(null==nextPage)//successfull
 				return null;
@@ -979,7 +996,7 @@ public class M6760PaySOAction extends MSSAction
 
 			double [] aMount=ArrayUtils.toPrimitive(listAmount.toArray(new Double[0]));
 			int[] aItemQty = ArrayUtils.toPrimitive(listQty.toArray(new Integer[0]));
-			nextPage = placeOrder(mapping,form,null,form.getQuoteId() ,  aMount,
+			nextPage = placeOrder(form,null,form.getQuoteId() ,  aMount,
 					listItems.toArray(new String[0]),aItemQty, db, request, response);
 			if(null==nextPage)//successfull
 				return null;

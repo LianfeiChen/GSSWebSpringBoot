@@ -2,20 +2,23 @@ package MSS.M1000.M1100;
 
 import org.json.JSONObject;
 
-import org.apache.struts.action.ActionMapping;
 import org.apache.struts.action.ActionForm;
+import org.apache.struts.util.LabelValueBean;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.util.LabelValueBean;
-
 import javax.servlet.http.HttpSession;
 
 import MSS.Query.InitFormUtilBean;
 
+import com.getac.gss.web.GSSBaseController;
 import com.mitac.struts.MSSAction;
+import com.mitac.utils.JavaLangUtil;
 import com.mitac.utils.ListTool;
 import com.mitac.utils.NullTranslator;
 import com.getac.gss.service.rma.RMAQueryBean;
@@ -24,9 +27,30 @@ import com.mitac.db.DBBean;
 import java.util.List;
 import java.util.Map;
 
-public class M1190Action extends MSSAction
+@Controller
+public class M1190Action extends GSSBaseController
 {
- 
+	private final Map<String, Object> m1190Map = JavaLangUtil.buildMap(
+			"M1190", "/M1000/M1100/M1190.jsp",
+			"M1190UserList", "/M1000/M1100/M1190UserList.jsp",
+			"M1190UserInfo", "/M1000/M1100/M1190UserInfo.jsp",
+			"m1190GUSAUserInfo", "/M1000/M1100/M1190GUSAUserInfo.jsp",
+			"m1190GUSAUserProfile", "/GUSAWeb/web/pages/M1190GUSAUserProfile.jsp",
+			"m1190GUSAUserAddress", "/GUSAWeb/web/pages/M1190GUSAUserAddress.jsp"
+	);
+
+	/**
+	 * Controller entry point for M1190 Action
+	 */
+	@RequestMapping(value = {"/M1190Action", "/M1190Action.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("M1190ActionForm") M1190ActionForm form, HttpServletRequest request,
+						  HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("M1190ActionForm", form);
+		Object mapFw = m1190Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
+
 	//load update page
 	private void loadPage(DBBean oDB,M1190ActionForm m1190Form,M1190Bean oBean, String sLang, boolean isGUSA ) throws Exception
 	{
@@ -79,11 +103,9 @@ public class M1190Action extends MSSAction
 		
 		m1190Form.setFlag("update");
 	}
-	public ActionForward processAction(ActionMapping mapping, ActionForm form, HttpServletRequest request,
+	public String processAction(ActionForm form, HttpServletRequest request,
 		HttpServletResponse response, DBBean oDB) throws Exception
 	{
-		String nextPage = null;
-
 		// check login
 		HttpSession session = request.getSession(true);
 		String empSysId = (String) session.getAttribute("emp_sys_id");
@@ -92,13 +114,12 @@ public class M1190Action extends MSSAction
 		// get Form
 		M1190ActionForm m1190Form = (M1190ActionForm) form;
 		String sub = NullTranslator.avoidNull(m1190Form.getSub());
-		nextPage = "M1190";
+		String nextPage = "M1190";
 		
 
 		String webFlag = NullTranslator.avoidNull(m1190Form.getStrWebFlag());
 
-		if (empSysId == null && ((!webFlag.equals("Y") || (webFlag.equals("Y") && com_id == null)) && 
-			(!sub.equals("WEBUpdate") || (sub.equals("WEBUpdate") && com_id == null))))
+		if (empSysId == null && (!webFlag.equals("Y") || com_id == null) && (!sub.equals("WEBUpdate") || com_id == null))
 		{
 			throw new Exception("Please login first!");
 		}
@@ -187,7 +208,7 @@ public class M1190Action extends MSSAction
 			nextPage = "m1190GUSAUserAddress";
 		}
 
-		return mapping.findForward(nextPage);
+		return nextPage;
 
 	}
 }
