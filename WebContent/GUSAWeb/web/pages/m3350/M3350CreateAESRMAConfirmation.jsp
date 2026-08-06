@@ -14,6 +14,9 @@
 		//init validator
 		jQuery(document).ready(function() {
 			jQuery("#m3340CreateRMAForm").validationEngine();
+			if(!$('#method').val()) {
+				$('#method').val('finishRMA');
+			}
 			$("#m3340CreateRMAForm").bind("jqv.form.result", function(event, errorFound) {
 				if (!errorFound) {
 					disableAllButtons();
@@ -72,8 +75,8 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3350CreateAESRMAAction.do" styleId="m3340CreateRMAForm" styleClass="form-horizontal"
-									method="post">
+								<form:form action="${ctx}/m3350CreateAESRMAAction" id="m3340CreateRMAForm" cssClass="form-horizontal"
+									method="post" modelAttribute="m3340CreateRMAForm">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 
@@ -144,8 +147,8 @@
 																				<!--Accessories--></td>
 																			<td><c:if test="${not empty m3340CreateRMAForm.accList}">
 																					<c:forEach items="${m3340CreateRMAForm.accList}" var="item" varStatus="itemIndex">
-																						<label class="checkbox-inline"> <html:multibox property="accItem" disabled="true"
-																								value="${item.value}" />${item.label}
+																																											<label class="checkbox-inline"> <form:checkbox path="accItem" disabled="true"
+																																													value="${item.value}" />${item.label}
 																						</label>
 																					</c:forEach>
 																				</c:if></td>
@@ -304,10 +307,10 @@
 
 
 									</div>
-									<html:hidden property="funcId" styleId="funcId" />
-									<html:hidden property="method" styleId="method" value="finishRMA" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="funcId" id="funcId" />
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>

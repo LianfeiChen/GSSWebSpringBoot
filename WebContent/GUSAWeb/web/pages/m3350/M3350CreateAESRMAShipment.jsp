@@ -71,7 +71,7 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3350CreateAESRMAAction.do" styleId="m3340CreateRMAForm"   styleClass="form-horizontal" method="post"  >								
+								<form:form action="${ctx}/m3350CreateAESRMAAction" id="m3340CreateRMAForm" cssClass="form-horizontal" method="post" modelAttribute="m3340CreateRMAForm">
 									<div class="wizard-content">
 										<div class="row wizard-pane active" role="tabpanel">
 											
@@ -80,14 +80,14 @@
 
 												<span class="warning">* </span>
 												<mtag:message key="WEB.SwapDeliveryTimeSlot" />
-												<html:text property="appointedLeg1DeliveryDate" styleClass="validate[required] "
-													style="width: 100px!important;" styleId="appointedLeg1DeliveryDate" size="10" maxlength="10"
-													readonly="true" />
+														<form:input path="appointedLeg1DeliveryDate" cssClass="validate[required] "
+															style="width: 100px!important;" id="appointedLeg1DeliveryDate" size="10" maxlength="10"
+															readonly="true" />
 												<a href="#" onclick="showCalendar('appointedLeg1DeliveryDate', '%d-%m-%Y', null, true);  return false;"><img
 													width="19" height="19" border="0" src="${ctx}/images/date.gif"></a>
-												<html:select property="appointedLeg1DeliveryTime" styleId="appointedLeg1DeliveryTime">
-													<html:optionsCollection property="appointedDeliveryTimeList" />
-												</html:select>
+														<form:select path="appointedLeg1DeliveryTime" id="appointedLeg1DeliveryTime">
+															<form:options items="${m3340CreateRMAForm.appointedDeliveryTimeList}" itemValue="value" itemLabel="label" />
+														</form:select>
 											</div>
 
 											<div class="col-md-12 col-sm-12 wizard-buttons">
@@ -97,10 +97,10 @@
 										</div>
 									</div>
 									<input type="hidden" name="selfPackaging" id="selfPackaging1" value="N" />
-									<html:hidden property="funcId" styleId="funcId" />
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="funcId" id="funcId" />
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>

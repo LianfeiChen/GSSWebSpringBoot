@@ -108,8 +108,8 @@ span.dark_bar{
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3350CreateAESRMAAction.do" styleId="m3340CreateRMAForm" styleClass="form-horizontal"
-									method="post">
+								<form:form action="${ctx}/m3350CreateAESRMAAction" id="m3340CreateRMAForm" cssClass="form-horizontal"
+									method="post" modelAttribute="m3340CreateRMAForm">
 									<div class="wizard-content" id="divPrint">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
@@ -283,10 +283,10 @@ span.dark_bar{
 										</div>
 
 									</div>
-									<html:hidden property="funcId" styleId="funcId" />
-									<html:hidden property="method" styleId="method" value="layoutProduct" />
-									<html:hidden property="formEncode" styleId="formEncode" value="" />
-								</html:form>
+									<form:hidden path="funcId" id="funcId" />
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>
@@ -303,6 +303,12 @@ span.dark_bar{
 		</div>
 	</div>
 	<script type="text/javascript">
+		if(!$('#method').val()) {
+			$('#method').val('layoutProduct');
+		}
+		if(!$('#formEncode').val()) {
+			$('#formEncode').val('');
+		}
 		$('#liCreateAESRMA').addClass('active');
 		$('#liEnterSNTab').addClass('done');
 		$('#liProblemTab').addClass('done');

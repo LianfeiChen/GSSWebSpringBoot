@@ -69,8 +69,8 @@ jQuery(document).ready(function() {
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3350CreateAESRMAAction.do" styleId="m3340CreateRMAForm"
-									styleClass="form-horizontal form-inline" method="post">
+								<form:form action="${ctx}/m3350CreateAESRMAAction" id="m3340CreateRMAForm"
+									cssClass="form-horizontal form-inline" method="post" modelAttribute="m3340CreateRMAForm">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
@@ -78,8 +78,8 @@ jQuery(document).ready(function() {
 													<!-- Serial Number --> <mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER" />
 												</label>
 												<div class="input-group m-t-10">
-													<html:text styleId="sn" property="sn" onchange="$('#divUnitInfo').hide();$('#docking_sn').hide();"
-														styleClass="validate[required] form-control AUTO_UPPERCASE" />
+													<form:input id="sn" path="sn" onchange="$('#divUnitInfo').hide();$('#docking_sn').hide();"
+														cssClass="validate[required] form-control AUTO_UPPERCASE" />
 													<span class="input-group-btn">
 														<button type="button" onclick="searchSN(this.form)"
 															class="btn waves-effect waves-light btn-danger btn-custom collapseble">
@@ -174,10 +174,10 @@ jQuery(document).ready(function() {
 
 
 									</div>
-									<html:hidden property="funcId" styleId="funcId" />
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="funcId" id="funcId" />
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>
