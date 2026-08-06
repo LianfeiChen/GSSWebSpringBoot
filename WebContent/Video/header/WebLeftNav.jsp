@@ -29,10 +29,7 @@
         <li> <a id="liCheckWarranty" href="${ctx}/m1801SearchSNAction.do?method=init" class="waves-effect"><i class="linea-icon linea-elaborate fa-fw" data-icon="l"></i> <span class="hide-menu">Warranty Check</span></a>
         </li>
        	<li><a id="liVeretos" href="${ctx}/m3344CreateAESRMAAction.do?method=layoutProduct" class="waves-effect"><i data-icon="[" class="linea-icon linea-basic fa-fw"></i> <span class="hide-menu">Create Video SR</span></a></li>
-        <c:if test="${com_sys_id=='com0041083'}">
-        <li><a id="liPartsOrder" href="${ctx}/m3260CreateVideoPartsOrderAction.do?method=videoPartsList" class="waves-effect">
-          <i data-icon="A" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu">Create Parts Order</span></a></li>
-        </c:if>
+
        	<!--li><a href="${ctx}/Video/LaunchVideoEstore.jsp"  target="_blank" class="waves-effect"><i data-icon="o" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu">e-Store</span></a></li-->
        	
 
