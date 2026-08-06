@@ -10,7 +10,9 @@ import java.util.Map;
  * M3340 Create USA/Canada RMA Action Form
  * @author LianFei
  *
+ * no longer used by GVS
  */
+@Deprecated
 public class M3260CreateVideoPartsOrderActionForm extends GSSActionForm
 {
 	//${m3210CreatePartsOrderForm.rmaId}

@@ -36,8 +36,10 @@ import static com.mitac.utils.NullTranslator.avoidNull;
 /**
  * 2018/02/02 08:36
  * @author crom.lai
+ * no longer used by GVS
  *
  */
+@Deprecated
 public class M3260CreateVideoPartsOrderAction extends MSSAction {
 
 	/**
@@ -264,9 +266,7 @@ public class M3260CreateVideoPartsOrderAction extends MSSAction {
 
 	/**
 	 * set Video Parts Carts list
-	 * @param nextPage
 	 * @param cart
-	 * @param supplyTpmId : TPM
 	 */
 	private List<Map<String, Object>> getVideoPartsCarts( VideoPartOrderCart cart,   DBBean db) throws SQLException {
 		VideoPartsOrderService videoPartsOrderForCustomer = new VideoPartsOrderService(db);
