@@ -44,11 +44,11 @@ import MSS.Query.UnitWarrantyInfoBean;
 public class M3346CreateVideoSwapRMAAction extends GSSBaseController
 {
 	private final Map<String, Object> m3346Map = JavaLangUtil.buildMap(
-			"m3346CreateVideoSwapRMAProduct", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMAProduct.jsp",
-			"m3346CreateVideoSwapRMAAddress", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMAAddress.jsp",
-			"m3346CreateVideoSwapRMAConfirmation", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMAConfirmation.jsp",
-			"m3346CreateVideoSwapRMASuccess", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMASuccess.jsp",
-			"m3346CreateVideoSwapRMASuccessMail", "/M3000/M3300/M3346CreateVideoSwapRMASuccessMail.jsp"
+			"m3346CreateVideoSwapRMAProduct", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMAProduct",
+			"m3346CreateVideoSwapRMAAddress", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMAAddress",
+			"m3346CreateVideoSwapRMAConfirmation", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMAConfirmation",
+			"m3346CreateVideoSwapRMASuccess", "/GUSAWeb/web/pages/M3346CreateVideoSwapRMASuccess",
+			"m3346CreateVideoSwapRMASuccessMail", "/M3000/M3300/M3346CreateVideoSwapRMASuccessMail"
 	);
 
 	/**
