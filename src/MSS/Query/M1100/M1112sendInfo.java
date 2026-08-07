@@ -1,6 +1,6 @@
 package MSS.Query.M1100;
 
-import MSS.M1000.M1100.*;
+import com.getac.gss.web.m1000.m1100.M1112ActionForm;
 import org.json.JSONException;
 import org.json.JSONObject;
 

@@ -13,7 +13,7 @@
 	
 	 */
  -->
-<html:html>
+<html lang="en">
 <head>
 <title>M1190 Modify Company</title>
 <%@ include file="/Header/StyleJSHeader.jsp"%>
@@ -183,7 +183,7 @@ table
 	<!--body container-->
  
 
-				<html:form styleId="m1190ActionForm" action="/M1190Action" method="POST" >
+				<form:form id="m1190ActionForm" action="${ctx}/M1190Action" method="post" modelAttribute="M1190ActionForm">
 					<table     class="normal">
 							<tr>
 							<td colspan="4"   class="subheading"><mtag:message key="WEB.Profile" />:</td>
@@ -197,10 +197,10 @@ table
 									type="hidden" name="other_desc" id="other_desc" value="">  </td>
 								<td class="label2" width="20%"><mtag:message key="WEB.Currency" />:</td>
 								<td class="field2" width="30%">
-									<html:select property="currency" tabindex="1" styleClass="fieldinput2" >
-										<html:optionsCollection property="currencyList" />
-									</html:select> 											
-							 	</td>	
+									<form:select path="currency" tabindex="1" cssClass="fieldinput2" >
+										<form:options items="${M1190ActionForm.currencyList}" itemValue="value" itemLabel="label" />
+									</form:select>
+							 	</td>
 								 
 						</tr>
 					</table>
@@ -219,112 +219,112 @@ table
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Location" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptolocation" styleId="shiptolocation" tabindex="1" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptolocation" id="shiptolocation" tabindex="1" cssClass="fieldinput2 validate[required]" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Location" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="billtolocation" styleId="billtolocation" tabindex="21" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtolocation" id="billtolocation" tabindex="21" cssClass="fieldinput2 validate[required]" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Firstname" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptoFirstname" styleId="shiptoFirstname" tabindex="2" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptoFirstname" id="shiptoFirstname" tabindex="2" cssClass="fieldinput2 validate[required]" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Firstname" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="billtoFirstname" styleId="billtoFirstname" tabindex="22" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtoFirstname" id="billtoFirstname" tabindex="22" cssClass="fieldinput2 validate[required]" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Surname" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptoSurname" styleId="shiptoSurname" tabindex="3" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptoSurname" id="shiptoSurname" tabindex="3" cssClass="fieldinput2 validate[required]" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Surname" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="billtoSurname" styleId="billtoSurname" tabindex="23" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtoSurname" id="billtoSurname" tabindex="23" cssClass="fieldinput2 validate[required]" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Phone" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptophone" styleId="shiptophone" tabindex="4" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptophone" id="shiptophone" tabindex="4" cssClass="fieldinput2 validate[required]" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Phone" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="billtophone" styleId="billtophone" tabindex="24" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtophone" id="billtophone" tabindex="24" cssClass="fieldinput2 validate[required]" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Fax" />:</td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptoFax" styleId="shiptoFax" tabindex="5" styleClass="fieldinput2" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptoFax" id="shiptoFax" tabindex="5" cssClass="fieldinput2" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Fax" />:</td>
-							<td class="field2" width="30%" nowrap><html:text property="billtoFax" styleId="billtoFax" tabindex="25" styleClass="fieldinput2" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtoFax" id="billtoFax" tabindex="25" cssClass="fieldinput2" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" ><mtag:message key="WEB.Mobile" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptoMobile" styleId="shiptoMobile" tabindex="6" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptoMobile" id="shiptoMobile" tabindex="6" cssClass="fieldinput2 validate[required]" /></td>
 							<td class="label2" width="20%" ><mtag:message key="WEB.Mobile" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="billtoMobile" styleId="billtoMobile" tabindex="26" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtoMobile" id="billtoMobile" tabindex="26" cssClass="fieldinput2 validate[required]" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.EMail" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptoEmail" styleId="shiptoEmail" tabindex="7" styleClass="fieldinput2 validate[required,custom[email]]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptoEmail" id="shiptoEmail" tabindex="7" cssClass="fieldinput2 validate[required,custom[email]]" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.EMail" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="billtoEmail" styleId="billtoEmail" tabindex="27" styleClass="fieldinput2 validate[required,custom[email]]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtoEmail" id="billtoEmail" tabindex="27" cssClass="fieldinput2 validate[required,custom[email]]" /></td>
 						</tr>
 						<tr align=left>
 							<td width="20%" nowrap class="label2"><mtag:message key="WEB.CustomerName" /><font color=red>*</font>:</td>
-							<td width="30%" nowrap><html:text styleClass="fieldinput2" property="shiptoCompanyName" styleId="shiptoCompanyName" /></td>
+							<td width="30%" nowrap><form:input cssClass="fieldinput2" path="shiptoCompanyName" id="shiptoCompanyName" /></td>
 							<td width="20%" nowrap class="label2"><mtag:message key="WEB.CustomerName" /><font color=red>*</font>:</td>
-							<td width="30%" nowrap><html:text styleClass="fieldinput2" property="billtoCompanyName" styleId="billtoCompanyName" /></td>
+							<td width="30%" nowrap><form:input cssClass="fieldinput2" path="billtoCompanyName" id="billtoCompanyName" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.AddressLine1" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptoaddr" styleId="shiptoaddr" tabindex="8" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptoaddr" id="shiptoaddr" tabindex="8" cssClass="fieldinput2 validate[required]" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.AddressLine1" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="billtoaddr" styleId="billtoaddr" tabindex="28" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtoaddr" id="billtoaddr" tabindex="28" cssClass="fieldinput2 validate[required]" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.AddressLine2" />:</td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptoaddr2" styleId="shiptoaddr2" tabindex="9" styleClass="fieldinput2" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptoaddr2" id="shiptoaddr2" tabindex="9" cssClass="fieldinput2" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.AddressLine2" />:</td>
-							<td class="field2" width="30%" nowrap><html:text property="billtoaddr2" styleId="billtoaddr2" tabindex="29" styleClass="fieldinput2" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtoaddr2" id="billtoaddr2" tabindex="29" cssClass="fieldinput2" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.City" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptocity" styleId="shiptocity" tabindex="10" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptocity" id="shiptocity" tabindex="10" cssClass="fieldinput2 validate[required]" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.City" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="billtocity" styleId="billtocity" tabindex="30" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtocity" id="billtocity" tabindex="30" cssClass="fieldinput2 validate[required]" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.County" />:</td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptoCounty" styleId="shiptoCounty" tabindex="11" styleClass="fieldinput2" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptoCounty" id="shiptoCounty" tabindex="11" cssClass="fieldinput2" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.County" />:</td>
-							<td class="field2" width="30%" nowrap><html:text property="billtoCounty" styleId="billtoCounty" tabindex="31" styleClass="fieldinput2" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtoCounty" id="billtoCounty" tabindex="31" cssClass="fieldinput2" /></td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.StateProvince" />:</td>
-							<td class="field2" width="30%" nowrap><html:text property="txtShiptoProvince" styleId="txtShiptoProvince" tabindex="12" styleClass="fieldinput2" style="display:none" />
-								<html:select property="shiptoState" styleId="shiptoState"  tabindex="12" styleClass="fieldinput2">
-										<html:optionsCollection property="usaStateList" />
-								</html:select>
+							<td class="field2" width="30%" nowrap><form:input path="txtShiptoProvince" id="txtShiptoProvince" tabindex="12" cssClass="fieldinput2" style="display:none" />
+								<form:select path="shiptoState" id="shiptoState"  tabindex="12" cssClass="fieldinput2">
+									<form:options items="${M1190ActionForm.usaStateList}" itemValue="value" itemLabel="label" />
+								</form:select>
 							</td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.StateProvince" />:</td>
-							<td class="field2" width="30%" nowrap><html:text property="txtBilltoProvince" styleId="txtBilltoProvince" tabindex="32" styleClass="fieldinput2" style="display:none" />
-							<html:select property="billtoState" styleId="billtoState"  tabindex="32" styleClass="fieldinput2">
-								<html:optionsCollection property="usaStateList" />
-							</html:select>
+							<td class="field2" width="30%" nowrap><form:input path="txtBilltoProvince" id="txtBilltoProvince" tabindex="32" cssClass="fieldinput2" style="display:none" />
+							<form:select path="billtoState" id="billtoState"  tabindex="32" cssClass="fieldinput2">
+								<form:options items="${M1190ActionForm.usaStateList}" itemValue="value" itemLabel="label" />
+							</form:select>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Country" />:<font color="red">*</font></td>
 							<td class="field2" width="30%" nowrap>
-							<html:select property="shiptocountry" styleId="shiptocountry"  tabindex="13" styleClass="fieldinput2  validate[required]" 
+							<form:select path="shiptocountry" id="shiptocountry"  tabindex="13" cssClass="fieldinput2  validate[required]"
 								onchange="checkIsUSA('shiptocountry','shiptoState','txtShiptoProvince'); checkTPM(this.value, null);">
-									<html:optionsCollection property="countryList" />
-							</html:select> 
+								<form:options items="${M1190ActionForm.countryList}" itemValue="value" itemLabel="label" />
+							</form:select>
 							</td>
 							 
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Country" />:<font color="red">*</font></td>
 							<td class="field2" width="30%" nowrap>
-								<html:select property="billtocountry" styleId="billtocountry"   tabindex="33" styleClass="fieldinput2  validate[required]"
+								<form:select path="billtocountry" id="billtocountry"   tabindex="33" cssClass="fieldinput2  validate[required]"
 									onchange="checkIsUSA('billtocountry','billtoState','txtBilltoProvince')">
-									<html:optionsCollection property="countryList" />
-								</html:select>
+									<form:options items="${M1190ActionForm.countryList}" itemValue="value" itemLabel="label" />
+								</form:select>
 							</td>
 						</tr>
 
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Postcode" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="shiptozip" styleId="shiptozip" tabindex="14" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="shiptozip" id="shiptozip" tabindex="14" cssClass="fieldinput2 validate[required]" /></td>
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Postcode" />:<font color="red">*</font></td>
-							<td class="field2" width="30%" nowrap><html:text property="billtozip" styleId="billtozip" tabindex="34" styleClass="fieldinput2 validate[required]" /></td>
+							<td class="field2" width="30%" nowrap><form:input path="billtozip" id="billtozip" tabindex="34" cssClass="fieldinput2 validate[required]" /></td>
 						</tr>
 						
 						<tr align="left" id="tpmTR" style="display:none">
@@ -340,22 +340,22 @@ table
 						 
 						<tr align="left">
 							<td class="label2" width="20%"><mtag:message key="WEB.USERID" />:</td>
-							<td class="field2" width="30%" nowrap><html:text styleClass="fieldinput2 validate[required,minSize[8],maxSize[100],custom[email]]"  
-							property="username" styleId="username" size="20" maxlength="100"  tabindex="41"    onchange="checkUsername(this.value)" /></td>
+							<td class="field2" width="30%" nowrap><form:input cssClass="fieldinput2 validate[required,minSize[8],maxSize[100],custom[email]]"
+							path="username" id="username" size="20" maxlength="100"  tabindex="41"    onchange="checkUsername(this.value)" /></td>
 							<td class="label2" width="20%" nowrap>&nbsp;</td>
 							<td class="field2" width="30%">&nbsp;</td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.Password" />:</td>
 							<td class="field2" width="30%" nowrap>
-								<html:password tabindex="42" property="password"  styleId="password" styleClass="fieldinput2 validate[required,minSize[8]]" size="20" maxlength="20" /></td>
+								<form:password tabindex="42" path="password"  id="password" cssClass="fieldinput2 validate[required,minSize[8]]" size="20" maxlength="20" /></td>
 							<td class="label2" width="20%" nowrap>&nbsp;</td>
 							<td class="field2" width="30%">&nbsp;</td>
 						</tr>
 						<tr align="left">
 							<td class="label2" width="20%" nowrap><mtag:message key="WEB.RepeatPassword" />:</td>
 							<td class="field2" width="30%" nowrap>
-							<html:password tabindex="43" styleId="cfmpwd"  property="cfmpwd" styleClass="fieldinput2 validate[required,equals[password]]" size="20" maxlength="20" />
+							<form:password tabindex="43" id="cfmpwd"  path="cfmpwd" cssClass="fieldinput2 validate[required,equals[password]]" size="20" maxlength="20" />
 							</td>
 							<td class="label2" width="20%" nowrap>&nbsp;</td>
 							<td class="field2" width="30%">&nbsp;</td>
@@ -364,16 +364,16 @@ table
 					</table>
 					<br>
 					<div align="center">
-						<input type="submit" tabindex="44"  class="buttonleg" value="<mtag:message key="WEB.Update"/>" name="btnSubmit">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 
+						<input type="submit" tabindex="44" class="buttonleg" value="Update" name="btnSubmit">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 						<input type="hidden" name="sub" value="doUpdate" >
-						<html:hidden property="org_id" styleId="org_id"/>
-						<html:hidden property="emp_sys_id" styleId="emp_sys_id"/>						
+						<form:hidden path="org_id" id="org_id"/>
+						<form:hidden path="emp_sys_id" id="emp_sys_id"/>
 					</div>
-				</html:form>
+				</form:form>
 
 	 
 <!-- add footer -->
  <%@ include file="/Header/cssBodyFooter.inc"%>        
 	
 </body>
-</html:html>
+</html>

@@ -68,8 +68,8 @@
 
 									<div class="clearfix"></div>
 									<hr>
-									<html:form action="/M1110action.do" styleId="M1110ActionForm" styleClass="form-horizontal form-material"
-										method="post">
+									<form:form action="${ctx}/M1110action.do" id="M1110ActionForm" cssClass="form-horizontal form-material"
+										method="post" modelAttribute="M1110ActionForm">
 										<table class="table">
 											<caption>
 											<mtag:message key="WEB.M1190GUSAUSERPROFILE.USER_NAME" /><!-- Users of -->  ${org_eng_name} &nbsp; 
@@ -106,7 +106,7 @@
 										</table>
 										<input type="hidden" name="method" id="method" value="initUser" />
 										<input type="hidden" name="userEmpSysId" id="userEmpSysId" value="" />
-									</html:form>
+									</form:form>
 								</div>
 							</div>
 						</div>

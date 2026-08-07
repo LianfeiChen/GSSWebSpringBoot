@@ -28,7 +28,7 @@ import MSS.Query.UnitWarrantyInfoBean;
 @Controller
 public class M1415TechSupportFAQAction extends GSSBaseController {
 	private final Map<String, Object> m1415Map = JavaLangUtil.buildMap(
-			"m1415TechSupportFAQ", "/GUSAWeb/web/pages/M1415TechSupportFAQ.jsp"
+			"m1415TechSupportFAQ", "/GUSAWeb/web/pages/M1415TechSupportFAQ"
 	);
 
 	/**

@@ -48,10 +48,10 @@ import com.mitac.utils.WebUtil;
 public class M6755MyQuotesAction extends GSSBaseController
 {
 	private final Map<String, Object> m6755Map = JavaLangUtil.buildMap(
-			"m6755MyQuotes", "/GUSAWeb/web/pages/M6755MyQuotes.jsp",
-			"m6755ConfirmQuote", "/GUSAWeb/web/pages/M6755ConfirmQuote.jsp",
-			"m6755ApproveQuoteSuccess", "/GUSAWeb/web/pages/M6755ApproveQuoteSuccess.jsp",
-			"m6755PayFailure", "/GUSAWeb/web/pages/M6755PayFailure.jsp"
+			"m6755MyQuotes", "/GUSAWeb/web/pages/M6755MyQuotes",
+			"m6755ConfirmQuote", "/GUSAWeb/web/pages/M6755ConfirmQuote",
+			"m6755ApproveQuoteSuccess", "/GUSAWeb/web/pages/M6755ApproveQuoteSuccess",
+			"m6755PayFailure", "/GUSAWeb/web/pages/M6755PayFailure"
 	);
 
 	/**

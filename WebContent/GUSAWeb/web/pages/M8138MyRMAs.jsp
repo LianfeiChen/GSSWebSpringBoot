@@ -1,4 +1,3 @@
-
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <c:if test="${is_KA=='Y'}">
@@ -64,21 +63,21 @@
 									<div class="form-group">
 										<h2 class="col-md-12 text-danger"><!-- My RMA History --><mtag:message key="WEB.M8138MYRMAS.MY_RMA" /></h2>
 										<p class="m-l-10"><mtag:message key="WEB.M8138MYRMAS.YOU_ONE" /><!-- You may search by more than one filter --></p>
-										<html:form action="/m8138MyRMAsAction" method="post">
+										<form:form action="${ctx}/m8138MyRMAsAction" method="post" modelAttribute="m8138MyRMAsForm">
 											<div class="panel-body">
 												<div class="form-body">
 													<div class="row">
 														<div class="col-md-6">
 															<div class="form-group">
 																<label class="control-label"><mtag:message key="WEB.M8138MYRMAS.SERIAL_NO" /><!-- Serial No. --></label>
-																<html:text styleId="sn" styleClass="form-control" property="sn" />
+																<form:input id="sn" cssClass="form-control" path="sn" />
 															</div>
 														</div>
 														<!--/span-->
 														<div class="col-md-6">
 															<div class="form-group">
 																<label class="control-label"><mtag:message key="WEB.M8138MYRMAS.RMA_NO" /><!-- RMA No. --></label>
-																<html:text styleId="rmaId" styleClass="form-control" property="rmaId" />
+																<form:input id="rmaId" cssClass="form-control" path="rmaId" />
 
 															</div>
 														</div>
@@ -89,11 +88,11 @@
 														<div class="col-md-9">
 															<div class="form-group form-inline">
 																<label class="control-label"><mtag:message key="WEB.M8138MYRMAS.RMA_DATE_RANGE" /><!-- RMA Date Range --></label> <!--  from --><mtag:message key="WEB.M8138MYRMAS.FROM" />
-																<html:text styleId="fromDate" readonly="true" styleClass="form-control form-online" property="fromDate" />
+																<form:input id="fromDate" readonly="true" cssClass="form-control form-online" path="fromDate" />
 																<a href="#" onClick="showCalendar('fromDate', '%d-%m-%Y', null, true);"> <img
 																	src="${ctx}/images/date.gif" width="19" height="19" border="0">
 																</a> <mtag:message key="WEB.To" /><!--  -->
-																<html:text styleId="toDate" readonly="true" styleClass="form-control form-online" property="toDate" />
+																<form:input id="toDate" readonly="true" cssClass="form-control form-online" path="toDate" />
 																<a href="#" onClick="showCalendar('toDate', '%d-%m-%Y', null, true);"> <img
 																	src="${ctx}/images/date.gif" width="19" height="19" border="0">
 																</a>
@@ -175,7 +174,7 @@
 												</div>
 											</div>
 											<input type="hidden" name="method" value="searchRMA" />
-										</html:form>
+										</form:form>
 										<div class="col-md-12">
 											<h2 class="col-md-12 text-danger"><mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></h2>
 											<p class="m-l-10"><!-- Review information for any RMA created in the last 10 days. Use the Search RMA feature

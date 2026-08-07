@@ -160,15 +160,15 @@
 
 									<div class="clearfix"></div>
 								 
-									<html:form action="/M1110action.do" styleId="M1110ActionForm" styleClass="form-horizontal form-material"
-										method="post">
+									<form:form action="${ctx}/M1110action.do" id="M1110ActionForm" cssClass="form-horizontal form-material"
+										method="post" modelAttribute="M1110ActionForm">
 
 										<div class="form-group">
 											<h2 class="col-md-12 text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.PRIFILE"/><!-- Profile --></h2>
 											<label class="col-md-12">*<mtag:message key="WEB.M1110LISTBRANCH.BRANCH_COMPANY_NAME"/><!-- Branch Company Name --></label>
 											<div class="col-md-12">
-												<html:text property="customer_name" styleId="customer_name"
-													styleClass="form-control form-control-line validate[required]" />
+												<form:input path="customer_name" id="customer_name"
+													cssClass="form-control form-control-line validate[required]" />
 											</div>
 										</div>
 										<div class="col-md-6">
@@ -177,54 +177,54 @@
 												<label class="checkbox checkbox-info m-b-40 m-t-40"> </label>
 												<label class="col-md-12">*<mtag:message key="WEB.M1110LISTBRANCH.BRANCH_COMPANY_NAME"/><!-- Company Name --></label>
 												<div class="col-md-12">
-													<html:text styleClass="form-control form-control-line validate[required] " property="shiptoCompanyName"
-														styleId="shiptoCompanyName" />
+													<form:input cssClass="form-control form-control-line validate[required] " path="shiptoCompanyName"
+														id="shiptoCompanyName" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.CONTACT_PERSON"/><!-- Contact Person --></label>
 												<div class="col-md-12">
-													<html:text styleClass="form-control form-control-line   validate[required]" property="shiptoFirstname"
-														styleId="shiptoFirstname" />
+													<form:input cssClass="form-control form-control-line   validate[required]" path="shiptoFirstname"
+														id="shiptoFirstname" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.PHONE_NAME"/><!-- Phone Number --></label>
 												<div class="col-md-12">
-													<html:text property="shiptophone" styleId="shiptophone"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="shiptophone" id="shiptophone"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.CELL_PHONE_NUMBER"/><!-- Cell Phone Number --></label>
 												<div class="col-md-12">
-													<html:text property="shiptoMobile" styleId="shiptoMobile"
-														styleClass="form-control form-control-line  validate[required]" />
+													<form:input path="shiptoMobile" id="shiptoMobile"
+														cssClass="form-control form-control-line  validate[required]" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label for="example-email" class="col-md-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.MAIL_ADDRESS"/><!-- Email Address --></label>
 												<div class="col-md-12">
-													<html:text property="shiptoEmail" styleId="shiptoEmail"
-														styleClass="form-control form-control-line validate[required,custom[email]]" />
+													<form:input path="shiptoEmail" id="shiptoEmail"
+														cssClass="form-control form-control-line validate[required,custom[email]]" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-sm-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.COUNTRY"/><!-- Country --></label>
 												<div class="col-sm-12">
-													<html:select property="shiptocountry" styleId="shiptocountry" 
-														styleClass="form-control form-control-line  validate[required]"
+													<form:select path="shiptocountry" id="shiptocountry"
+														cssClass="form-control form-control-line  validate[required]"
 														onchange="switchStateProvince($('#shiptocountry').val(),'shiptoState','txtShiptoProvince'); updateStateList(this.value, 'shiptoState')">
-														<html:optionsCollection property="countryList" />
-													</html:select>
+														<form:options items="${M1110ActionForm.countryList}" itemValue="value" itemLabel="label" />
+													</form:select>
 												</div>
 											</div>
 
 											<div class="form-group">
 												<label class="col-md-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.ADDRESS_1"/><!-- Address 1 --></label>
 												<div class="col-md-12">
-													<html:text property="shiptoaddr" styleId="shiptoaddr"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="shiptoaddr" id="shiptoaddr"
+														cssClass="form-control form-control-line validate[required]" />
 													<small class="text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.STREET_C/O"/><!-- Street address, P.O. box, c/o --></small>
 												</div>
 											</div>
@@ -232,8 +232,8 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.ADDRESS_2"/><!-- Address 2 --></label>
 												<div class="col-md-12">
-													<html:text property="shiptoaddr2" styleId="shiptoaddr2"
-														styleClass="form-control form-control-line " />
+													<form:input path="shiptoaddr2" id="shiptoaddr2"
+														cssClass="form-control form-control-line " />
 
 													<small class="text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.APARTMENT_SUITE_UNIT_BUILDING_FLOOR_ETC"/><!-- Apartment, suite, unit, building, floor, etc. --></small>
 												</div>
@@ -242,15 +242,15 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.CITY"/><!-- City --></label>
 												<div class="col-md-12">
-													<html:text property="shiptocity" styleId="shiptocity"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="shiptocity" id="shiptocity"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 
 											<!--div class="form-group">
 												<label class="col-md-12">County</label>
 												<div class="col-md-12">
-													<html:text property="shiptoCounty" styleId="shiptoCounty" styleClass="form-control form-control-line " />
+													<form:input path="shiptoCounty" id="shiptoCounty" cssClass="form-control form-control-line " />
 
 												</div>
 											</div-->
@@ -258,19 +258,19 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.STATE/PROVINCE"/><!-- State/ Province --></label>
 												<div class="col-md-12">
-													<html:text property="txtShiptoProvince" styleId="txtShiptoProvince" tabindex="13" styleClass="form-control form-control-line validate[required]" style="display:none" />
-													<html:select property="shiptoState" styleId="shiptoState"
-														styleClass="form-control form-control-line v validate[required]">
-														<html:optionsCollection property="stateList" />
-													</html:select>
+													<form:input path="txtShiptoProvince" id="txtShiptoProvince" tabindex="13" cssClass="form-control form-control-line validate[required]" style="display:none" />
+													<form:select path="shiptoState" id="shiptoState"
+														cssClass="form-control form-control-line v validate[required]">
+														<form:options items="${M1110ActionForm.stateList}" itemValue="value" itemLabel="label" />
+													</form:select>
 												</div>
 											</div>
 
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.ZIP/POSTAL_CODE"/><!-- Zip/ Postal Code --></label>
 												<div class="col-md-12">
-													<html:text property="shiptozip" styleId="shiptozip"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="shiptozip" id="shiptozip"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 
@@ -288,54 +288,54 @@
 												</label> 
 												<label class="col-md-12">*<mtag:message key="WEB.M1110LISTBRANCH.BRANCH_COMPANY_NAME"/><!-- Company Name --></label>
 												<div class="col-md-12">
-													<html:text styleClass="form-control form-control-line validate[required] " property="billtoCompanyName"
-														styleId="billtoCompanyName" />
+													<form:input cssClass="form-control form-control-line validate[required] " path="billtoCompanyName"
+														id="billtoCompanyName" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.CONTACT_PERSON"/><!-- Contact Person --></label>
 												<div class="col-md-12">
-													<html:text styleClass="form-control form-control-line   validate[required]" property="billtoFirstname"
-														styleId="billtoFirstname" />
+													<form:input cssClass="form-control form-control-line   validate[required]" path="billtoFirstname"
+														id="billtoFirstname" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.CELL_PHONE_NUMBER"/><!-- Phone Number --></label>
 												<div class="col-md-12">
-													<html:text property="billtophone" styleId="billtophone"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="billtophone" id="billtophone"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.CELL_PHONE_NUMBER"/><!-- Cell Phone Number --></label>
 												<div class="col-md-12">
-													<html:text property="billtoMobile" styleId="billtoMobile"
-														styleClass="form-control form-control-line  validate[required]" />
+													<form:input path="billtoMobile" id="billtoMobile"
+														cssClass="form-control form-control-line  validate[required]" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label for="example-email" class="col-md-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.MAIL_ADDRESS"/><!-- Email Address --></label>
 												<div class="col-md-12">
-													<html:text property="billtoEmail" styleId="billtoEmail"
-														styleClass="form-control form-control-line validate[required,custom[email]]" />
+													<form:input path="billtoEmail" id="billtoEmail"
+														cssClass="form-control form-control-line validate[required,custom[email]]" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-sm-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.COUNTRY"/><!-- Country --></label>
 												<div class="col-sm-12">
-													<html:select property="billtocountry" styleId="billtocountry"
-														styleClass="form-control form-control-line  validate[required]"
+													<form:select path="billtocountry" id="billtocountry"
+														cssClass="form-control form-control-line  validate[required]"
 														onchange="switchStateProvince($('#billtocountry').val(),'billtoState','txtBilltoProvince');updateStateList(this.value, 'billtoState')">
-														<html:optionsCollection property="countryList" />
-													</html:select>
+														<form:options items="${M1110ActionForm.countryList}" itemValue="value" itemLabel="label" />
+													</form:select>
 												</div>
 											</div>
 
 											<div class="form-group">
 												<label class="col-md-12">*<mtag:message key="WEB.M1190GUSAUSERADDRESS.ADDRESS_1"/><!-- Address 1 --></label>
 												<div class="col-md-12">
-													<html:text property="billtoaddr" styleId="billtoaddr"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="billtoaddr" id="billtoaddr"
+														cssClass="form-control form-control-line validate[required]" />
 													<small class="text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.STREET_C/O"/><!-- Street address, P.O. box, c/o --></small>
 												</div>
 											</div>
@@ -343,8 +343,8 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.ADDRESS_2"/><!-- Address 2 --></label>
 												<div class="col-md-12">
-													<html:text property="billtoaddr2" styleId="billtoaddr2"
-														styleClass="form-control form-control-line " />
+													<form:input path="billtoaddr2" id="billtoaddr2"
+														cssClass="form-control form-control-line " />
 
 													<small class="text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.APARTMENT_SUITE_UNIT_BUILDING_FLOOR_ETC"/><!-- Apartment, suite, unit, building, floor, etc. --></small>
 												</div>
@@ -353,15 +353,15 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.CITY"/><!-- City --></label>
 												<div class="col-md-12">
-													<html:text property="billtocity" styleId="billtocity"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="billtocity" id="billtocity"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 
 											<!--div class="form-group">
 												<label class="col-md-12">County</label>
 												<div class="col-md-12">
-													<html:text property="billtoCounty" styleId="billtoCounty" styleClass="form-control form-control-line " />
+													<form:input path="billtoCounty" id="billtoCounty" cssClass="form-control form-control-line " />
 
 												</div>
 											</div-->
@@ -369,19 +369,19 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.STATE/PROVINCE"/><!-- State/ Province --></label>
 												<div class="col-md-12">
-													<html:text property="txtBilltoProvince" styleId="txtBilltoProvince" tabindex="33" styleClass="form-control form-control-line validate[required]" style="display:none" /> 
-													<html:select property="billtoState" styleId="billtoState"
-														styleClass="form-control form-control-line   validate[required]">
-														<html:optionsCollection property="stateList" />
-													</html:select>
+													<form:input path="txtBilltoProvince" id="txtBilltoProvince" tabindex="33" cssClass="form-control form-control-line validate[required]" style="display:none" />
+													<form:select path="billtoState" id="billtoState"
+														cssClass="form-control form-control-line   validate[required]">
+														<form:options items="${M1110ActionForm.stateList}" itemValue="value" itemLabel="label" />
+													</form:select>
 												</div>
 											</div>
 
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.ZIP/POSTAL_CODE"/><!-- Zip/ Postal Code --></label>
 												<div class="col-md-12">
-													<html:text property="billtozip" styleId="billtozip"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="billtozip" id="billtozip"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 										</div>
@@ -391,9 +391,9 @@
 												<h2 class="col-md-12 text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.BRANCH_ADMIN"/><!-- Branch Admin User Information --></h2>
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.BRANCH_USER_NAME"/><!-- Branch User Name --></label>
 												<div class="col-md-12">
-													<html:text
-														styleClass="form-control form-control-line validate[required,minSize[8],maxSize[100],custom[email]]"
-														property="username" styleId="username" size="20" maxlength="100" tabindex="41"
+													<form:input
+														cssClass="form-control form-control-line validate[required,minSize[8],maxSize[100],custom[email]]"
+														path="username" id="username" size="20" maxlength="100" tabindex="41"
 														onchange="checkUsername(this.value)" />
 													<small class="text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.USERNAME_ADDRESS"/><!-- username should be an email address.  --></small>
 												</div>
@@ -403,7 +403,7 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.BRANCH_USER_FULL_NAME"/><!-- Branch User Full Name --></label>
 												<div class="col-md-12">
-													<html:text property="firstname" styleClass="form-control form-control-line validate[required]" />
+													<form:input path="firstname" cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 
@@ -411,8 +411,8 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.PASSWORD"/><!-- Password --> <code><mtag:message key="WEB.M1110ADDMODIFYBRANCH.GENERATE_STRONGER_PASSWORD"/><!-- Generate stronger password --></code></label>
 												<div class="col-md-12">
-													<html:password property="password" styleId="password"
-														styleClass="form-control form-control-line validate[required,minSize[8]]" size="20" maxlength="20" />
+													<form:password path="password" id="password"
+														cssClass="form-control form-control-line validate[required,minSize[8]]" size="20" maxlength="20" />
 													<small class="text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.8_CHARACTER_DIGIT"/><!-- 8 characters minimum, One uppercase character, One digit. --></small>
 												</div>
 											</div>
@@ -428,13 +428,13 @@
 													<button class="btn btn-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.SUBMIT"/><!-- Submit --></button>
 												</div>
 
-												<html:hidden property="method" />
-												<html:hidden property="branchOrgId" />
-												<html:hidden property="branchEmpSysId" styleId="branchEmpSysId" />
+												<form:hidden path="method" id="method" />
+												<form:hidden path="branchOrgId" id="branchOrgId" />
+												<form:hidden path="branchEmpSysId" id="branchEmpSysId" />
 											</div>
 										</div>
 										<div class="clearfix"></div>
-									</html:form>
+									</form:form>
 								</div>
 							</div>
 						</div>

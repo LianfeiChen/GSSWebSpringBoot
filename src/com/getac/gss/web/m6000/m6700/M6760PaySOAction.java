@@ -53,12 +53,12 @@ import static com.mitac.utils.NullTranslator.avoidNull;
 public class M6760PaySOAction extends GSSBaseController
 {
 	private final Map<String, Object> m6760Map = JavaLangUtil.buildMap(
-			"m6760ReviewOrder", "/M6000/M6700/M6760ReviewOrder.jsp",
-			"m6760ReviewVideoOrder", "/M6000/M6700/M6760ReviewVideoOrder.jsp",
-			"m6760ReviewQuote", "/M6000/M6700/M6760ReviewQuote.jsp",
-			"m6760PaySuccess", "/M6000/M6700/M6760PaySuccess.jsp",
-			"m6760ReviewRequote", "/M6000/M6700/M6760ReviewRequote.jsp",
-			"m6760ReviewDirectShipOrder", "/M6000/M6700/M6760ReviewDirectShipOrder.jsp"
+			"m6760ReviewOrder", "/M6000/M6700/M6760ReviewOrder",
+			"m6760ReviewVideoOrder", "/M6000/M6700/M6760ReviewVideoOrder",
+			"m6760ReviewQuote", "/M6000/M6700/M6760ReviewQuote",
+			"m6760PaySuccess", "/M6000/M6700/M6760PaySuccess",
+			"m6760ReviewRequote", "/M6000/M6700/M6760ReviewRequote",
+			"m6760ReviewDirectShipOrder", "/M6000/M6700/M6760ReviewDirectShipOrder"
 	);
 
 	/**

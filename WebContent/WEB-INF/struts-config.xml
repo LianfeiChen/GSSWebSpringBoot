@@ -4,11 +4,11 @@
 	<form-beans>
 		<form-bean name="loginForm" type="MSS.Login.LoginForm" />
 		<form-bean name="m3350ActionForm" type="MSS.M3000.M3300.M3350ActionForm" />
-		<form-bean name="m1200ActionForm" type="MSS.M1000.M1100.M1200ActionForm" />
+		<form-bean name="m1200ActionForm" type="com.getac.gss.web.m1000.m1100.M1200ActionForm" />
 		<form-bean name="m8136ActionForm" type="MSS.M8000.M8130.M8136ActionForm" />
-		<form-bean name="M1110ActionForm" type="MSS.M1000.M1100.M1110ActionForm" />
-		<form-bean name="M1112ActionForm" type="MSS.M1000.M1100.M1112ActionForm" />
-		<form-bean name="M1190ActionForm" type="MSS.M1000.M1100.M1190ActionForm" />
+		<form-bean name="M1110ActionForm" type="com.getac.gss.web.m1000.m1100.M1110ActionForm" />
+		<form-bean name="M1112ActionForm" type="com.getac.gss.web.m1000.m1100.M1112ActionForm" />
+		<form-bean name="M1190ActionForm" type="com.getac.gss.web.m1000.m1100.M1190ActionForm" />
 		<form-bean name="M3342ActionForm" type="MSS.M3000.M3300.M3342ActionForm" />
 		<form-bean name="M3345ActionForm" type="MSS.M3000.M3300.M3345ActionForm" />
 		<form-bean name="M3347ActionForm" type="MSS.M3000.M3300.M3347ActionForm" />
@@ -78,7 +78,7 @@
             <forward name="M8136" path="/M8000/M8130/M8136.jsp"/>
 		</action>
 		<action name="m1200ActionForm" path="/m1200Action" scope="request"
-			type="MSS.M1000.M1100.M1200Action">
+			type="com.getac.gss.web.m1000.m1100.M1200Action">
 			<forward name="M1200" path="/M1000/M1100/M1200.jsp" />
 		</action>
 		<action name="loginForm" parameter="method" path="/loginAction"
@@ -128,7 +128,7 @@
 				path="/M3000/M3300/M3347_CAR_SERVICE_NEED_APPROVE.jsp" />
 		</action>
 		<action input="/M1000/M1100/M1110.jsp" name="M1110ActionForm"
-			path="/M1110action" scope="request" type="MSS.M1000.M1100.M1110Action"
+			path="/M1110action" scope="request" type="com.getac.gss.web.m1000.m1100.M1110Action"
 			validate="false">
 			<forward name="m1110" path="/M1000/M1100/M1110.jsp" />
 			<forward name="addcompany" path="/M1000/M1100/M1110_success.jsp" />
@@ -142,7 +142,7 @@
 			
 		</action>
 		<action name="M1112ActionForm" path="/M1112action" scope="request"
-			type="MSS.M1000.M1100.M1112Action" validate="false">
+			type="com.getac.gss.web.m1000.m1100.M1112Action" validate="false">
 			<forward name="show" path="/M1000/M1100/M1112_help.jsp" />
 			<forward name="send" path="/M1000/M1100/M1112_result.jsp" />
 			<forward name="automail" path="/M1000/M1100/M1112_letter.jsp" />
@@ -150,7 +150,7 @@
 		</action>
 
 
-		<action input="/M1000/M1100/M1190.jsp" name="M1190ActionForm" path="/M1190Action" scope="request" type="MSS.M1000.M1100.M1190Action" validate="false">
+		<action input="/M1000/M1100/M1190.jsp" name="M1190ActionForm" path="/M1190Action" scope="request" type="com.getac.gss.web.m1000.m1100.M1190Action" validate="false">
 			<forward name="M1190" path="/M1000/M1100/M1190.jsp" />
 			<forward name="M1190UserList" path="/M1000/M1100/M1190UserList.jsp" />
 			<forward name="M1190UserInfo" path="/M1000/M1100/M1190UserInfo.jsp" />
@@ -167,7 +167,7 @@
 		</action>
 
 		<action name="m8130ActionForm" path="/m8130SearchAction" scope="request"
-			type="MSS.M8000.M8130.M8130SearchAction"  >
+			type="com.getac.gss.web.m8000.m8100.M8130SearchAction"  >
 			<forward name="m8130Search" path="/M8000/M8130/M8130.jsp?functionId=m8130" />
 			<forward name="m8120RMA_Summary" path="/M8000/M8120/M8120_RMA_Summary.jsp" />
 		</action>

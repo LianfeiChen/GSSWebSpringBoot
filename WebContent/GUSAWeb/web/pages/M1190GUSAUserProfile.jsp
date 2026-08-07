@@ -1,4 +1,3 @@
-
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <c:if test="${is_KA=='Y'}">
@@ -102,8 +101,8 @@
 
 									<div class="clearfix"></div>
 									<hr>
-									<html:form action="/M1190Action.do" styleId="M1190ActionForm" styleClass="form-horizontal form-material"
-										method="post">
+									<form:form action="${ctx}/M1190Action.do" id="M1190ActionForm" cssClass="form-horizontal form-material"
+										method="post" modelAttribute="M1190ActionForm">
 										<c:if test="${not empty M1190ActionForm.message}">
 											<div class="text-danger">${M1190ActionForm.message}</div>
 										</c:if>
@@ -111,9 +110,9 @@
 											<h2 class="col-md-12 text-danger"><mtag:message key="WEB.M1190GUSAUSERPROFILE.BASIC_INFORMATION"/><!--Basic Information--></h2>
 											<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERPROFILE.USER_NAME"/><!--User Name--></label>
 											<div class="col-md-12">
-												<html:text
-													styleClass="form-control form-control-line validate[required,minSize[8],maxSize[100],custom[email]]"
-													property="username" styleId="username" size="20" maxlength="100" tabindex="41"
+												<form:input
+													cssClass="form-control form-control-line validate[required,minSize[8],maxSize[100],custom[email]]"
+													path="username" id="username" size="20" maxlength="100" tabindex="41"
 													onchange="checkUsername(this.value)" />
 												<small class="text-danger"><mtag:message key="WEB.M1190GUSAUSERPROFILE.USERNAME_EMAIL_ADDRESS"/><!--Your username should be an email address-->. </small>
 											</div>
@@ -123,7 +122,7 @@
 										<div class="form-group">
 											<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERPROFILE.YOUR_FULL_NAME"/><!--Your Full Name--></label>
 											<div class="col-md-12">
-												<html:text property="firstname" styleClass="form-control form-control-line validate[required]" />
+												<form:input path="firstname" cssClass="form-control form-control-line validate[required]" />
 											</div>
 										</div>
 
@@ -138,8 +137,8 @@
 										<div class="form-group">
 											<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERPROFILE.NEW_PASSWORD"/><!--New Password--> <code><mtag:message key="WEB.M1110ADDMODIFYBRANCH.GENERATE_STRONGER_PASSWORD"/><!--Generate stronger password--></code></label>
 											<div class="col-md-12">
-												<html:password property="password" styleId="password" value=""
-													styleClass="form-control form-control-line validate[required,minSize[8]]" size="20" maxlength="20" />
+												<form:password path="password" id="password" value=""
+													cssClass="form-control form-control-line validate[required,minSize[8]]" size="20" maxlength="20" />
 												<small class="text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.8_CHARACTER_DIGIT"/><!--8 characters minimum, One uppercase character, One digit-->.</small>
 											</div>
 										</div>
@@ -156,7 +155,7 @@
 											</div>
 										</div>
 										<input type="hidden" name="sub" value="updateGUSAUserProfile" >
-									</html:form>
+									</form:form>
 								</div>
 							</div>
 						</div>

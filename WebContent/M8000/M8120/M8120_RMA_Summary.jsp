@@ -1,4 +1,4 @@
-<%@ include file="/Header/TagHeader.jsp"%>
+﻿<%@ include file="/Header/TagHeader.jsp"%>
 <html>
 <head>
 <title>M8120_rmadetail</title>
@@ -73,7 +73,7 @@ body
 </head>
 <body >
 
-<html:form action="/m8138MyRMAsAction.do" method="POST">
+<form:form action="${ctx}/m8138MyRMAsAction.do" method="post" modelAttribute="m8138MyRMAsForm">
 	<input type="hidden" name="method" value="init" >
   <table   border="1" class="normal">
     <tr>
@@ -375,7 +375,7 @@ body
     </c:if>
   </table>
  
-</html:form> 
+</form:form> 
 
 </body>
 

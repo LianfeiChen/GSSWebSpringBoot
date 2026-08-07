@@ -99,8 +99,8 @@
 							<%@ include file="/GUSAWeb/web/pages/MyAccountInc.jsp"%>
 							<div class="tab-content">
 								<div class="tab-pane active" id="home">
-									<html:form action="/m3230RegisterProductAction.do" styleClass="form-form-horizontal"
-										styleId="m3230RegisterProductForm" method="POST">
+									<form:form action="${ctx}/m3230RegisterProductAction.do" cssClass="form-form-horizontal"
+										id="m3230RegisterProductForm" method="post" modelAttribute="m3230RegisterProductForm">
 										<div class="col-md-12">
 											<c:if test="${not empty m3230RegisterProductForm.message}">
 												<div class="text-danger">${m3230RegisterProductForm.message}</div>
@@ -145,8 +145,8 @@
 
 										</div>
 										<input name="sn" type="hidden" id="sn" />
-										<html:hidden property="method" styleId="method" />	
-									</html:form>
+										<form:hidden path="method" id="method" />
+									</form:form>
 								</div>
 								<div class="clearfix"></div>
 							</div>

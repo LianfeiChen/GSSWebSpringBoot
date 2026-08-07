@@ -36,8 +36,8 @@ import MSS.Query.UploadUtilBean;
 public class M8138MyRMAsAction extends GSSBaseController
 {
 	private final Map<String, Object> m8138Map = JavaLangUtil.buildMap(
-			"m8138MyRMAs", "/GUSAWeb/web/pages/M8138MyRMAs.jsp",
-			"m8138TrackRMALogistics", "/M8000/M8100/M8138TrackRMALogistics.jsp"
+			"m8138MyRMAs", "/GUSAWeb/web/pages/M8138MyRMAs",
+			"m8138TrackRMALogistics", "/M8000/M8100/M8138TrackRMALogistics"
 	);
 
 	/**

@@ -71,8 +71,8 @@
 
 									<div class="clearfix"></div>
 									<hr>
-									<html:form action="/M1110action.do" styleId="M1110ActionForm" styleClass="form-horizontal form-material"
-										method="post">
+									<form:form action="${ctx}/M1110action.do" id="M1110ActionForm" cssClass="form-horizontal form-material"
+										method="post" modelAttribute="M1110ActionForm">
 										<table class="table">
 											<caption>
 											<mtag:message key="WEB.M1110LISTBRANCH.BRANCHES_OF"/>
@@ -113,7 +113,7 @@
 										<input type="hidden" name="method" id="method" value="init_gusa_branch" />
 										<input type="hidden" name="branchOrgId" id="branchOrgId" value="" />
 										<input type="hidden" name="branchEmpSysId" id="branchEmpSysId" value="" />
-									</html:form>
+									</form:form>
 								</div>
 							</div>
 						</div>

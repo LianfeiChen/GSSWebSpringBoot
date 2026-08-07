@@ -31,7 +31,7 @@ import org.json.JSONArray;
 @Controller
 public class BiosDriverAction extends GSSBaseController {
 	private final Map<String, Object> biosDriverMap = JavaLangUtil.buildMap(
-			"biosDriverPage", "/GUSAWeb/web/kasp_pages/download.jsp"
+			"biosDriverPage", "/GUSAWeb/web/kasp_pages/download"
 	);
 
 	/**

@@ -39,7 +39,7 @@ import static com.mitac.utils.NullTranslator.avoidNull;
 public class M6780PayGUKQuoteAction extends GSSBaseController
 {
 	private final Map<String, Object> m6780Map = JavaLangUtil.buildMap(
-			"m6780ReviewRequote", "/M6000/M6700/M6780ReviewGUKRequote.jsp"
+			"m6780ReviewRequote", "/M6000/M6700/M6780ReviewGUKRequote"
 	);
 
 	/**

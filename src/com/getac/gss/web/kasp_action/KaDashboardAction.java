@@ -29,7 +29,7 @@ import com.mitac.utils.ListTool;
 import com.mitac.utils.MSSException;
 import com.mitac.utils.NullTranslator;
 
-import MSS.M1000.M1100.M1190Bean;
+import com.getac.gss.web.m1000.m1100.M1190Bean;
 //import MSS.Query.Export2Excel;
 import org.json.JSONArray;
 import org.json.JSONObject;

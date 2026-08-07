@@ -36,8 +36,8 @@ import MSS.Query.Export2Excel;
 public class M3230RegisterProductAction extends GSSBaseController
 {
 	private final Map<String, Object> m3230Map = JavaLangUtil.buildMap(
-			"m3230RegisterProduct", "/GUSAWeb/web/pages/M3230RegisterProduct.jsp",
-			"m3230RegisterProductDetail", "/GUSAWeb/web/pages/M3230RegisterProductDetail.jsp"
+			"m3230RegisterProduct", "/GUSAWeb/web/pages/M3230RegisterProduct",
+			"m3230RegisterProductDetail", "/GUSAWeb/web/pages/M3230RegisterProductDetail"
 	);
 
 	/**

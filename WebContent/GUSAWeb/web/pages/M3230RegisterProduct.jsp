@@ -81,8 +81,8 @@
 										<div class="text-danger">${m3230RegisterProductForm.message}</div>
 									</c:if>
 
-									<html:form action="/m3230RegisterProductAction.do" styleClass="form-inline" styleId="m3230RegisterProductForm"
-										method="POST">
+									<form:form action="${ctx}/m3230RegisterProductAction.do" cssClass="form-inline" id="m3230RegisterProductForm"
+										method="post" modelAttribute="m3230RegisterProductForm">
 										<div class="col-md-12">
 											<p class="p-b-20"><mtag:message key="WEB.M3230REGISTERPRODUCT.REGISTERED_MORD"/>
 											 <!--By registering, you verify ownership of your Getac product. Create a Getac GSS user
@@ -169,8 +169,8 @@
 												</a>
 											</div>
 										</div>
-										<html:hidden property="method" styleId="method" />
-									</html:form>
+										<form:hidden path="method" id="method" />
+									</form:form>
 									<div class="clearfix"></div>
 									<%@ include file="/GUSAWeb/web/header/DivFindSN.jsp"%>
 								</div>

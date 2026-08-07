@@ -78,7 +78,7 @@
 <div class="tab-pane active" id="home">
 
 <div class="clearfix"></div>
-<html:form action="/M1110action.do" styleId="M1110ActionForm" 	styleClass="form-horizontal form-material" method="post">
+<form:form action="${ctx}/M1110action.do" id="M1110ActionForm" 	cssClass="form-horizontal form-material" method="post" modelAttribute="M1110ActionForm">
 	<c:if test="${not empty M1110ActionForm.message}">
 		<div class="text-danger">${M1110ActionForm.message}</div>
 	</c:if>
@@ -88,9 +88,9 @@
 		<c:if test="${empty M1110ActionForm.userEmpSysId}"><mtag:message key="WEB.M1110ADDMODIFYUSER.CREATE_USER"/>    <!--  Create User--></c:if>
 	</h2>
 	<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYUSER.USER_LOGIN_ID"/><!--User Login Id--></label>
-	<div class="col-md-10"><html:text
-		styleClass="form-control form-control-line validate[required,minSize[8],maxSize[100],custom[email]]"
-		property="username" styleId="username" size="20" maxlength="100"
+	<div class="col-md-10"><form:input
+		cssClass="form-control form-control-line validate[required,minSize[8],maxSize[100],custom[email]]"
+		path="username" id="username" size="20" maxlength="100"
 		onchange="checkUsername(this.value)" /> <small class="text-danger">
 		<mtag:message key="WEB.M1110ADDMODIFYUSER.USER_LOGIN_EMAIL_ADDRESS"/>
 		<!--User Login Id should be an email address. --></small></div>
@@ -99,8 +99,8 @@
 
 	<div class="form-group"><label class="col-md-12">
 	<mtag:message key="WEB.USER_FULL_NAME"/><!-- User Full Name --></label>
-	<div class="col-md-10"><html:text property="firstname"
-		styleClass="form-control form-control-line validate[required]" /></div>
+	<div class="col-md-10"><form:input path="firstname"
+		cssClass="form-control form-control-line validate[required]" /></div>
 	</div>
 
 
@@ -117,9 +117,9 @@
 	<mtag:message key="WEB.M1110ADDMODIFYBRANCH.PASSWORD"/>
 	<!--Password-->
 	<code><mtag:message key="WEB.M1110ADDMODIFYBRANCH.GENERATE_STRONGER_PASSWORD"/><!--Generate stronger password--></code></label>
-	<div class="col-md-10"><html:password property="password"
-		styleId="password"
-		styleClass="form-control form-control-line validate[required,minSize[8]]"
+	<div class="col-md-10"><form:password path="password"
+		id="password"
+		cssClass="form-control form-control-line validate[required,minSize[8]]"
 		size="20" maxlength="20" /> <small class="text-danger">
 		<mtag:message key="WEB.M1110ADDMODIFYBRANCH.8_CHARACTER_DIGIT"/>
 		<!-- 8 characters minimum, One uppercase character, One digit. --></small></div>
@@ -127,9 +127,9 @@
 	<div class="form-group"><label class="col-md-12">
 	<mtag:message key="WEB.M1110ADDMODIFYUSER.CONFIRM_NEW_PASSWORD"/>
 	<!-- Confirm New Password --></label>
-	<div class="col-md-10"><html:password property="cfmpwd"
-		styleId="cfmpwd"
-		styleClass="form-control form-control-line validate[required,equals[password]]"
+	<div class="col-md-10"><form:password path="cfmpwd"
+		id="cfmpwd"
+		cssClass="form-control form-control-line validate[required,equals[password]]"
 		size="20" maxlength="20" /></div>
 	</div>
 	<div class="form-group">
@@ -144,9 +144,9 @@
 		</c:if></button>
 	</div>
 	</div>
-	<html:hidden property="userEmpSysId" styleId="userEmpSysId" />
+	<form:hidden path="userEmpSysId" id="userEmpSysId" />
 	<input type="hidden" name="method" 		value="${empty M1110ActionForm.userEmpSysId?'addUser':'updateUser'}">
-</html:form>
+</form:form>
 </div>
 </div>
 </div>

@@ -29,7 +29,6 @@
 									if(!errorFound)
 										disableAllButtons();
 								}
-								;
 							});
 				});
 		//copy ship address to bill address
@@ -44,7 +43,6 @@
 			     			   "billtocountry", "billtozip","billtoCompanyName" ];
 			
 			if ($('#checkboxCopyAddress').prop('checked') == true) {
-				var country = $('#shiptocountry').val();
 				//copy addresses values
 				for ( var iPtr = 0; iPtr < arrShipToID.length; iPtr++) {
 					$('#'+arrShipToID[iPtr]).val ($('#'+arrBillToID[iPtr]).val());
@@ -155,8 +153,8 @@
 							<%@ include file="/GUSAWeb/web/pages/MyAccountInc.jsp"%>
 							<div class="tab-content">
 								<div class="tab-pane active" id="home">
-									<html:form action="/M1190Action.do" styleId="M1190ActionForm" styleClass="form-horizontal form-material"
-										method="post"  >
+									<form:form action="${ctx}/M1190Action.do" id="M1190ActionForm" cssClass="form-horizontal form-material"
+										method="post" modelAttribute="M1190ActionForm" >
 										<div class="col-md-6">
 											<div class="form-group">
 												<h2 class="col-md-12 text-danger">
@@ -171,43 +169,43 @@
 												<!--Company Name-->
 												</label>
 												<div class="col-md-12">
-													<html:text styleClass="form-control form-control-line validate[required] " property="billtoCompanyName"
-														styleId="billtoCompanyName" />
+													<form:input cssClass="form-control form-control-line validate[required] " path="billtoCompanyName"
+														id="billtoCompanyName" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.CONTACT_PERSON"/><!--Contact Person--></label>
 												<div class="col-md-12">
-													<html:text styleClass="form-control form-control-line   validate[required]" property="billtoFirstname"
-														styleId="billtoFirstname" />
+													<form:input cssClass="form-control form-control-line   validate[required]" path="billtoFirstname"
+														id="billtoFirstname" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.PHONE_NAME"/><!--Phone Number--></label>
 												<div class="col-md-12">
-													<html:text property="billtophone" styleId="billtophone"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="billtophone" id="billtophone"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.CELL_PHONE_NUMBER"/><!--Cell Phone Number--></label>
 												<div class="col-md-12">
-													<html:text property="billtoMobile" styleId="billtoMobile"
-														styleClass="form-control form-control-line  validate[required]" />
+													<form:input path="billtoMobile" id="billtoMobile"
+														cssClass="form-control form-control-line  validate[required]" />
 												</div>
 											</div>
 											<div class="form-group">
-												<label for="example-email" class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.MAIL_ADDRESS"/><!--Email Address--></label>
+												<label for="billtoEmail" class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.MAIL_ADDRESS"/><!--Email Address--></label>
 												<div class="col-md-12">
-													<html:text property="billtoEmail" styleId="billtoEmail"
-														styleClass="form-control form-control-line validate[required,custom[email]]" />
+													<form:input path="billtoEmail" id="billtoEmail"
+														cssClass="form-control form-control-line validate[required,custom[email]]" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-sm-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.COUNTRY"/><!--Country--></label>
 												<div class="col-sm-12">
 													${M1190ActionForm.billtocountry}
-													<html:hidden property="billtocountry" styleId="billtocountry" />
+													<form:hidden path="billtocountry" id="billtocountry" />
 													<!--html:select property="billtocountry" styleId="billtocountry"
 														styleClass="form-control form-control-line  validate[required]"
 														onchange="updateStateList(this.value, 'billtoState')">
@@ -219,8 +217,8 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.ADDRESS_1"/><!--Address 1--></label>
 												<div class="col-md-12">
-													<html:text property="billtoaddr" styleId="billtoaddr"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="billtoaddr" id="billtoaddr"
+														cssClass="form-control form-control-line validate[required]" />
 													<small class="text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.STREET_C/O"/><!--Street address, P.O. box, c/o--></small>
 												</div>
 											</div>
@@ -228,8 +226,8 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.ADDRESS_2"/><!--Address 2--></label>
 												<div class="col-md-12">
-													<html:text property="billtoaddr2" styleId="billtoaddr2"
-														styleClass="form-control form-control-line fieldinput2" />
+													<form:input path="billtoaddr2" id="billtoaddr2"
+														cssClass="form-control form-control-line fieldinput2" />
 
 													<!-- small class="text-danger">Apartment, suite, unit, building, floor, etc.</small -->
 												</div>
@@ -238,15 +236,15 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.CITY"/><!--City--></label>
 												<div class="col-md-12">
-													<html:text property="billtocity" styleId="billtocity"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="billtocity" id="billtocity"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.COUNTY"/><!--County--></label>
 												<div class="col-md-12">
-													<html:text property="billtoCounty" styleId="billtoCounty" styleClass="form-control form-control-line " />
+													<form:input path="billtoCounty" id="billtoCounty" cssClass="form-control form-control-line " />
 
 												</div>
 											</div>
@@ -255,13 +253,13 @@
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.STATE/PROVINCE"/><!--State/ Province--></label>
 												<div class="col-md-12">
 													<c:if test="${m3340CreateRMAForm.country =='USA'||m3340CreateRMAForm.country =='CANADA'}">
-														<html:select property="billtoState" styleId="billtoState" 
-															styleClass="form-control form-control-line v validate[required]">
-															<html:optionsCollection property="usaStateList" />
-														</html:select>
-													</c:if>	
+														<form:select path="billtoState" id="billtoState"
+															cssClass="form-control form-control-line v validate[required]">
+															<form:options items="${M1190ActionForm.usaStateList}" itemValue="value" itemLabel="label" />
+														</form:select>
+													</c:if>
 													<c:if test="${m3340CreateRMAForm.country !='USA'||m3340CreateRMAForm.country !='CANADA'}">
-														<html:text property="billtoState" styleId="billtoState"   styleClass="form-control form-control-line " />
+														<form:input path="billtoState" id="billtoState" cssClass="form-control form-control-line " />
 													</c:if>
 												</div>
 											</div>
@@ -269,8 +267,8 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.ZIP/POSTAL_CODE"/><!--Zip/ Postal Code--></label>
 												<div class="col-md-12">
-													<html:text property="billtozip" styleId="billtozip"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="billtozip" id="billtozip"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 											
@@ -278,7 +276,7 @@
 												<div class="form-group">
 													<label class="col-md-12"><mtag:message key="WEB.VAT"/> </label>
 													<div class="col-md-12">
-														<html:text property="billVatNumber" styleId="billVatNumber" styleClass="form-control form-control-line validate[required]"/>
+														<form:input path="billVatNumber" id="billVatNumber" cssClass="form-control form-control-line validate[required]"/>
 														<small class="text-danger"><mtag:message key="WEB.M1190GUSAUSERADDRESS.VAT_IS_NOT_NULL"/></small>
 													</div>
 												</div>
@@ -295,43 +293,43 @@
 												</div> 
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.COMPANY_NAME"/><!--Company Name--></label>
 												<div class="col-md-12">
-													<html:text styleClass="form-control form-control-line validate[required] " property="shiptoCompanyName"
-														styleId="shiptoCompanyName" />
+													<form:input cssClass="form-control form-control-line validate[required] " path="shiptoCompanyName"
+														id="shiptoCompanyName" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.CONTACT_PERSON"/><!--Contact Person--></label>
 												<div class="col-md-12">
-													<html:text styleClass="form-control form-control-line   validate[required]" property="shiptoFirstname"
-														styleId="shiptoFirstname" />
+													<form:input cssClass="form-control form-control-line   validate[required]" path="shiptoFirstname"
+														id="shiptoFirstname" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.PHONE_NAME"/><!--Phone Number--></label>
 												<div class="col-md-12">
-													<html:text property="shiptophone" styleId="shiptophone"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="shiptophone" id="shiptophone"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.CELL_PHONE_NUMBER"/><!--Cell Phone Number--></label>
 												<div class="col-md-12">
-													<html:text property="shiptoMobile" styleId="shiptoMobile"
-														styleClass="form-control form-control-line  validate[required]" />
+													<form:input path="shiptoMobile" id="shiptoMobile"
+														cssClass="form-control form-control-line  validate[required]" />
 												</div>
 											</div>
 											<div class="form-group">
-												<label for="example-email" class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.MAIL_ADDRESS"/><!--Email Address--></label>
+												<label for="shiptoEmail" class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.MAIL_ADDRESS"/><!--Email Address--></label>
 												<div class="col-md-12">
-													<html:text property="shiptoEmail" styleId="shiptoEmail"
-														styleClass="form-control form-control-line validate[required,custom[email]]" />
+													<form:input path="shiptoEmail" id="shiptoEmail"
+														cssClass="form-control form-control-line validate[required,custom[email]]" />
 												</div>
 											</div>
 											<div class="form-group">
 												<label class="col-sm-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.COUNTRY"/><!--Country--></label>
 												<div class="col-sm-12">
 													${M1190ActionForm.shiptocountry}
-													<html:hidden property="shiptocountry" styleId="shiptocountry"/>
+													<form:hidden path="shiptocountry" id="shiptocountry"/>
 													<!--html:select property="shiptocountry" styleId="shiptocountry"
 														styleClass="form-control form-control-line  validate[required]"
 														onchange="updateStateList(this.value, 'shiptoState')">
@@ -343,8 +341,8 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.ADDRESS_1"/><!--Address 1--></label>
 												<div class="col-md-12">
-													<html:text property="shiptoaddr" styleId="shiptoaddr"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="shiptoaddr" id="shiptoaddr"
+														cssClass="form-control form-control-line validate[required]" />
 													<small class="text-danger"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.STREET_C/O"/><!--Street address, P.O. box, c/o--></small>
 												</div>
 											</div>
@@ -352,8 +350,8 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.ADDRESS_2"/><!--Address 2--></label>
 												<div class="col-md-12">
-													<html:text property="shiptoaddr2" styleId="shiptoaddr2"
-														styleClass="form-control form-control-line fieldinput2" />
+													<form:input path="shiptoaddr2" id="shiptoaddr2"
+														cssClass="form-control form-control-line fieldinput2" />
 
 													<!--small class="text-danger">Apartment, suite, unit, building, floor, etc.</small -->
 												</div>
@@ -362,15 +360,15 @@
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.CITY"/><!--City--></label>
 												<div class="col-md-12">
-													<html:text property="shiptocity" styleId="shiptocity"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="shiptocity" id="shiptocity"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.COUNTY"/><!--County--></label>
 												<div class="col-md-12">
-													<html:text property="shiptoCounty" styleId="shiptoCounty" styleClass="form-control form-control-line " />
+													<form:input path="shiptoCounty" id="shiptoCounty" cssClass="form-control form-control-line " />
 
 												</div>
 											</div>
@@ -380,22 +378,22 @@
 												<div class="col-md-12">
 													
 													<c:if test="${m3340CreateRMAForm.country =='USA'||m3340CreateRMAForm.country =='CANADA'}">
-														<html:select property="shiptoState" styleId="shiptoState" 
-															styleClass="form-control form-control-line v validate[required]">
-															<html:optionsCollection property="usaStateList" />
-														</html:select>
-													</c:if>	
+														<form:select path="shiptoState" id="shiptoState"
+															cssClass="form-control form-control-line v validate[required]">
+															<form:options items="${M1190ActionForm.usaStateList}" itemValue="value" itemLabel="label" />
+														</form:select>
+													</c:if>
 													<c:if test="${m3340CreateRMAForm.country !='USA'&&m3340CreateRMAForm.country !='CANADA'}">
-														<html:text property="shiptoState" styleId="shiptoState"  styleClass="form-control form-control-line "  />
-													</c:if>													
+														<form:input path="shiptoState" id="shiptoState" cssClass="form-control form-control-line "  />
+													</c:if>
 												</div>
 											</div>
 
 											<div class="form-group">
 												<label class="col-md-12"><mtag:message key="WEB.M1190GUSAUSERADDRESS.ZIP/POSTAL_CODE"/><!--Zip/ Postal Code--></label>
 												<div class="col-md-12">
-													<html:text property="shiptozip" styleId="shiptozip"
-														styleClass="form-control form-control-line validate[required]" />
+													<form:input path="shiptozip" id="shiptozip"
+														cssClass="form-control form-control-line validate[required]" />
 												</div>
 											</div>
 
@@ -409,7 +407,7 @@
 											</div>
 										</div>
 										<input type="hidden" name="sub" value="updateGUSAUserAddress" >
-									</html:form>
+									</form:form>
 									<div class="clearfix"></div>
 								</div>
 							</div>

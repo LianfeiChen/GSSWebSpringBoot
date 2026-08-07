@@ -35,10 +35,10 @@ import com.mitac.utils.NullTranslator;
 import com.mitac.utils.WebUtil;
 
 import MSS.Login.LoginBean;
-import MSS.M1000.M1100.M1110ActionForm;
-import MSS.M1000.M1100.M1110Bean;
-import MSS.M1000.M1100.M1190ActionForm;
-import MSS.M1000.M1100.M1190Bean;
+import com.getac.gss.web.m1000.m1100.M1110ActionForm;
+import com.getac.gss.web.m1000.m1100.M1110Bean;
+import com.getac.gss.web.m1000.m1100.M1190ActionForm;
+import com.getac.gss.web.m1000.m1100.M1190Bean;
 import MSS.Query.Export2Excel;
 import MSS.Query.InitFormUtilBean;
 
