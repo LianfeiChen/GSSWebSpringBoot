@@ -43,7 +43,7 @@
         DBBean db = DBBean.createInstance();
         db.getConnection();
         LoginBean loginBean=new LoginBean();
-        Map<String,Object> hash=loginBean.checkLogin(db, pid, pwd);
+        Map< String,Object> hash=loginBean.checkLogin(db, pid, pwd);
         
         if (hash != null)
         {
