@@ -1,5 +1,6 @@
 package com.getac.gss.web;
 
+import MSS.Login.LoginAction;
 import MSS.Login.LoginBean;
 import com.mitac.db.DBBean;
 import com.mitac.struts.MSSAction;
@@ -64,7 +65,7 @@ public class LoginActionController {
             String password = request.getParameter("password");
 
             if ("checkLogin".equals(sub)) {
-                if (username != null || password != null) {
+                if (username != null && password != null) {
                     Map<String, Object> hash = loginBean.checkLogin(db, username, password);
                     if (hash != null) {
                         root.put("success", true);
@@ -87,14 +88,18 @@ public class LoginActionController {
             } else if ("loginFromServicePortal".equals(sub)) {
                 String empSysId = loginBean.checkToken(request.getParameter("tkn"), db, session);
                 if (StringUtils.isNotEmpty(empSysId)) {
-                    nextPage = loginBean.calcNextPage(db, empSysId, session, request);
+                    nextPage = loginBean.calcNextPage(db, empSysId, session, request, true);
                     MSSAction.getLang(request, session);
                 } else {
                     nextPage = "/index.jsp";
                 }
             }
             else if(sub.isEmpty()){
-                nextPage = "index.jsp";
+                String empSysId = (String) session.getAttribute("emp_sys_id");
+                if(null!=empSysId) {
+                    nextPage = loginBean.calcNextPage(dbBeanSupplier.get(), empSysId, session, request, false);
+                }
+                else nextPage = "login.jsp";
             }
 
             db.commit();
@@ -129,17 +134,18 @@ public class LoginActionController {
         }
     }
 
-    private String buildRedirectTarget(HttpServletRequest request, String nextPage) {
-        if (nextPage.startsWith("http://") || nextPage.startsWith("https://")) {
-            return nextPage;
-        }
 
-        String contextPath = request.getContextPath();
-        if (nextPage.startsWith("/")) {
-            return contextPath + nextPage;
-        }
-        return contextPath + "/" + nextPage;
-    }
+//    private String buildRedirectTarget(HttpServletRequest request, String nextPage) {
+//        if (nextPage.startsWith("http://") || nextPage.startsWith("https://")) {
+//            return nextPage;
+//        }
+//
+//        String contextPath = request.getContextPath();
+//        if (nextPage.startsWith("/")) {
+//            return contextPath + nextPage;
+//        }
+//        return contextPath + "/" + nextPage;
+//    }
 
     private void outputJson(JSONObject jo, HttpServletResponse response) throws IOException {
         response.setContentType("text/html;charset=UTF-8");

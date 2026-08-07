@@ -4,8 +4,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-import org.apache.struts.upload.FormFile;
 import org.apache.struts.util.LabelValueBean;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.mitac.struts.GSSActionForm;
 
@@ -161,9 +161,9 @@ public class M3340CreateRMAActionForm extends GSSActionForm
 	//po for the quote
 	private String po;
 	//PO File
-	private FormFile poFile;
+	private MultipartFile poFile;
 	// problem picture or video
-	private FormFile problemPicture;
+	private MultipartFile problemPicture;
 	private String pictureFileId;
 	private String pictureFileName;
 
@@ -183,11 +183,11 @@ public class M3340CreateRMAActionForm extends GSSActionForm
 		this.pictureFileName = pictureFileName;
 	}
 
-	public FormFile getProblemPicture() {
+	public MultipartFile getProblemPicture() {
 		return problemPicture;
 	}
 
-	public void setProblemPicture(FormFile problemPicture) {
+	public void setProblemPicture(MultipartFile problemPicture) {
 		this.problemPicture = problemPicture;
 	}
 
@@ -791,10 +791,10 @@ public class M3340CreateRMAActionForm extends GSSActionForm
 	public void setPickupEmail(String pickupEmail) {
 		this.pickupEmail = pickupEmail;
 	}
-	public FormFile getPoFile() {
+	public MultipartFile getPoFile() {
 		return poFile;
 	}
-	public void setPoFile(FormFile poFile) {
+	public void setPoFile(MultipartFile poFile) {
 		this.poFile = poFile;
 	}
 	public String getVatFee() {

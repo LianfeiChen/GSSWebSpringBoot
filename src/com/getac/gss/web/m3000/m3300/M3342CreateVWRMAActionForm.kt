@@ -2,8 +2,8 @@ package com.getac.gss.web.m3000.m3300
 
 import com.mitac.struts.GSSActionForm
 import org.apache.struts.util.LabelValueBean
-import org.apache.struts.upload.FormFile
 import java.util.*
+import org.springframework.web.multipart.MultipartFile
 
 /**
  * M3340 Create USA/Canada RMA Action Form
@@ -190,7 +190,7 @@ class M3342CreateVWRMAActionForm : GSSActionForm() {
     var po: String? = null
 
     //PO File
-    var poFile: FormFile? = null
+    var poFile: MultipartFile? = null
 
     //-------------------Save Quote Result Page
     var preRMAQuoteId: String? = null

@@ -12,19 +12,22 @@ import com.getac.gss.service.rma.RMACreationBean
 import com.getac.gss.service.rma.RMACreationUtil
 import com.getac.gss.service.rma.RMAQueryBean
 import com.getac.gss.service.utils.CommonUtil
+import com.getac.gss.web.GSSBaseController
 import com.mitac.db.DBBean
 import com.mitac.mail.DownPage
 import com.mitac.struts.ActionFormEncoder
 import com.mitac.struts.GSSActionForm
-import com.mitac.struts.MSSAction
 import com.mitac.utils.*
 import com.mitac.utils.NullChecker.avoidNull
 import org.apache.commons.collections4.CollectionUtils
 import org.apache.commons.lang3.StringUtils
 import org.apache.struts.action.ActionForm
-import org.apache.struts.action.ActionForward
-import org.apache.struts.action.ActionMapping
 import org.apache.struts.util.LabelValueBean
+import org.springframework.stereotype.Controller
+import org.springframework.ui.Model
+import org.springframework.web.bind.annotation.ModelAttribute
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestMethod
 import java.io.IOException
 import java.io.UnsupportedEncodingException
 import java.net.MalformedURLException
@@ -42,7 +45,35 @@ import javax.xml.bind.JAXBException
  * Create GSS 2.0 RMA action
  * @author LianFei
  */
-class M3347CreateROWRMAAction : MSSAction() {
+@Controller
+class M3347CreateROWRMAAction : GSSBaseController() {
+    private val m3347Map = JavaLangUtil.buildMap(
+        "m3347CreateROWRMAProduct", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAProduct.jsp",
+        "m3347CreateROWRMAAddress", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAAddress.jsp",
+        "m3347CreateROWRMAProblem", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAProblem.jsp",
+        "m3347CreateROWRMAShipment", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAShipment.jsp",
+        "m3347CreateROWRMAConfirmation", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAConfirmation.jsp",
+        "m3347CreateROWRMASuccess", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMASuccess.jsp",
+        "m3340CreatePACRMASuccess", "/GUSAWeb/web/pages/M3340CreatePACRMASuccess.jsp",
+        "m3340CreateRMASuccessMail", "/M3000/M3300/M3340CreateRMASuccessMail.jsp"
+    )
+
+    @RequestMapping(
+        value = ["/m3347CreateROWRMAAction", "/m3347CreateROWRMAAction.do"],
+        method = [RequestMethod.POST, RequestMethod.GET]
+    )
+    fun execute(
+        @ModelAttribute("m3347CreateROWRMAForm") form: M3347CreateROWRMAActionForm,
+        request: HttpServletRequest,
+        response: HttpServletResponse,
+        model: Model
+    ): String {
+        val fw = super.execute(form, request, response)
+        model.addAttribute("m3347CreateROWRMAForm", form)
+        val mapFw = m3347Map[fw]
+        return mapFw?.toString() ?: fw
+    }
+
 //    companion object {
 //        const val USD_CURRENCY_ID = "2"
 //    }
@@ -59,20 +90,19 @@ class M3347CreateROWRMAAction : MSSAction() {
      * throw error message when sn was not found
      * @param form
      * @param nextPage
-     * @param mapping
      * @return
      */
     private fun throwError(
-        form: M3347CreateROWRMAActionForm, nextPage: String?, mapping: ActionMapping,
+        form: M3347CreateROWRMAActionForm, nextPage: String,
         pmsg: String?, session: HttpSession
-    ): ActionForward {
+    ): String {
         var msg = pmsg
         if (msg == null) {
             msg = ("<span>The serial number you entered was not found.</span><br/>"
                 + "<span>Please contact Getac Help Desk at " + session.getAttribute("gro_service_contact") + " to submit the RMA or Upgrade.</span>")
         }
         form.setMessage(msg, GSSActionForm.ERROR_MESSAGE)
-        return mapping.findForward(nextPage)
+        return nextPage
     }
 
     /**
@@ -167,7 +197,6 @@ class M3347CreateROWRMAAction : MSSAction() {
      * @param actionForm
      * @param db
      * @param nextPage
-     * @param mapping
      * @param session
      * @return
      * @throws SQLException
@@ -177,10 +206,9 @@ class M3347CreateROWRMAAction : MSSAction() {
         sn: String,
         actionForm: M3347CreateROWRMAActionForm,
         db: DBBean,
-        nextPage: String?,
-        mapping: ActionMapping,
+        nextPage: String,
         session: HttpSession
-    ): ActionForward? {
+    ): String? {
         val comSysId = session.getAttribute("com_sys_id") as String
         val tagLang = session.getAttribute("TAG_LANG") as String
 
@@ -208,7 +236,7 @@ class M3347CreateROWRMAAction : MSSAction() {
             //check if the sn is video serial, then error to create video sr
             var msg = RMACreationUtil().checkVideoSN(sn, db)
             if (null != msg) {
-                return throwError(actionForm, nextPage, mapping, msg, session)
+                return throwError(actionForm, nextPage, msg, session)
             }
 
             //check SN starts with "CK"
@@ -229,11 +257,11 @@ class M3347CreateROWRMAAction : MSSAction() {
             //Date expiryDate = warrantyBean.getExpiryDate(sn, db);
             //check expiry date or warranty info
             if (CollectionUtils.isEmpty(warrantyList)) {
-                return throwError(actionForm, nextPage, mapping, null, session)
+                return throwError(actionForm, nextPage, null, session)
             }
             val oDate = warrantyList[0]!!["WARRANTY_EXPIRED_DATE"]
             val expiryDate =
-                (oDate as? Date) ?: return throwError(actionForm, nextPage, mapping, null, session)
+                (oDate as? Date) ?: return throwError(actionForm, nextPage, null, session)
             val sDate = warrantyList[0]!!["SHIP_DATE"]
             val shipDate = sDate as? Date
             actionForm.warrantyExpiryDate = expiryDate
@@ -259,12 +287,12 @@ class M3347CreateROWRMAAction : MSSAction() {
             val contact = NullTranslator.avoidNull(session.getAttribute("gro_service_contact"))
             msg = RMACreationUtil().checkUnrepairableOOW(expiryDate, shipDate, modelName, contact, tagLang, db)
             if (null != msg) {
-                return throwError(actionForm, nextPage, mapping, msg, session)
+                return throwError(actionForm, nextPage, msg, session)
             }
             // check EOL/EOS Model
             msg = RMACreationUtil().checkROWEOSModel(expiryDate, shipDate,  modelName, tagLang, db)
             if(null!=msg){
-                return throwError(actionForm, nextPage, mapping,msg,session)
+                return throwError(actionForm, nextPage,msg,session)
             }
 
 
@@ -296,12 +324,12 @@ class M3347CreateROWRMAAction : MSSAction() {
      */
     @Throws(Exception::class)
     override fun processAction(
-        mapping: ActionMapping, oForm: ActionForm, request: HttpServletRequest,
+        oForm: ActionForm, request: HttpServletRequest,
         response: HttpServletResponse, db: DBBean
-    ): ActionForward? {
+    ): String {
         val form = oForm as M3347CreateROWRMAActionForm
         val method = form.method
-        var nextPage: String? = "m3347CreateROWRMAProduct"
+        var nextPage = "m3347CreateROWRMAProduct"
         val queryBean = RMAQueryBean()
         val rmaCreationBean = RMACreationBean()
         val session = request.getSession(true)
@@ -315,8 +343,8 @@ class M3347CreateROWRMAAction : MSSAction() {
             //get SN and trim
             val sn = avoidNull(form.getSn()).uppercase().trim { it <= ' ' }
             if (sn.isNotEmpty()) {
-                val nextPageForward = searchSn(sn, form, db, nextPage, mapping, session)
-                if (null != nextPageForward) return nextPageForward
+                val errorPage = searchSn(sn, form, db, nextPage, session)
+                if (null != errorPage) return errorPage
             }
         }else if ("layoutProblem" == method) {
             nextPage = "m3347CreateROWRMAProblem"
@@ -466,7 +494,7 @@ Getac recommends to contact your relevant route to purchase a replacement.
         m3340Form.funcId="M3340"
         request.setAttribute("m3340CreateRMAForm", m3340Form)
 
-        return mapping.findForward(nextPage)
+        return nextPage
     }
     //get ROW Ship serivice list
     private fun getROWShipServiceList(  sn: String,country: String): List<Map<String, Any>> {

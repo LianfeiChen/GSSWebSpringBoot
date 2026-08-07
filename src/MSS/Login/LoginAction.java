@@ -80,7 +80,7 @@ public class LoginAction extends MSSAction
 			String emp_sys_id = oLogin.checkToken(oForm.getTkn(), oDB, session);
 			if(StringUtils.isNotEmpty(emp_sys_id)) {
 				// oLogin.loginUser(oDB, emp_sys_id, session);
-				nextPage = oLogin.calcNextPage(oDB, emp_sys_id, session, request);
+				nextPage = oLogin.calcNextPage(oDB, emp_sys_id, session, request, true);
 				MSSAction.getLang(request, session);
 			}
 			else {

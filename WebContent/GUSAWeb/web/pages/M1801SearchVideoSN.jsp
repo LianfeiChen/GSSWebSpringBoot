@@ -47,15 +47,15 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-								<html:form action="/m1801SearchSNAction.do" styleId="m1801SearchSNForm" styleClass="form-horizontal"
-									method="post" onsubmit="return checkSearch();">
+											<form:form action="${ctx}/m1801SearchSNAction.do" id="m1801SearchSNForm" cssClass="form-horizontal"
+												method="post" modelAttribute="m1801SearchSNForm" onsubmit="return checkSearch();">
 									<div class="wizard-pane active" role="tabpanel">
 
 										<div class="form-group">
 											<label for="inputName1" class="control-label"><mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER"/><!--Serial Number--></label>
 											<div class="input-group m-t-10">
-												<html:text styleId="sn" property="sn" onchange="$('#divUnitInfo').hide();"
-													styleClass="validate[required] form-control AUTO_UPPERCASE" />
+												<form:input id="sn" path="sn" onchange="$('#divUnitInfo').hide();"
+													cssClass="validate[required] form-control AUTO_UPPERCASE" />
 												<span class="input-group-btn">
 													<button type="submit"  
 														class="btn waves-effect waves-light btn-danger btn-custom collapseble"><mtag:message key="WEB.M1801SEARCHSN.SEARCH"/><!--Search--></button>
@@ -127,7 +127,7 @@
 
 									</div>
 									<input type="hidden" name="method" value="searchSN" />
-								</html:form>
+								</form:form>
 							</div>
 
 						</div>

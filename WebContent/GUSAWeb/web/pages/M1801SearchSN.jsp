@@ -1,16 +1,6 @@
 
 <%@ include file="/Header/TagHeader.jsp"%>
-<html>
-<c:if test="${is_KA=='Y'}">
-<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebHead.jsp"%>
-</c:if>
-<c:if test="${isVideo=='true'}">
-<%@ include file="/Video/header/WebHead.jsp"%>
-</c:if>
-
-<c:if test="${is_KA!='Y' and isVideo!='true'}">
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
-</c:if>
 
 <body class="fix-sidebar">
 <script type='text/javascript'>
@@ -29,18 +19,10 @@
 		<div class="cssload-speeding-wheel"></div>
 	</div>
 	<div id="wrapper">
-<c:if test="${is_KA=='Y'}">
-      	<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebTop.jsp"%>
-		<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebLeftNav.jsp"%>
-</c:if>
-<c:if test="${isVideo=='true'}">
-		<%@ include file="/Video/header/WebTop.jsp"%>
-		<%@ include file="/Video/header/WebLeftNav.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y' and isVideo!='true'}">
+
 		<%@ include file="/GUSAWeb/web/header/WebTop.jsp"%>
 		<%@ include file="/GUSAWeb/web/header/WebLeftNav.jsp"%>
-</c:if>
+
 		<!-- page content -->
 		<div id="page-wrapper">
 			<div class="container-fluid">
@@ -62,15 +44,15 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-								<html:form action="/m1801SearchSNAction.do" styleId="m1801SearchSNForm" styleClass="form-horizontal"
-									method="post" onsubmit="return checkSearch();">
+											<form:form action="${ctx}/m1801SearchSNAction.do" id="m1801SearchSNForm" cssClass="form-horizontal"
+												method="post" modelAttribute="m1801SearchSNForm" onsubmit="return checkSearch();">
 									<div class="wizard-pane active" role="tabpanel">
 
 										<div class="form-group">
-											<label for="inputName1" class="control-label"><mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER"/><!--Serial Number--></label>
+											<label for="sn" class="control-label"><mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER"/><!--Serial Number--></label>
 											<div class="input-group m-t-10">
-												<html:text styleId="sn" property="sn" onchange="$('#divUnitInfo').hide();"
-													styleClass="validate[required] form-control AUTO_UPPERCASE"  maxlength="30" />
+												<form:input id="sn" path="sn" onchange="$('#divUnitInfo').hide();"
+													cssClass="validate[required] form-control AUTO_UPPERCASE" maxlength="30" />
 												<span class="input-group-btn">
 													<button type="submit"  
 														class="btn waves-effect waves-light btn-danger btn-custom collapseble"><mtag:message key="WEB.M1801SEARCHSN.SEARCH"/><!--Search--></button>
@@ -187,7 +169,7 @@
 
 									</div>
 									<input type="hidden" name="method" value="searchSN" />
-								</html:form>
+								</form:form>
 							</div>
 
 						</div>

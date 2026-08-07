@@ -1071,7 +1071,7 @@ public class M3340CreateRMAAction  extends GSSBaseController
 				Integer fileId = rmaCreationBean.uploadProblemPicture(db, actionForm.getProblemPicture(), emp_sys_id, null);
 				if(fileId!=null) {
 					root.put("success", true);
-					root.put("pictureFileName", actionForm.getProblemPicture().getFileName());
+					root.put("pictureFileName", actionForm.getProblemPicture().getOriginalFilename());
 					root.put("pictureFileId", fileId);
 				}
 			}

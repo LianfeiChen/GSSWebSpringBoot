@@ -14,11 +14,9 @@
 		//init validator
 		jQuery(document).ready(function() {
 			jQuery("#m3340CreateRMAForm").validationEngine();
-			if(!$('#method').val()) {
-				$('#method').val('finishRMA');
-			}
 			$("#m3340CreateRMAForm").bind("jqv.form.result", function(event, errorFound) {
 				if (!errorFound) {
+					$('#method').val('finishRMA')
 					disableAllButtons();
 				}
 			});

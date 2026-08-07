@@ -30,3 +30,9 @@ mvn -f "D:\code\GSSWeb\pom.xml" -Dmaven.test.skip=false -Dtest=LegacyDoRedirectC
 
 Migrate one `.do` flow at a time (for example login) to Spring MVC controllers and service classes, then remove remaining Struts dependencies.
 
+## common actions via AI
+- ```change struts tag <html:xxx to springframework tag <form:xxx```
+- ```like com/getac/gss/web/m3000/m3300/M3350CreateAESRMAAction.java, convert M3210CreatePartsOrderAction to a controller, and its mapping can be found from struts-config.xml```
+
+## Test problems
+- M3340 create RMA with PO, the PO is uploaded to UPLOAD_FILE, but not found in rma_pic_detail

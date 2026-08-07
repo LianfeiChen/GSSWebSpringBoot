@@ -86,13 +86,6 @@
 	 					boolean isGDPRAgreed="Y".equals(hash.get("GDPR_AGREED")); 
 	 					//for EEA customers, go to EMEA GSS 2.0 Web Portal
 	 					szPage = moduleUrl+"/GUSAWeb/web/pages/EMEAMenuInstruction.jsp";
-	 					//some exception	 					
-	 					String EU_ADVANCE_EX_CUSTOMERS = NullTranslator.avoidNull(new ConfigSet().getConfig("EU_ADVANCE_EX_CUSTOMERS"));
-	 					String customerId=NullTranslator.avoidNull(hash.get("COM_ID"));
-	 					if(!customerId.isEmpty() && EU_ADVANCE_EX_CUSTOMERS.contains(customerId)){
-	 						szPage = moduleUrl+"/MenuInstruction.jsp";
-	 						isGSS2 = false;
-	 					}	 					
 	 					if(!isGDPRAgreed)
 	 						szPage +="?checkGDPR=Y";
 	 				}

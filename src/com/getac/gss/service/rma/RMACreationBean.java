@@ -2,6 +2,7 @@ package com.getac.gss.service.rma;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
@@ -12,7 +13,7 @@ import javax.servlet.http.HttpServletRequest;
 import MSS.Query.UploadUtilBean;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.struts.upload.FormFile;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.getac.gss.constants.EMEARMADeliveryOptions;
 import com.getac.gss.constants.RmaStatus;
@@ -30,7 +31,6 @@ import MSS.M3000.M3300.M3347ActionForm;
 import MSS.M3000.M3300.M3347Bean;
 import MSS.Query.InitFormUtilBean;
 import MSS.Query.RMAApplyBean;
-import MSS.Update.UploadFile;
 
 public class RMACreationBean
 {
@@ -43,7 +43,7 @@ public class RMACreationBean
     final String DEFAULT_AES_PROBLEM_CODE="SM100";
 
 	
-	private FormFile poFile = null;
+	private MultipartFile poFile = null;
 
 //    private Map<String,Object> findVeretosItem(DBBean db, String sn, String itemId) throws SQLException
 //    {
@@ -472,7 +472,10 @@ public class RMACreationBean
 		if(null!=poFile) {
 			String fileSeq = db.getSequence("PAYPO", "picfile_seq", 10);
 			try {
-				fileId = UploadFile.uploadFile(poFile, db, fileSeq, empSysId);
+				ArrayList<String> errors = new ArrayList<>();
+				int uploadedId = UploadUtilBean.UploadFile(db, fileSeq, empSysId, errors,
+					poFile.getInputStream(), (int) poFile.getSize(), poFile.getContentType(), poFile.getOriginalFilename());
+				fileId = String.valueOf(uploadedId);
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
@@ -805,18 +808,18 @@ public class RMACreationBean
 		
 		return mapRet;
 	}
-	public void setPoFile(FormFile poFile) {
+	public void setPoFile(MultipartFile poFile) {
 		this.poFile = poFile;
 	}
 
-
-	public Integer uploadProblemPicture(DBBean oDB,FormFile problemPic,String empSysId,String rmaId)
+	public Integer uploadProblemPicture(DBBean oDB,MultipartFile problemPic,String empSysId,String rmaId)
 			throws SQLException, IOException, MSSException{
 		if(problemPic!=null){
 			M3347Bean oBean = new M3347Bean(oDB);
 			//get file name
-			String fileName = problemPic.getFileName();
-			int fileId = UploadUtilBean.UploadFile(problemPic, oDB, fileName, empSysId, null);
+			String fileName = problemPic.getOriginalFilename();
+			int fileId = UploadUtilBean.UploadFile(oDB, fileName, empSysId, null,
+				problemPic.getInputStream(), (int) problemPic.getSize(), problemPic.getContentType(), fileName);
 			if(fileId>0 ){
 				if( null!=rmaId && !oBean.addRecordRMAPic(oDB,empSysId,rmaId,fileName,fileId+""))
 					//If you add a record failure to RMA_PIC_DETAIL
@@ -829,7 +832,4 @@ public class RMACreationBean
 		}
 		return null;
 	}
-	
-	
-
 }

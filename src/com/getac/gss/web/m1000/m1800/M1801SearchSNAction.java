@@ -40,10 +40,10 @@ import MSS.Query.UnitWarrantyInfoBean;
 public class M1801SearchSNAction extends GSSBaseController
 {
 	private final Map<String, Object> m1801Map = JavaLangUtil.buildMap(
-			"m1801SearchSN", "/M1000/M1100/M1801SearchSN.jsp",
-			"m1801SearchSNWithLogin", "/GUSAWeb/web/pages/M1801SearchSN.jsp",
-			"m1801SearchSNNA", "/M1000/M1100/M1801SearchSNNA.jsp",
-			"m1801SearchVideoSN", "/GUSAWeb/web/pages/M1801SearchVideoSN.jsp"
+			"m1801SearchSN", "/M1000/M1100/M1801SearchSN",
+			"m1801SearchSNWithLogin", "/GUSAWeb/web/pages/M1801SearchSN",
+			"m1801SearchSNNA", "/M1000/M1100/M1801SearchSNNA",
+			"m1801SearchVideoSN", "/GUSAWeb/web/pages/M1801SearchVideoSN"
 	);
 
 	/**

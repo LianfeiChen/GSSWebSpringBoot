@@ -1,5 +1,12 @@
-<%@ include file="/Header/TagHeader.jsp"%>
-<html>
+<%@ page contentType="text/html; charset=UTF-8" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/functions" prefix="fn" %>
+<%@ taglib uri="http://www.springframework.org/tags/form" prefix="form" %>
+<%@ taglib uri="/WEB-INF/mitac-tag.tld" prefix="mtag"%>
+<!DOCTYPE HTML>
+<c:set var="ctx" value="${pageContext.request.contextPath}"/>
+<html lang="en">
 <head>
 <title>Query SN</title>
 <meta charset="utf-8">
@@ -135,7 +142,7 @@ p.m-b-30 {
 
 		<div class="login-box-warranty">
 			<div class="row">
-				<html:form action="/m1801SearchSNAction" method="post" onsubmit="return checkSearch();">
+				<form:form action="${ctx}/m1801SearchSNAction" method="post" modelAttribute="m1801SearchSNForm" onsubmit="return checkSearch();">
 				<div class="col-sm-12">
 					<div class="white-box">
 						<div class="text-center">
@@ -149,7 +156,7 @@ p.m-b-30 {
 						<p class="text-muted m-b-30"></p>
 						<div class="form-group">
 							<div class="input-group m-t-10">
-								<html:text property="sn" styleId="sn" styleClass="form-control textBox AUTO_UPPERCASE"  maxlength="20" />
+								<form:input path="sn" id="sn" cssClass="form-control textBox AUTO_UPPERCASE" maxlength="20" />
 								<span class="input-group-btn">
 									<button type="submit" class="btn waves-effect waves-light btn-danger btn-custom collapseble">Search</button>
 								</span>
@@ -247,7 +254,7 @@ p.m-b-30 {
 				</div>
 				
 				<input type="hidden" name="method" value="searchSN" />
-				</html:form>
+				</form:form>
 			</div>
 		</div>
 	</section>

@@ -337,7 +337,7 @@ public class LoginBean
 	}
     
     //calculate next page by emp_sys_id
-    public String calcNextPage(DBBean db, String emp_sys_id, HttpSession session, HttpServletRequest request ) throws SQLException {
+    public String calcNextPage(DBBean db, String emp_sys_id, HttpSession session, HttpServletRequest request, boolean needLogin ) throws SQLException {
             
     	String sql = "SELECT a.COM_ID, a.emp_sys_id, ol.org_id GRO_SYS_ID, b.country_sys_id, Upper (b.org_type) org_type, " + 
     			"	   cg.group_name, a.REGISTER_FROM, a.GDPR_AGREED " + 
@@ -356,7 +356,7 @@ public class LoginBean
     			"	   AND a.status = '1'";
     	Map<String, Object> params = JavaLangUtil.buildMap("EMP_SYS_ID", emp_sys_id);
     	Map<String, Object> hash = db.queryFirstRecord(sql, params);
-        String nextPage = null;
+        String nextPage;
         if (hash != null)
         {
 
@@ -370,56 +370,44 @@ public class LoginBean
         	    String moduleUrl = "";// request.getContextPath() ;
         	
         		//check video login
-        	    boolean isGSS2=false;
 				boolean isRedirect = false;
 
 				if (strTopconSysID.equals(hash.get("COM_ID")))
 				{
 					//TopCon Login
 					nextPage = moduleUrl+"/m3353Action.do?sub=init";
-//		                szTop = "top_Topcon.jsp";
 				}
 				else
 				{
 					Object country = hash.get("COUNTRY_SYS_ID");
 					Object countryGroupName=hash.get("GROUP_NAME");
-					isGSS2 = true;
 					if("CANADA".equals(country)||"USA".equals(country))
 					{
 						//canada/USA customer, goto GUSA WEB Portal
 						//redirect to usrma.getac.com, and don't login
-						String empSysId = (String) hash.get("EMP_SYS_ID");
-						nextPage = this.getUSRedirectURL(db, empSysId);
+						nextPage = this.getUSRedirectURL(db, emp_sys_id);
 					//save emp_sys_id
-						session.setAttribute("emp_sys_id", hash.get("EMP_SYS_ID"));
+						session.setAttribute("emp_sys_id", emp_sys_id);
 						isRedirect = true;
 					}
 					else if("EEA".equals(countryGroupName) ){
 						boolean isGDPRAgreed="Y".equals(hash.get("GDPR_AGREED"));
 						//for EEA customers, go to EMEA GSS 2.0 Web Portal
 						nextPage = moduleUrl+"/GUSAWeb/web/pages/EMEAMenuInstruction.jsp";
-						//some exception
-						String EU_ADVANCE_EX_CUSTOMERS = avoidNull(new ConfigSet().getConfig("EU_ADVANCE_EX_CUSTOMERS"));
-						String customerId= avoidNull(hash.get("COM_ID"));
-						if(!customerId.isEmpty() && EU_ADVANCE_EX_CUSTOMERS.contains(customerId)){
-							nextPage = moduleUrl+"/MenuInstruction.jsp";
-							isGSS2 = false;
-						}
 						if(!isGDPRAgreed)
 							nextPage +="?checkGDPR=Y";
 					}
 					else
 						nextPage = moduleUrl+"/GUSAWeb/web/pages/RestMenuInstruction.jsp";
+					session.setAttribute("isGSS2", true);
 				}
 	            //login user , set session
-				if(!isRedirect)
-	            	this.loginUser(db, emp_sys_id, session);
+				if(!isRedirect && needLogin) this.loginUser(db, emp_sys_id, session);
 
 				if("Y".equals(session.getAttribute("is_KA"))){
 					nextPage = moduleUrl+"/m1801SearchSNAction.do?method=init";
 				}
-				if(isGSS2)
-					session.setAttribute("isGSS2", isGSS2);
+
 				//set timezone
 	            String timeZone = request.getParameter("strTimeZone");
 	            session.setAttribute("TIME_ZONE", timeZone);
