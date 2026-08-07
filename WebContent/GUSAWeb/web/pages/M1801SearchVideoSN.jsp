@@ -52,7 +52,7 @@
 									<div class="wizard-pane active" role="tabpanel">
 
 										<div class="form-group">
-											<label for="inputName1" class="control-label"><mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER"/><!--Serial Number--></label>
+											<label for="sn" class="control-label"><mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER"/><!--Serial Number--></label>
 											<div class="input-group m-t-10">
 												<form:input id="sn" path="sn" onchange="$('#divUnitInfo').hide();"
 													cssClass="validate[required] form-control AUTO_UPPERCASE" />
