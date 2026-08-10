@@ -4,7 +4,6 @@
 	<form-beans>
 		<form-bean name="loginForm" type="MSS.Login.LoginForm" />
 		<form-bean name="m3350ActionForm" type="MSS.M3000.M3300.M3350ActionForm" />
-		<form-bean name="m1200ActionForm" type="com.getac.gss.web.m1000.m1100.M1200ActionForm" />
 		<form-bean name="m8136ActionForm" type="MSS.M8000.M8130.M8136ActionForm" />
 		<form-bean name="M1110ActionForm" type="com.getac.gss.web.m1000.m1100.M1110ActionForm" />
 		<form-bean name="M1112ActionForm" type="com.getac.gss.web.m1000.m1100.M1112ActionForm" />
@@ -45,7 +44,6 @@
 		
 		<!--form-bean name="m3240PRSRegisterProductForm" type="com.getac.gss.web.m3000.m3200.M3240PRSRegisterProductActionForm" /-->
 
-        <form-bean name="userCenterActionForm" type="com.getac.gss.web.kasp_action.UserCenterActionForm"/>
 
         <form-bean name="kaDashboardActionForm" type="com.getac.gss.web.kasp_action.KaDashboardActionForm"/>
 
@@ -77,10 +75,7 @@
 			type="MSS.M8000.M8130.M8136Action">
             <forward name="M8136" path="/M8000/M8130/M8136.jsp"/>
 		</action>
-		<action name="m1200ActionForm" path="/m1200Action" scope="request"
-			type="com.getac.gss.web.m1000.m1100.M1200Action">
-			<forward name="M1200" path="/M1000/M1100/M1200.jsp" />
-		</action>
+
 		<action name="loginForm" parameter="method" path="/loginAction"
 			scope="request" type="MSS.Login.LoginAction" validate="false">
 			<forward name="index" path="/index.jsp" />
@@ -340,10 +335,6 @@
 			type="com.getac.gss.web.kasp_action.BiosDriverAction" parameter="method">
             <forward name="biosDriverPage" path="/GUSAWeb/web/kasp_pages/download.jsp"/>
 		</action>
-		
-		<action name="userCenterActionForm" path="/userCenterAction" scope="request" type="com.getac.gss.web.kasp_action.UserCenterAction">
-            <forward name="myProfile" path="/GUSAWeb/web/kasp_pages/my-profile.jsp"/>
-		</action>	
 		
 		<action name="m6115ActivatePSSActionForm" path="/activatePSS" scope="request" type="com.getac.gss.web.m6000.m6100.M6115ActivatePSSAction">
 			<forward name="m6115LayoutSearchSerialNumber" path="/GUSAWeb/web/pages/M6115ActivatePromotionCodeProduct.jsp" />

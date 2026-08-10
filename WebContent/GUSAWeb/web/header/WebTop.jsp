@@ -93,7 +93,6 @@
 	                <li><a href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3341"><mtag:message key="WEB.WEBTOP.UPGRADE" /><!-- Upgrade --></a></li>
 	                <c:if test="${org_country=='USA'}">
 		                <li><a href="${ctx}/m3344CreateAESRMAAction.do?method=layoutProduct"><mtag:message key="WEB.WEBTOP.VIDEO" /><!-- Video --></a></li>
-		                <li><a href="${ctx}/m4340RecordSMPartsUsageAction.do?method=init"><mtag:message key="WEB.M4340RECORDSMPARTSUSAGE.PARTS_USAGE" /><!-- Parts Usage --></a></li>
 	                </c:if>
 	                <c:if test="${(org_country=='POLAND' or org_country=='ISRAEL') and TAG_LANG=='en'}">
 		                <li><a href="${ctx}/m3346CreateVideoSwapRMAAction.do?method=layoutProduct"><mtag:message key="WEB.WEBTOP.VIDEO" /><!-- Video --></a></li>

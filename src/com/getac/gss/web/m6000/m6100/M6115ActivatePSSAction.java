@@ -16,14 +16,17 @@ import MSS.Query.InitFormUtilBean;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.getac.gss.service.pss.PromotionCodeBean;
 import com.getac.gss.service.utils.CommonUtil;
-import com.mitac.db.DBBean; 
+import com.getac.gss.web.GSSBaseController;
+import com.mitac.db.DBBean;
 import com.mitac.struts.GSSActionForm;
-import com.mitac.struts.MSSAction;
 import com.mitac.utils.ConfigSet;
 import com.mitac.utils.DateUtils;
 import com.mitac.utils.JavaLangUtil;
@@ -33,15 +36,32 @@ import com.mitac.utils.WebUtil;
 import MSS.Query.UnitWarrantyInfoBean;
 import org.apache.struts.upload.FormFile;
 
-public class M6115ActivatePSSAction extends MSSAction {
+@Controller
+public class M6115ActivatePSSAction extends GSSBaseController {
+	private final Map<String, Object> m6115Map = JavaLangUtil.buildMap(
+			"m6115LayoutSearchSerialNumber", "/GUSAWeb/web/pages/M6115ActivatePromotionCodeProduct",
+			"m6115LayoutUpload", "/GUSAWeb/web/pages/M6115ActivatePromotionCodeUpload",
+			"m6115ActivatePromotionCode", "/GUSAWeb/web/pages/M6115ActivatePromotionCode",
+			"m6115ActivatePromotionCodeSuccess", "/GUSAWeb/web/pages/M6115ActivatePromotionSuccess",
+			"m6115LayoutUploadResult", "/GUSAWeb/web/pages/M6115ActivatePromotionUploadResult"
+	);
 
 	private final List<String> MULTI_LANG_LIST = new ArrayList<>(
 			Arrays.asList(NullTranslator.avoidNull(new ConfigSet().getConfig("M6115_MULTIPLE_LANGUAGE")).split(",")));
-	private final String DEFAULT_LANG = "en";
-	
+
+	@RequestMapping(value = {"/activatePSS", "/activatePSS.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m6115ActivatePSSActionForm") M6115ActivatePSSActionForm form,
+			HttpServletRequest request, HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("m6115ActivatePSSActionForm", form);
+		Object mapFw = m6115Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
+
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm form, HttpServletRequest request,
+	public String processAction(ActionForm form, HttpServletRequest request,
 			HttpServletResponse response, DBBean oDB) throws Exception {
+		final String DEFAULT_LANG = "en";
 		HttpSession session = request.getSession(true);
 		
 		String lang = request.getParameter("lang");
@@ -108,7 +128,7 @@ public class M6115ActivatePSSAction extends MSSAction {
 				nextPage = "m6115ActivatePromotionCode";
 				oForm.setMessage(CommonUtil.getMultiLanguageMsgTag("WEB.PromotionCodeAlreadyUsed", lang, oDB),
 						GSSActionForm.ERROR_MESSAGE);
-			} else if(!StringUtils.equals(StringUtils.substring(model,0,1), promotionCode.substring(0,1))) {
+			} else if(!promotionCode.substring(0,1).equals(StringUtils.substring(model,0,1))) {
 				nextPage = "m6115ActivatePromotionCode";
 				oForm.setMessage(CommonUtil.getMultiLanguageMsgTag("WEB.M6115.MODEL_CODE_NOT_MATCH", lang, oDB),
 						GSSActionForm.ERROR_MESSAGE);
@@ -144,7 +164,7 @@ public class M6115ActivatePSSAction extends MSSAction {
 			if(snFile==null || snFile.getFileSize()<=0) {
 				oForm.setMessage(CommonUtil.getMultiLanguageMsgTag("WEB.M6115.SerialNumberNotFound", lang, oDB),
 						GSSActionForm.ERROR_MESSAGE);
-				return mapping.findForward(nextPage);
+				return nextPage;
 			}
 			ArrayList<String> resultList = new ArrayList<>();
 			String msg = promotionCodeBean.uploadFile(oForm.getCompanyName(),oForm.getContactEmail(),snFile, oDB, lang, resultList);
@@ -183,7 +203,7 @@ public class M6115ActivatePSSAction extends MSSAction {
 					GSSActionForm.SUCCESS_MESSAGE);
 			nextPage = "m6115ActivatePromotionCodeSuccess";
 		}
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 
 	/**

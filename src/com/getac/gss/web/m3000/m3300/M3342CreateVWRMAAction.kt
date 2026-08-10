@@ -17,10 +17,10 @@ import com.getac.gss.service.rma.*
 import com.getac.gss.service.utils.LogisticsUtil
 import com.getac.gss.service.utils.SelectTypeUtil
 import com.getac.gss.service.utils.VWUtil
+import com.getac.gss.web.GSSBaseController
 import com.mitac.db.DBBean
 import com.mitac.struts.ActionFormEncoder
 import com.mitac.struts.GSSActionForm
-import com.mitac.struts.MSSAction
 import com.mitac.utils.*
 import com.mitac.utils.NullChecker.avoidNull
 import org.json.JSONObject
@@ -28,9 +28,12 @@ import org.apache.commons.collections4.CollectionUtils
 import org.apache.commons.lang3.ArrayUtils
 import org.apache.commons.lang3.StringUtils
 import org.apache.struts.action.ActionForm
-import org.apache.struts.action.ActionForward
-import org.apache.struts.action.ActionMapping
 import org.apache.struts.util.LabelValueBean
+import org.springframework.stereotype.Controller
+import org.springframework.ui.Model
+import org.springframework.web.bind.annotation.ModelAttribute
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestMethod
 import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.io.InputStream
@@ -38,7 +41,6 @@ import java.io.UnsupportedEncodingException
 import java.net.URLEncoder
 import java.sql.SQLException
 import java.util.*
-import java.util.Locale
 import java.util.Locale.getDefault
 import javax.servlet.http.HttpServletRequest
 import javax.servlet.http.HttpServletResponse
@@ -50,9 +52,39 @@ import javax.xml.bind.JAXBException
  * Create GSS 2.0 RMA action
  * @author LianFei
  */
+@Controller
 @Suppress( "LocalVariableName", "unused")
-class M3342CreateVWRMAAction : MSSAction() {
+class M3342CreateVWRMAAction : GSSBaseController() {
     private   val GUK_ORG_ID=  ConfigSet().getConfig("GUK_SYS_ID")
+    private val m3342Map = JavaLangUtil.buildMap(
+        "m3342CreateVWRMAProduct", "/GUSAWeb/web/pages/m3342/M3342CreateVWRMAProduct",
+        "m3342CreateVWRMAAddress", "/GUSAWeb/web/pages/m3342/M3342CreateVWRMAAddress",
+        "m3342CreateVWRMAProblem", "/GUSAWeb/web/pages/m3342/M3342CreateVWRMAProblem",
+        "m3342CreateVWRMAShipment", "/GUSAWeb/web/pages/m3342/M3342CreateVWRMAShipment",
+        "m3342CreateVWRMAConfirmation", "/GUSAWeb/web/pages/m3342/M3342CreateVWRMAConfirmation",
+        "m3342CreateVWRMASuccess", "/GUSAWeb/web/pages/m3342/M3342CreateVWRMASuccess",
+        "m3340CreatePACRMASuccess", "/GUSAWeb/web/pages/M3340CreatePACRMASuccess",
+        "m3340CreateRMAFailure", "/GUSAWeb/web/pages/M3340CreateRMAFailure",
+        "m3342CreateVWQuoteResult", "/GUSAWeb/web/pages/m3342/M3342CreateVWQuoteResult",
+        "m3342CreateBankTransferVWRMAResult", "/GUSAWeb/web/pages/m3342/M3342CreateBankTransferVWRMAResult"
+    )
+
+    @RequestMapping(
+        value = ["/m3342CreateVWRMAAction", "/m3342CreateVWRMAAction.do"],
+        method = [RequestMethod.POST, RequestMethod.GET]
+    )
+    fun execute(
+        @ModelAttribute("m3342CreateVWRMAForm") form: M3342CreateVWRMAActionForm,
+        request: HttpServletRequest,
+        response: HttpServletResponse,
+        model: Model
+    ): String? {
+        val fw = super.execute(form, request, response)
+        model.addAttribute("m3342CreateVWRMAForm", form)
+        val mapFw = m3342Map[fw]
+        return mapFw?.toString() ?: fw
+    }
+
     override fun checkLogin(form: ActionForm): Boolean {
         val m3342Form = form as M3342CreateVWRMAActionForm
         val method = m3342Form.method
@@ -63,18 +95,17 @@ class M3342CreateVWRMAAction : MSSAction() {
      * throw error message when sn was not found
      * @param form
      * @param nextPage
-     * @param mapping
      * @return
      */
-    private fun throwError(form: M3342CreateVWRMAActionForm, nextPage: String, mapping: ActionMapping,
-                           msg: String?, session: HttpSession): ActionForward {
+    private fun throwError(form: M3342CreateVWRMAActionForm, nextPage: String,
+                           msg: String?, session: HttpSession): String {
         var msgCopy = msg
         if (msgCopy == null) {
             msgCopy = ("<span>The serial number you entered was not found.</span><br/>"
                 + "<span>Please contact Getac Help Desk at " + session.getAttribute("gro_service_contact") + " to submit the RMA.</span>")
         }
         form.setMessage(msgCopy, GSSActionForm.ERROR_MESSAGE)
-        return mapping.findForward(nextPage)
+        return nextPage
     }
 
     /**
@@ -135,8 +166,7 @@ class M3342CreateVWRMAAction : MSSAction() {
             //calc vat rate and vat fee
             val billCountry = form.customerBillCountry
             val groCountry = form.groCountry
-            if (avoidNull(form.country) == groCountry ||
-                StringUtils.equals(billCountry, groCountry)) {
+            if (avoidNull(form.country) == groCountry || billCountry == groCountry) {
                 //UK customer, vat is required
                 form.euVATStatus = "Y" //mandatory
             } else {
@@ -272,14 +302,13 @@ class M3342CreateVWRMAAction : MSSAction() {
      * @param actionForm
      * @param db
      * @param nextPage
-     * @param mapping
      * @param session
      * @return
      * @throws SQLException
      */
     @Throws(SQLException::class)
-    private fun searchSn(sn: String, actionForm: M3342CreateVWRMAActionForm, db: DBBean, nextPage: String, mapping: ActionMapping,
-                         session: HttpSession ): ActionForward? {
+    private fun searchSn(sn: String, actionForm: M3342CreateVWRMAActionForm, db: DBBean, nextPage: String,
+                         session: HttpSession ): String? {
         val com_sys_id = session.getAttribute("com_sys_id") as String
 
         //clear form
@@ -302,7 +331,7 @@ class M3342CreateVWRMAAction : MSSAction() {
             //check if it is a VW unit
             if(!VWUtil.isVWUnit(sn,db)){
                 val msg = " Error: <br> Can NOT create RMA  here because this unit is NOT VW Unit. "
-                return throwError(actionForm, nextPage, mapping, msg, session)
+                return throwError(actionForm, nextPage, msg, session)
             }
 
             //check SN starts with "CK"
@@ -324,18 +353,15 @@ class M3342CreateVWRMAAction : MSSAction() {
 
             //check expiry date or warranty info
             if (CollectionUtils.isEmpty(warrantyList)) {
-                return throwError(actionForm, nextPage, mapping, null, session)
+                return throwError(actionForm, nextPage, null, session)
             }
             var oDate = warrantyList[0]!!["WARRANTY_EXPIRED_DATE"]
-            val expiryDate = if (oDate is Date) oDate else null
-            if (null == expiryDate) {
-                return throwError(actionForm, nextPage, mapping, null, session)
-            }
+            val expiryDate = oDate as? Date ?: return throwError(actionForm, nextPage, null, session)
             val sDate = warrantyList[0]!!["SHIP_DATE"]
-            val shipDate = if (sDate is Date) sDate else null
+            val shipDate = sDate as? Date
             actionForm.warrantyExpiryDate = expiryDate
             oDate = warrantyList[0]!!["SHIP_DATE"]
-            actionForm.warrantyStartDate = if (oDate is Date) oDate else null
+            actionForm.warrantyStartDate = oDate as? Date
 
             //search validated pn
             var pn = kcPn
@@ -368,7 +394,7 @@ class M3342CreateVWRMAAction : MSSAction() {
                     val dueDate = DateUtils.string2Date("2025-01-01","yyyy-MM-dd")
                     if(curDate.after(dueDate) ){
                         val msg = "The VW device is no longer supported for repair."
-                        return throwError(actionForm, nextPage, mapping, msg, session)
+                        return throwError(actionForm, nextPage, msg, session)
                     }
                     val warning =  "<span class='error'>Repair services for this VW device will terminate after Dec-31-2024</span>"
                     actionForm.warranty = "Out of Warranty ( $warning )"
@@ -384,7 +410,7 @@ class M3342CreateVWRMAAction : MSSAction() {
 
                 val msg = RMACreationUtil().checkEOLModel(expiryDate, shipDate, isEEACustomer, m3340Form, tagLang, db)
                 if (null != msg) {
-                    return throwError(actionForm, nextPage, mapping, msg, session)
+                    return throwError(actionForm, nextPage, msg, session)
                 }
 
                 //check OOW
@@ -395,7 +421,7 @@ class M3342CreateVWRMAAction : MSSAction() {
                     because it is out of warranty. Please contact Getac Service team 
                     ${ConfigSet().getConfig("GUK_SERVICE_CONTACT")} to create RMA.
                     """
-                    return throwError(actionForm, nextPage, mapping, msg, session)
+                    return throwError(actionForm, nextPage, msg, session)
                 }
             }
         }
@@ -407,8 +433,8 @@ class M3342CreateVWRMAAction : MSSAction() {
      * @throws Exception
      */
     @Throws(Exception::class)
-    override fun processAction(mapping: ActionMapping, oForm: ActionForm, request: HttpServletRequest,
-                               response: HttpServletResponse, db: DBBean): ActionForward? {
+    override fun processAction(oForm: ActionForm, request: HttpServletRequest,
+                               response: HttpServletResponse, db: DBBean): String? {
         val form = oForm as M3342CreateVWRMAActionForm
         val method = form.method
         var nextPage: String? = "m3342CreateVWRMAProduct"
@@ -426,7 +452,7 @@ class M3342CreateVWRMAAction : MSSAction() {
             //get SN
             val sn = avoidNull(form.sn).uppercase(getDefault()).trim { it <= ' ' }
             if (sn.isNotEmpty()) {
-                val nextPageForward = searchSn(sn, form, db, avoidNull(nextPage), mapping, session)
+                val nextPageForward = searchSn(sn, form, db, avoidNull(nextPage), session)
                 if (null != nextPageForward) return nextPageForward
             }
         }
@@ -626,7 +652,7 @@ class M3342CreateVWRMAAction : MSSAction() {
             if (null != shipServiceInfo) {
                 // shipService = shipServiceInfo.left
                 shipFee = shipServiceInfo.right
-                if (null != shipFee) nTotal += shipFee
+                nTotal += shipFee
             }
             val quoteFee  = getQuoteInfo(form,  db)
             nTotal+=quoteFee
@@ -677,7 +703,7 @@ class M3342CreateVWRMAAction : MSSAction() {
         ActionFormEncoder().copyProperties(form, m3340Form)
         m3340Form.funcId="M3340"
         request.setAttribute("m3340CreateRMAForm", m3340Form)
-        return mapping.findForward(nextPage)
+        return nextPage
     }
 
 
@@ -929,7 +955,7 @@ class M3342CreateVWRMAAction : MSSAction() {
             sendRMAMail(db, form, request, "M3340_BANK_TRANSFER_RMA_MAIL")
         }else if (isCAR)
             sendRMAMail(db, form,request,"M3347_APPROVED_CAR_RMA")
-        else if(EMEARMADeliveryOptions.AES_SWAP.equals(form.shipService)) // replacement
+        else if (EMEARMADeliveryOptions.AES_SWAP.toString() == form.shipService) // replacement
             sendRMAMail(db, form,request,"M3340_APPROVED_GUSA_RMA")
         else
             sendRMAMail(db, form,request,"M3347_APPROVED_RTB_RMA")
@@ -1060,7 +1086,6 @@ class M3342CreateVWRMAAction : MSSAction() {
             if (null != priceItem) {
                 oowPrice = JavaLangUtil.parseDouble(priceItem["PRICE"].toString() + "")
                 problemPriceId = avoidNull(priceItem["PROBLEM_PRICE_ID"])
-                if (null == oowPrice) oowPrice = 0.0
             }
             problemCode = form.secondProblemCode
             if (StringUtils.isNotEmpty(problemCode)) {

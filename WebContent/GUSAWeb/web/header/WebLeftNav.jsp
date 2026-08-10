@@ -164,9 +164,7 @@
 	        
 	        <li><a id="liCreateUpgrade" href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3341" class="waves-effect"><i data-icon="L" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu"><mtag:message key="WEB.WEBLEFTNAV.UPGRADE_DEVICE" /><!-- Upgrade Device --></span></a>
 	        </li>
-	        <c:if test="${org_country=='USA'}">
-		        <li><a id="liPartsUsage" href="${ctx}/m4340RecordSMPartsUsageAction.do?method=init" class="waves-effect"><i data-icon="R" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu"><mtag:message key="WEB.M4340RECORDSMPARTSUSAGE.PARTS_USAGE" /><!-- Parts Usage --></span></a></li>
-	        </c:if>
+
         </c:if>
         <c:if test="${org_country!='USA'  and org_country!='CANADA'  and country_group!='EEA'}">
 			<li> <a id="liCreateRMA" href="${ctx}/m3347CreateROWRMAAction.do?method=init" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></span></a></li>

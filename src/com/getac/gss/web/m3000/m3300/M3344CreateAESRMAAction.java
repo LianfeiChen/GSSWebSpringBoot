@@ -13,18 +13,21 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
 import org.apache.struts.util.LabelValueBean;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 
 import com.getac.gss.constants.USARMAShipPackage;
 import com.getac.gss.service.paypal.PaypalHelper;
 import com.getac.gss.service.rma.RMACreationBean;
 import com.getac.gss.service.rma.RMAQueryBean;
+import com.getac.gss.web.GSSBaseController;
 import com.mitac.db.DBBean;
 import com.mitac.struts.ActionFormEncoder;
 import com.mitac.struts.GSSActionForm;
-import com.mitac.struts.MSSAction;
 import com.mitac.utils.*;
 
 import MSS.M3000.M3300.M3347Bean;
@@ -38,12 +41,29 @@ import org.json.JSONObject;
  * @author LianFei
  *
  */
-
-public class M3344CreateAESRMAAction extends MSSAction
+@Controller
+public class M3344CreateAESRMAAction extends GSSBaseController
 {
 	private final String AES_DEFAULT_SHIP_SERVICE="FEDEX_GROUND";
 	private final String GVS_ORG_ID=new ConfigSet().getConfig("GVS_SYS_ID");
-	
+	private final Map<String, Object> m3344Map = JavaLangUtil.buildMap(
+			"m3344CreateAESRMAProduct", "/GUSAWeb/web/pages/M3344CreateAESRMAProduct",
+			"m3344CreateAESRMAProblem", "/GUSAWeb/web/pages/M3344CreateAESRMAProblem",
+			"m3344CreateAESRMAAddress", "/GUSAWeb/web/pages/M3344CreateAESRMAAddress",
+			"m3344CreateAESRMAConfirmation", "/GUSAWeb/web/pages/M3344CreateAESRMAConfirmation",
+			"m3344CreateAESRMASuccess", "/GUSAWeb/web/pages/M3344CreateAESRMASuccess",
+			"m3344CreateAESRMASuccessMail", "/M3000/M3300/M3344CreateAESRMASuccessMail"
+	);
+
+	@RequestMapping(value = {"/m3344CreateAESRMAAction", "/m3344CreateAESRMAAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	public String execute(@ModelAttribute("m3344CreateAESRMAForm") M3344CreateAESRMAActionForm form, HttpServletRequest request,
+			HttpServletResponse response, Model model) {
+		String fw = super.execute(form, request, response);
+		model.addAttribute("m3344CreateAESRMAForm", form);
+		Object mapFw = m3344Map.get(fw);
+		return null != mapFw ? mapFw.toString() : fw;
+	}
+
 	/**
 	 * for send Email, we don't need to check login
 	 */
@@ -58,11 +78,10 @@ public class M3344CreateAESRMAAction extends MSSAction
 	 * throw error message when sn was not found
 	 * @param actionForm
 	 * @param nextPage
-	 * @param mapping
 	 * @return
 	 */
 	@SuppressWarnings("unused")
-    private ActionForward throwError(M3344CreateAESRMAActionForm actionForm, String nextPage,ActionMapping mapping
+	private String throwError(M3344CreateAESRMAActionForm actionForm, String nextPage
 		, HttpSession session )
 	{
 		String needSystemSn = actionForm.getNeedSystemSN();
@@ -72,7 +91,7 @@ public class M3344CreateAESRMAAction extends MSSAction
 			GSSActionForm.ERROR_MESSAGE);
 		//clear systemSn action
 		actionForm.setSystemSn("");
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	
 	/**
@@ -116,8 +135,8 @@ public class M3344CreateAESRMAAction extends MSSAction
 	 *action process, main entrance of the Action 
 	 */
 	@Override
-	public ActionForward processAction(ActionMapping mapping, ActionForm oform, HttpServletRequest request,
-		HttpServletResponse response, DBBean db) throws SQLException, MSSException, IOException 
+	public String processAction(ActionForm oform, HttpServletRequest request,
+		HttpServletResponse response, DBBean db) throws SQLException, MSSException, IOException
 	{
 		M3344CreateAESRMAActionForm form = (M3344CreateAESRMAActionForm) oform;
 		String method = form.getMethod();
@@ -168,7 +187,7 @@ public class M3344CreateAESRMAAction extends MSSAction
 								+ "Please send back the bad device to Getac service center, thank you.";
 						form.setMessage(msg, GSSActionForm.ERROR_MESSAGE);
 						form.setAvailableItems(null);
-						return mapping.findForward(nextPage);
+						return nextPage;
 					}
 					//search SN
 	            	//get swap original sn
@@ -185,7 +204,7 @@ public class M3344CreateAESRMAAction extends MSSAction
 		            	}
 		            	else {
 		            		form.setNeedSystemSN("Y");
-		            		return throwError(  form,   nextPage,  mapping,session );
+			            		return throwError(  form,   nextPage, session );
 		            	}
 		            	
 		            	//get warranty expiry date
@@ -199,7 +218,7 @@ public class M3344CreateAESRMAAction extends MSSAction
 							}
 							if(null==expiryDate) {
 								form.setNeedSystemSN("Y");
-								return throwError(  form,   nextPage,  mapping,session );
+								return throwError(  form,   nextPage, session );
 							}
 						}
 						
@@ -226,7 +245,7 @@ public class M3344CreateAESRMAAction extends MSSAction
 		            	warrantyBean.setIsVideo(true);
 						Date expiryDate=warrantyBean.getExpiryDate(systemSn, db,"VIDEO");
 						if(null==expiryDate)
-							return throwError(  form,   nextPage,  mapping,session );
+							return throwError(  form,   nextPage, session );
 						if(expiryDate.before(new Date()))
 						{
 							form.setWarranty("Out of Warranty");
@@ -321,7 +340,7 @@ public class M3344CreateAESRMAAction extends MSSAction
 				// disable rma status first
 				createBean.toggleRMAStatus(db, rmaId, false, null, null, null,null);
 				//go to paypal to pay the fee
-				nextPage = placeOrder(mapping,form,rmaId,db, request, response,GVS_ORG_ID);
+				nextPage = placeOrder(form,rmaId,db, request, response,GVS_ORG_ID);
 				if(null==nextPage)//successfull
 					return null;
 				else
@@ -380,12 +399,11 @@ public class M3344CreateAESRMAAction extends MSSAction
 		form.setFormEncode(encode);
 		form.setMessage(msg);
 		
-		return mapping.findForward(nextPage);
+		return nextPage;
 	}
 	
 	/**
 	 * use Paypal to charge customer
-	 * @param mapping
 	 * @param form
 	 * @param rmaId
 	 * @param db
@@ -395,7 +413,7 @@ public class M3344CreateAESRMAAction extends MSSAction
 	 * @throws SQLException
      */
 	@SuppressWarnings("unused")
-    private String placeOrder(ActionMapping mapping,M3344CreateAESRMAActionForm form,String rmaId, DBBean db,
+	private String placeOrder(M3344CreateAESRMAActionForm form,String rmaId, DBBean db,
 		HttpServletRequest request, HttpServletResponse response,String groId ) throws SQLException {
 		String nextPage;
 
@@ -597,7 +615,6 @@ public class M3344CreateAESRMAAction extends MSSAction
 	private void createQuote(DBBean db, M3344CreateAESRMAActionForm form,String paypalTransactionId, String empSysId )
 		throws SQLException
 	{
-		String shipMethod=AES_DEFAULT_SHIP_SERVICE;
 		final String USD_CURRENCY_ID = "2";
 		Double shipFee= 0.0;
 		//get quotefee
@@ -620,7 +637,7 @@ public class M3344CreateAESRMAAction extends MSSAction
 		RMACreationBean creationBean=new RMACreationBean();
 		double vatRate = 0.0;
 //		String currencyId = new SelectTypeUtil(db).getSelectIdByName("currency", PaypalHelper.DEFAULT_CURRENCY_CODE);
-		creationBean.createQuote(db, form.getRmaId(), shipMethod, problemPriceId, shipFee, oowPrice, 
+		creationBean.createQuote(db, form.getRmaId(), AES_DEFAULT_SHIP_SERVICE, problemPriceId, shipFee, oowPrice,
 			USD_CURRENCY_ID, vatRate, paypalTransactionId,"", "", empSysId,false);
 	}
 	/**

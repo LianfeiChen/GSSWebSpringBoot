@@ -36,8 +36,7 @@
     String moduleUrl = request.getContextPath() ;
     final String gtkSysId = new ConfigSet().getConfig("depot_sys_id");
     //final String addressChangeOrgId = new ConfigSet().getConfig("address_change_org_id");
-    final String strTopconSysID = new ConfigSet().getConfig("Topcon_Japan_depot_sys_id");
-    
+
     if (pid != null)
     {//there is a login account
         DBBean db = DBBean.createInstance();
@@ -54,44 +53,36 @@
         	}
         	
         	else{
-        		//check TopCon login
-				if (strTopconSysID.equals(hash.get("COM_ID")))
-	            {
-	                //TopCon Login
-	                szPage = moduleUrl+"/m3353Action.do?sub=init"; 
-	                szTop = "top_Topcon.jsp";
-	            }
-	            else
-	            {
-	            	Object country = hash.get("COUNTRY_SYS_ID");
-	            	Object countryGroupName=hash.get("GROUP_NAME");
-	            	isGSS2 = true;
-	 				if("CANADA".equals(country)||"USA".equals(country))
-	 				{
-	 					//canada/USA customer, goto GUSA WEB Portal
-						//redirect to usrma.getac.com, and don't login
-						String empSysId = (String) hash.get("EMP_SYS_ID");
-						szPage = loginBean.getUSRedirectURL(db, empSysId);
-	 					//save emp_sys_id
-	 					session.setAttribute("emp_sys_id", hash.get("EMP_SYS_ID"));
-	 					//set timezone
-	 					String timeZone = request.getParameter("strTimeZone");
-						if(null!=timeZone)
-	 				     	session.setAttribute("TIME_ZONE", timeZone);
-                        db.closeConnection();
-	 					response.sendRedirect(szPage);
-	 					return;	 					
-	 				}
-	 				else if("EEA".equals(countryGroupName) ){
-	 					boolean isGDPRAgreed="Y".equals(hash.get("GDPR_AGREED")); 
-	 					//for EEA customers, go to EMEA GSS 2.0 Web Portal
-	 					szPage = moduleUrl+"/GUSAWeb/web/pages/EMEAMenuInstruction.jsp";
-	 					if(!isGDPRAgreed)
-	 						szPage +="?checkGDPR=Y";
-	 				}
-	 				else
-	 					szPage = moduleUrl+"/GUSAWeb/web/pages/RestMenuInstruction.jsp";
-	            }
+
+				Object country = hash.get("COUNTRY_SYS_ID");
+				Object countryGroupName=hash.get("GROUP_NAME");
+				isGSS2 = true;
+				if("CANADA".equals(country)||"USA".equals(country))
+				{
+					//canada/USA customer, goto GUSA WEB Portal
+					//redirect to usrma.getac.com, and don't login
+					String empSysId = (String) hash.get("EMP_SYS_ID");
+					szPage = loginBean.getUSRedirectURL(db, empSysId);
+					//save emp_sys_id
+					session.setAttribute("emp_sys_id", hash.get("EMP_SYS_ID"));
+					//set timezone
+					String timeZone = request.getParameter("strTimeZone");
+					if(null!=timeZone)
+						session.setAttribute("TIME_ZONE", timeZone);
+					db.closeConnection();
+					response.sendRedirect(szPage);
+					return;
+				}
+				else if("EEA".equals(countryGroupName) ){
+					boolean isGDPRAgreed="Y".equals(hash.get("GDPR_AGREED"));
+					//for EEA customers, go to EMEA GSS 2.0 Web Portal
+					szPage = moduleUrl+"/GUSAWeb/web/pages/EMEAMenuInstruction.jsp";
+					if(!isGDPRAgreed)
+						szPage +="?checkGDPR=Y";
+				}
+				else
+					szPage = moduleUrl+"/GUSAWeb/web/pages/RestMenuInstruction.jsp";
+
 	            //login user , set session
 	            String empSysId = (String) hash.get("EMP_SYS_ID");
 	            loginBean.loginUser(db, empSysId, session);
@@ -134,9 +125,9 @@
     	}
     	else if(host.contains("vip")||host.contains("vw") ){
     		//VW cases
-		//redirect VW login
-		response.sendRedirect( "https://"+host+"/WEB/GUSAWeb/web/vw_pages/VWLogin.jsp");
-		return;
+			//redirect VW login
+			response.sendRedirect( "https://"+host+"/WEB/GUSAWeb/web/vw_pages/VWLogin.jsp");
+			return;
     	}
     	if(schema.equalsIgnoreCase("http") && (host.endsWith(".getac.com")|| host.endsWith(".getacuk.com"))){
     		//redirect to https
