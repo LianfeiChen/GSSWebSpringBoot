@@ -31,7 +31,8 @@ public class M1112Action extends GSSBaseController
 			"show", "/M1000/M1100/M1112_help",
 			"send", "/M1000/M1100/M1112_result",
 			"automail", "/M1000/M1100/M1112_letter",
-			"resetPassword", "/M1000/M1100/M1112_resetPassword"
+			"resetPassword", "/M1000/M1100/M1112_resetPassword",
+			"errormsg", "/ErrorMsg"
 	);
 
 	/**
@@ -71,7 +72,7 @@ public class M1112Action extends GSSBaseController
 	{
 		M1112ActionForm form = (M1112ActionForm) actionForm;
 		String method = NullTranslator.avoidNull(request.getParameter("method"));
-		String nextPage = "show";
+		String nextPage;
 		if (method.equals("send"))
 		{
 			//verify captcha

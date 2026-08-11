@@ -30,21 +30,16 @@ public class CustomCaptchaServlet extends StickyCaptchaServlet {
         String _height = getServletConfig().getInitParameter("height");    
         HttpSession session = request.getSession();    
         Captcha captcha;    
-        //if (session.getAttribute(NAME) == null) {
-        	//build captcha
-            captcha = new Captcha.Builder(Integer.parseInt(_width), Integer.parseInt(_height))    
-	            .addText()    
-	            .gimp()    
-	            .addBorder()    
-                .addNoise()    
-                .addBackground()    
-                .build();    
-            session.setAttribute(NAME, captcha);    
-            CaptchaServletUtil.writeImage(response, captcha.getImage());    
-            return;    
-        //}    
-        //captcha = (Captcha) session.getAttribute(NAME);    
-        //CaptchaServletUtil.writeImage(response, captcha.getImage());    
+        captcha = new Captcha.Builder(Integer.parseInt(_width), Integer.parseInt(_height))
+            .addText()
+            .gimp()
+            .addBorder()
+            .addNoise()
+            .addBackground()
+            .build();
+        session.setAttribute(NAME, captcha);
+        CaptchaServletUtil.writeImage(response, captcha.getImage());
+
     }    
 
 
