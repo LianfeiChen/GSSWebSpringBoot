@@ -42,7 +42,7 @@ public class CommonAjaxAction extends GSSBaseController
 			HttpServletResponse response, DBBean db) throws IOException, SQLException
 	{
 		CommonAjaxActionForm form = (CommonAjaxActionForm)actionForm;
-		CommonAjaxServiceBean ajaxBean = new CommonAjaxServiceBean(db, form);
+		CommonAjaxServiceBean ajaxBean = new CommonAjaxServiceBean(db);
 		String method = form.getMethod();
 		Object resultData = null;
 		String msg="Invalid Request!";

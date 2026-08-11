@@ -6,28 +6,17 @@ import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
 
-//import org.apache.commons.collections4.CollectionUtils;
-//import org.apache.commons.lang3.time.DateUtils;
-//
-//import com.getac.gss.constants.PSServiceType;
 import com.mitac.db.DBBean;
 import com.mitac.utils.JavaLangUtil;
 
 import MSS.Query.HashCategory;
 
 public class CommonAjaxServiceBean {
-	private DBBean db;
-	@SuppressWarnings("unused")
-	private CommonAjaxActionForm form;
-
-	public CommonAjaxServiceBean(DBBean db) {
-		this.db = db;
-	}
+	private final DBBean db;
 
 	// constructor
-	public CommonAjaxServiceBean(DBBean db, CommonAjaxActionForm form) {
+	public CommonAjaxServiceBean(DBBean db) {
 		this.db = db;
-		this.form = form;
 	}
 
 	/**
@@ -51,84 +40,6 @@ public class CommonAjaxServiceBean {
 		return vList.get(0);
 	}
 
-	/**
-	 * calculate standard warranty expiry date and unit ship date logic: try in
-	 * table gs_dw_warranty_details first; then try in PSS if not found in
-	 * previous table
-	 *
-	 * @param sn
-	 * @param expiryDate
-	 * @param unitShipDate
-	 * @return
-	 * @throws SQLException
-	 */
-	/*private boolean getStandardWarrantyDates(String sn, Date expiryDate, Date unitShipDate) throws SQLException {
-		// get last expiry date and unit ship date in GS_DW_WARRANTY_DETAILS
-		String sql = "SELECT   warranty_expired_date, Ship_date,  add_months(trunc(ship_date), warranty_month) std_expiry_date  "
-						+ "    FROM gs_dw_warranty_details  "
-						+ "   WHERE serial_number = :SN  "
-						+ "ORDER BY warranty_expired_date DESC ";
-		Map<String, Object> params = JavaLangUtil.buildMap("SN", sn);
-		List<Map<String, Object>> warInfo = db.getQueryByNamedParam(sql, params);
-		if (CollectionUtils.isEmpty(warInfo)) {
-			// not found in standard warranty table
-			// then try standard warranty in PSS
-			sql = "SELECT s.serial_number, CAST (m.invoice_date AS DATE)  SHIP_DATE, "
-							+ "	add_months(trunc(CAST (m.invoice_date AS DATE)), cover_month) WARRANTY_EXPIRED_DATE"
-							+ "  FROM pss_quotation_main m, pss_quotation_sn s, pss_quotation_detail d,"
-							+ "		 ps_list pl, ps_service_type_map psm  "
-							+ " WHERE m.quotation_sys_id = s.quotation_sys_id  "
-							+ "   AND d.quotation_sys_id = s.quotation_sys_id  "
-							+ "   AND pl.service_pn = d.service_pn  " + "   AND pl.service_pn = psm.service_pn  "
-							+ "   AND psm.service_type = '" + PSServiceType.STANDARD_WARRANTY.toString() + "'  " // 20
-																													// standard
-																													// warranty
-							+ "   AND s.serial_number =:SN ";
-			warInfo = db.getQueryByNamedParam(sql, params);
-
-		}
-		if (CollectionUtils.isEmpty(warInfo))
-			return false;// not found standard warranty
-
-		Date calcExpiryDate = (Date) warInfo.get(0).get("WARRANTY_EXPIRED_DATE");
-		Date calcUnitShipDate = (Date) warInfo.get(0).get("SHIP_DATE");
-		if (calcExpiryDate == null || calcUnitShipDate == null)
-			return false;// no standard expiry date or ship date
-		// deep copy dates
-		expiryDate.setTime(calcExpiryDate.getTime());
-		unitShipDate.setTime(calcUnitShipDate.getTime());
-		return true;
-	}
-	*/
-
-	/**
-	 * calculate premium service warranty expiry date by its unit ship date
-	 *
-	 * @param warInfo
-	 *            : warranty info
-	 * @param expiryDate
-	 *            : current expiry date
-	 * @param unitShipDate
-	 *            : unit ship date
-	 * @return new expiry date
-	 */
-	/*private Date calcSpecialWarrantyExpiry(List<Map<String, Object>> warInfo, Date expiryDate, Date unitShipDate) {
-		Date newExpiryDate = expiryDate;
-		for (Map<String, Object> warMap : warInfo) {
-			// reset expiry date if the new calculated expiry date > current
-			// expiry date
-			Object oCoverMonth = warMap.get("COVER_MONTH");
-			if (null != oCoverMonth) {
-				// calculate by cover month + unitShipDate
-				int nCoverMonth = ((Number) oCoverMonth).intValue();
-				Date calcExpiryDate = DateUtils.addMonths(unitShipDate, nCoverMonth);
-				if (calcExpiryDate.after(newExpiryDate))
-					newExpiryDate = calcExpiryDate;
-			}
-		}
-		return newExpiryDate;
-	}
-	*/
 
 	/*
 	 * get expiry date by SN logic: 1. check in special warranty, if found
@@ -144,54 +55,7 @@ public class CommonAjaxServiceBean {
 		String sql = "select update_warranty.getExpiryDate(:SN,'SYSTEM') expiry_date from dual ";
 		Map<String, Object> params = JavaLangUtil.buildMap("SN", sn);
 		Object oExpiryDate = db.queryColumnOfFirstRecord(sql, params, "EXPIRY_DATE");
-		Date expiryDate = oExpiryDate instanceof Date?(Date)oExpiryDate:null;
-		/*
-		// query it from table Warranty_Special_Info
-		String sql = "SELECT   warranty_end_date  " + "    FROM warranty_special_info  " + "   WHERE sn =:SN "
-						+ "ORDER BY warranty_end_date DESC";
-		Map<String, Object> params = JavaLangUtil.buildMap("SN", sn);
-		List<Map<String, Object>> warInfo = db.getQueryByNamedParam(sql, params);
-		if (CollectionUtils.isNotEmpty(warInfo)) {
-			return (Date) warInfo.get(0).get("WARRANTY_END_DATE");
-		}
-
-		// get last expiry date and unit ship date in GS_DW_WARRANTY_DETAILS or
-		// standard warranty in PSS
-		Date expiryDate = new Date();
-		Date unitShipDate = new Date();
-		if (!getStandardWarrantyDates(sn, expiryDate, unitShipDate))
-			return null;// no standard expiry date or ship date
-
-		// check by PSS (extension)+GS_DW_WARRANTY_DETAILS
-		String battExt = PSServiceType.BATTERY_EXTENSION.toString();
-		String unitExt = PSServiceType.UNIT_EXTENSION.toString();
-		sql = "SELECT s.serial_number, CAST (m.invoice_date AS DATE) invoice_date, pl.cover_month, pl.extended_month "
-						+ "  FROM pss_quotation_main m, pss_quotation_sn s, pss_quotation_detail d,"
-						+ "		 ps_list pl, ps_service_type_map psm  "
-						+ " WHERE m.quotation_sys_id = s.quotation_sys_id  "
-						+ "   AND d.quotation_sys_id = s.quotation_sys_id  " + "   AND pl.service_pn = d.service_pn  "
-						+ "   AND pl.service_pn = psm.service_pn  " + "   AND psm.service_type IN ('" + battExt
-						+ "', '" + unitExt + "')  " // 1 battery extension, 5
-													// unit extension
-						+ "   AND s.serial_number =:SN ";
-		warInfo = db.getQueryByNamedParam(sql, params);
-		if (!CollectionUtils.isEmpty(warInfo)) {
-			return calcSpecialWarrantyExpiry(warInfo, expiryDate, unitShipDate);
-		}
-		// if not found in PSS, then try MOE_WARRANTY_DETAIL_V (extension)
-		// +GS_DW_WARRANTY_DETAILS
-		sql = "SELECT d.serial_number, pl.cover_month, pl.extended_month, pl.description  "
-						+ "  FROM MOE_WARRANTY_DETAIL_V d, ps_list pl, ps_service_type_map psm  "
-						+ " WHERE  pl.service_pn = d.warranty_item  " + "   AND pl.service_pn = psm.service_pn  "
-						+ "   AND psm.service_type IN ('" + battExt + "', '" + unitExt + "')  "
-						+ "   AND d.serial_number =:SN ";
-		warInfo = db.getQueryByNamedParam(sql, params);
-		if (!CollectionUtils.isEmpty(warInfo)) {
-			return calcSpecialWarrantyExpiry(warInfo, expiryDate, unitShipDate);
-
-		}
-		*/
-		return expiryDate;
+        return oExpiryDate instanceof Date?(Date)oExpiryDate:null;
 	}
 
 	/**
@@ -214,13 +78,7 @@ public class CommonAjaxServiceBean {
 		List<Map<String, Object>> vList = db.getQueryByNamedParam(sql, params);
 		if (null == vList)
 			return null;
-//		Date expDate = getExpiryDate(sn);
-//		if (null != expDate) {
-//			// reset warranty expiry date
-//			vList.get(0).put("WARRANTY_EXPIRED_DATE", expDate);
-//			String iow = expDate.after(new Date()) ? "0" : "1";
-//			vList.get(0).put("WARRANTY", iow);
-//		}
+
 		return vList.get(0);
 	}
 
@@ -237,7 +95,7 @@ public class CommonAjaxServiceBean {
 	 * @throws SQLException
 	 */
 	public Hashtable<?, ?>[] getCategory(String buSite, String rmaGroup, String sLang) throws SQLException {
-		Hashtable<?, ?>[] hash = null;
+		Hashtable<?, ?>[] hash;
 
 		HashCategory oHash = new HashCategory(db);
 		if (null == buSite)
