@@ -1,152 +1,26 @@
-<!DOCTYPE html>
-<%@ page contentType="text/html; charset=UTF-8"  %>
-<%@ page import="com.mitac.utils.ConfigSet" %>
-<%@ page import="java.util.*"%>
-<%@ page import="java.sql.SQLException"%>
-<%@ page import="com.mitac.utils.*"%>
-<%@ page import="com.mitac.db.DBBean"%>
-<%@ page import="MSS.Login.LoginBean"%>
+<%@ include file="/Header/TagHeader.jsp"%>
+<%@ page contentType="text/html; charset=UTF-8" %>
+<html>
+	<!--css -->
+	<%@ include file="/Header/StyleJSHeader.jsp"%>
 
-<%
-    response.setHeader("Cache-Control", "no-cache"); //HTTP 1.1
-    response.setHeader("Pragma", "no-cache"); //HTTP 1.0
-    response.setDateHeader("Expires", 0); //prevents caching at the proxy server
+	<%
+	response.setHeader("Cache-Control", "no-cache"); //HTTP 1.1
+	response.setHeader("Pragma", "no-cache"); //HTTP 1.0
+	response.setDateHeader("Expires", 0); //prevents caching at the proxy server
 
 	String lang="en";
-    if (request.getParameter("lang_code") != null)
-    {
-    	lang = request.getParameter("lang_code");
-        session.setAttribute("TAG_LANG", lang);
-    }
-    else
-    {
-    	lang = (String)session.getAttribute("TAG_LANG");
-    	if(null==lang)
-    	{
-    		session.setAttribute("TAG_LANG", "en");
-    	}
-    }
-    
-
-    String pid = request.getParameter("username");
-    String pwd = request.getParameter("password");
-    boolean isGSS2 = false;
-    String szTop = "top.jsp";
-    String szPage = "content.jsp";
-    String moduleUrl = request.getContextPath() ;
-    final String gtkSysId = new ConfigSet().getConfig("depot_sys_id");
-    //final String addressChangeOrgId = new ConfigSet().getConfig("address_change_org_id");
-
-    if (pid != null)
-    {//there is a login account
-        DBBean db = DBBean.createInstance();
-        db.getConnection();
-        LoginBean loginBean=new LoginBean();
-        Map< String,Object> hash=loginBean.checkLogin(db, pid, pwd);
-        
-        if (hash != null)
-        {
-    		
-        	if("GRO".equals(hash.get("ORG_TYPE")) || "TPM".equals(hash.get("ORG_TYPE")) ){
-        		//GRO or TPM are not allowed to login
-        		szPage =  "content.jsp?loginFail=Y";
-        	}
-        	
-        	else{
-
-				Object country = hash.get("COUNTRY_SYS_ID");
-				Object countryGroupName=hash.get("GROUP_NAME");
-				isGSS2 = true;
-				if("CANADA".equals(country)||"USA".equals(country))
-				{
-					//canada/USA customer, goto GUSA WEB Portal
-					//redirect to usrma.getac.com, and don't login
-					String empSysId = (String) hash.get("EMP_SYS_ID");
-					szPage = loginBean.getUSRedirectURL(db, empSysId);
-					//save emp_sys_id
-					session.setAttribute("emp_sys_id", hash.get("EMP_SYS_ID"));
-					//set timezone
-					String timeZone = request.getParameter("strTimeZone");
-					if(null!=timeZone)
-						session.setAttribute("TIME_ZONE", timeZone);
-					db.closeConnection();
-					response.sendRedirect(szPage);
-					return;
-				}
-				else if("EEA".equals(countryGroupName) ){
-					boolean isGDPRAgreed="Y".equals(hash.get("GDPR_AGREED"));
-					//for EEA customers, go to EMEA GSS 2.0 Web Portal
-					szPage = moduleUrl+"/GUSAWeb/web/pages/EMEAMenuInstruction.jsp";
-					if(!isGDPRAgreed)
-						szPage +="?checkGDPR=Y";
-				}
-				else
-					szPage = moduleUrl+"/GUSAWeb/web/pages/RestMenuInstruction.jsp";
-
-	            //login user , set session
-	            String empSysId = (String) hash.get("EMP_SYS_ID");
-	            loginBean.loginUser(db, empSysId, session);
-				if("Y".equals(session.getAttribute("is_KA"))){
-					szPage = moduleUrl+"/m1801SearchSNAction.do?method=init";
-				}
-				if(isGSS2)
-					session.setAttribute("isGSS2", isGSS2);
-				//set timezone
-	            String timeZone = request.getParameter("strTimeZone");
-	            session.setAttribute("TIME_ZONE", timeZone);
-        	}
-        }
-        else
-        	szPage = "content.jsp?loginFail=Y";
-
-        db.closeConnection();
-        if(isGSS2||"Y".equals(session.getAttribute("is_KA")))
-        {
-        	response.sendRedirect(szPage);
-			return;
-        }
-    }
-    else
-    {//first login or like logout
-		session.invalidate();
-    	session = request.getSession(true);
-    	session.setAttribute("TAG_LANG", lang);
-    	//CHECK https or http
-    	String schema=request.getScheme();
-    	String host = request.getServerName().toLowerCase();
-    	if(host.endsWith("tpm.getacuk.com")){
-    		//redirect it to rma.etac.com
-			String requestURL = request.getRequestURL().toString();
-			requestURL=requestURL.replaceAll("(?i)tpm.getacuk.com", "rma.getac.com");
-			if(schema.equalsIgnoreCase("http"))//change http to https
-				requestURL = "https"+requestURL.substring(4);
-			response.sendRedirect( requestURL);
-			return;
-    	}
-    	else if(host.contains("vip")||host.contains("vw") ){
-    		//VW cases
-			//redirect VW login
-			response.sendRedirect( "https://"+host+"/WEB/GUSAWeb/web/vw_pages/VWLogin.jsp");
-			return;
-    	}
-    	if(schema.equalsIgnoreCase("http") && (host.endsWith(".getac.com")|| host.endsWith(".getacuk.com"))){
-    		//redirect to https
-			String requestURL = request.getRequestURL().toString();
-			requestURL = "https"+requestURL.substring(4);
-			requestURL = requestURL .replace(":8080/", "/");
-			String queryString = request.getQueryString();
-			if(null!=queryString)
-				requestURL= requestURL+"?"+queryString;
-			//out.println(requestURL);
-			response.sendRedirect( requestURL);
-			return;
-    	}
-    }
-%>
-
-<html>
+	if (request.getParameter("lang_code") != null){
+		lang = request.getParameter("lang_code");
+		if(null==lang || lang.equals("")){
+			lang="en";
+		}
+		session.setAttribute("TAG_LANG", lang);
+	}
+	%>
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
         <title>Getac Online Service Center</title>
         <meta name="keywords" content="getac mitac rma service customer tech faq online driver software hardware" />
         <meta name="description" content="Getac Online Service Center assists customers with  their service orders, return material authorizations, etc. A registered customer can browse their account and view all invoices and product serial numbers.  Customers can request RMA (Return Merchandize Authorization) numbers online; check shipping or repair status and manage product service history."/>
@@ -178,26 +52,121 @@
                 display: block;
             }
         </style>
+		<script src="/MSS/scripts/detect_timezone.js" type="text/javascript"></script>
+		<script type="text/javascript">
+			function language_change()
+			{
+				document.forms[0].action = "${ctx}/index.jsp";
+				document.forms[0].submit();
+			}
+
+			function newuser()
+			{
+				document.forms[0].action = "${ctx}/M1110action.do?method=init";
+				document.forms[0].target = "_self";
+				document.forms[0].submit();
+			}
+
+			//show or hide label
+			function showLabel(strLabelID) {
+				document.getElementById(strLabelID).style.visibility = 'visible';
+			}
+			function hideLabel(strLabelID) {
+				document.getElementById(strLabelID).style.visibility = 'hidden';
+			}
+
+			//check if this page is launched by another site
+			function updateFormTarget()
+			{
+				var hostName=location.hostname;
+				if(document.referrer.indexOf(hostName)<0 &&document.referrer!="")
+				{
+					//change target of the form
+					document.forms[0].target = "_blank";
+				}
+				//set timezone
+				document.getElementById("strTimeZone").value=calculate_time_zone();
+			}
+		</script>
     </head>
-    <body>
+    <body onload="document.forms[0].username.focus();updateFormTarget();">
+
         <div class="page-shell">
-            <div class="top-area">
-                <iframe
-                    name="top"
-                    class="frame"
-                    scrolling="no"
-                    src="<%=szTop%>"
-                    title="Getac Online Service Center"
-                ></iframe>
-            </div>
+
             <div class="content-area">
-                <iframe
-                    name="content"
-                    class="frame"
-                    src="<%=szPage%>"
-                    title="Getac Content"
-                ></iframe>
+				<!-- add header  -->
+				<!--body container-->
+				<div class="content_center">
+
+					<form  target="_top" action="${ctx}/loginAction" method="POST" >
+						<div><mtag:message key="WEB.top.lang"/>:
+							<select name="lang_code" onchange="language_change()">
+								<option value="en">English</option>
+								<option value="cn">简体中文</option>
+								<option value="tw">正體中文</option>
+								<option value="de">Deutsch</option>
+								<option value="it">Italiano</option>
+								<option value="fr">français</option>
+								<option value="ru">русский</option>
+								<option value="es">Español</option>
+							</select>
+						</div>
+						<div class="login_block" >
+							<h2><mtag:message key="WEB.home.C.WEBRMA"/></h2>
+							<table style="border: 0px">
+								<tr><td>
+									<DIV class="username-input" id="username-field" >
+										<input id="username" type="text" name="username" class="login_input_usid" onblur="if (this.value==''){ showLabel('username-label');}" onfocus="hideLabel('username-label');" />
+										<LABEL id="username-label" for="username"><mtag:message key="WEB.home.C.USERID"/></LABEL>
+									</DIV>
+								</td></tr>
+								<tr><td nowrap>
+									<DIV class="password-input" id="password-field">
+										<input id="password" type="password" name="password" class="login_input_password"  onblur="if (this.value==''){ showLabel('password-label');}" onfocus="hideLabel('password-label');" />
+										<LABEL id="password-label" for="password"><mtag:message key="WEB.home.C.PASSWORD"/></LABEL>
+									</DIV>
+									<input type="submit" class="login_btn" value="<mtag:message key="WEB.home.Login"/>" />
+								</td>
+								</tr>
+								<tr><td>
+
+									<div class="clear mb10"></div>
+									<c:if test="${not empty param.loginFail}" >
+										<div class="warning font16"> <mtag:message key="WEB.home.LoginFailure"/> </div>
+									</c:if>
+									<a href="javascript:newuser()"  class="info"><mtag:message key="WEB.home.newUser"/></a>
+									<span class="info_line">|</span><a href="${ctx}/M1112action.do?method=show" class="info"><mtag:message key="WEB.M1112.Desc1"/></a>
+									<span class="info_line">|</span><a href="javascript:void(0)" onclick="jQuery(document).find('#howtopopup, #shade').fadeIn('slow');" class="info"><mtag:message key="WEB.homt.newIdTip"/></a>
+								</td></tr>
+							</table>
+						</div>
+						<input type="hidden" name="strTimeZone" id="strTimeZone" value="" />
+						<input type="hidden" name="sub" id="sub" value="doLogin" />
+					</form>
+
+				</div>
+				<!--popup-->
+				<div class="popup_shadow" id="shade" style="display:none;"></div>
+
+				<div class="popup" id="howtopopup" style="display:none;">
+					<a href="javascript:void(0)" onclick="javascript:$('#howtopopup, #shade').fadeOut('fast');" class="btn_close">x</a>
+
+					<div class="need_account_text">
+						<mtag:message key="WEB.content.1"/>
+						<mtag:message key="WEB.content.2"/>
+						<mtag:message key="WEB.content.3"/>
+					</div>
+
+
+				</div>
             </div>
         </div>
-    </body>
+		<c:if test="${not empty TAG_LANG}">
+			<script type="text/javascript">
+				if (document.forms[0].lang_code != null)
+					document.forms[0].lang_code.value = "${TAG_LANG}";
+			</script>
+		</c:if>
+
+	</body>
 </html>

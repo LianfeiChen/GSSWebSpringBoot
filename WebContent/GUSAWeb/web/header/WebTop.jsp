@@ -108,9 +108,6 @@
             <li class="col-sm-3">
               <ul>
 	                <li class="dropdown-header"><mtag:message key="WEB.TOP_ORDER" /><!-- Order --></li>
-					<c:if test="${country_group=='EEA' and isEShopCustomer=='Y'}">
-						<li><a href="${ctx}/SpSaleMenu.jsp" target="_blank">e-Store</a></li>
-					</c:if>
 					<c:if test="${country_group!='EEA'}">
 						<li><a href="https://www.getacestore.com" target="_blank">e-Store</a></li>
 					</c:if>

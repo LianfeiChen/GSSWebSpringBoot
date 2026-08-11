@@ -155,23 +155,7 @@ public class LoginBean
 		return isPSSResult;
 	}
 
-	/**
-	 * enable the user if it is disabled
-	 * @param db
-	 * @param empSysId
-	 * @throws SQLException
-	 */
-	public void enableUser(DBBean db, String empSysId) throws SQLException
-	{
-		String sql = "update emp_agent set status='1' where status='0' and emp_sys_id=:EMP_SYS_ID";
-		Map<String, Object> params = JavaLangUtil.buildMap("EMP_SYS_ID",empSysId);
-		db.executeDMLByNamedParam(sql, params);
-		sql = "update employee set status='1' , update_date=current_date where status='0' and emp_sys_id=:EMP_SYS_ID";
-		db.executeDMLByNamedParam(sql, params);
-		sql = "update organization set status='1', update_date=sysdate where status='0' "
-			+ " and org_id in (select com_id from employee where emp_sys_id=:EMP_SYS_ID)";
-		db.executeDMLByNamedParam(sql, params);
-	}
+
 	/**
 	 * used to login WEB from other site
 	 * @param db
@@ -218,9 +202,6 @@ public class LoginBean
         session.setAttribute("is_DOA_UPGRADE_COUNTRY", isDOAUserStr);
         String isAdminUser="0";
         
-        // Modify the logic. There can be multiple administrator users in an organization, so use the employee.is_admin field to mark whether a user is an administrator. 
-		/*if (NullTranslator.avoidNull(list.get(0).get("EMP_SYS_ID")).equals(list.get(0).get("ORG_HEAD_ID")))
-        	isAdminUser = "1";*/
 		if("Y".equalsIgnoreCase(avoidNull(list.get(0).get("IS_ADMIN")))){
         	isAdminUser = "1";
 		}
@@ -294,7 +275,7 @@ public class LoginBean
 	}
 	
 	//check the token from service portal
-    public String  checkToken(String servicePortalToken,DBBean db, HttpSession session) throws SQLException
+    public String  checkToken(String servicePortalToken,DBBean db, HttpSession ignoredSession) throws SQLException
     {
         String emp_sys_id = "";
 
@@ -327,9 +308,6 @@ public class LoginBean
 					String sql = "select emp_sys_id from ep.emp_agent where upper(emp_pid)=upper(:EMP_PID)";
 					Map<String, ?> sqlParams = JavaLangUtil.buildMap("EMP_PID",email);
 					emp_sys_id= avoidNull(db.queryColumnOfFirstRecord(sql, sqlParams , "EMP_SYS_ID"));
-//					if (!emp_sys_id.isEmpty()) {
-//						loginUser(db, emp_sys_id, session);
-//					}
 	        	}
         	}
         }
@@ -362,45 +340,36 @@ public class LoginBean
 
         	if("GRO".equals(hash.get("ORG_TYPE")) || "TPM".equals(hash.get("ORG_TYPE")) ){
         		//GRO or TPM are not allowed to login
-        		nextPage =  "content.jsp?loginFail=Y";
+        		nextPage =  "index.jsp?loginFail=Y";
         	}
         	else{
         	    //final String addressChangeOrgId = new ConfigSet().getConfig("address_change_org_id");
-        	    final String strTopconSysID = new ConfigSet().getConfig("Topcon_Japan_depot_sys_id");
         	    String moduleUrl = "";// request.getContextPath() ;
         	
         		//check video login
 				boolean isRedirect = false;
 
-				if (strTopconSysID.equals(hash.get("COM_ID")))
+				Object country = hash.get("COUNTRY_SYS_ID");
+				Object countryGroupName=hash.get("GROUP_NAME");
+				if("CANADA".equals(country)||"USA".equals(country))
 				{
-					//TopCon Login
-					nextPage = moduleUrl+"/m3353Action.do?sub=init";
+					//canada/USA customer, goto GUSA WEB Portal
+					//redirect to usrma.getac.com, and don't login
+					nextPage = this.getUSRedirectURL(db, emp_sys_id);
+				//save emp_sys_id
+					session.setAttribute("emp_sys_id", emp_sys_id);
+					isRedirect = true;
+				}
+				else if("EEA".equals(countryGroupName) ){
+					boolean isGDPRAgreed="Y".equals(hash.get("GDPR_AGREED"));
+					//for EEA customers, go to EMEA GSS 2.0 Web Portal
+					nextPage = moduleUrl+"/GUSAWeb/web/pages/EMEAMenuInstruction.jsp";
+					if(!isGDPRAgreed)
+						nextPage +="?checkGDPR=Y";
 				}
 				else
-				{
-					Object country = hash.get("COUNTRY_SYS_ID");
-					Object countryGroupName=hash.get("GROUP_NAME");
-					if("CANADA".equals(country)||"USA".equals(country))
-					{
-						//canada/USA customer, goto GUSA WEB Portal
-						//redirect to usrma.getac.com, and don't login
-						nextPage = this.getUSRedirectURL(db, emp_sys_id);
-					//save emp_sys_id
-						session.setAttribute("emp_sys_id", emp_sys_id);
-						isRedirect = true;
-					}
-					else if("EEA".equals(countryGroupName) ){
-						boolean isGDPRAgreed="Y".equals(hash.get("GDPR_AGREED"));
-						//for EEA customers, go to EMEA GSS 2.0 Web Portal
-						nextPage = moduleUrl+"/GUSAWeb/web/pages/EMEAMenuInstruction.jsp";
-						if(!isGDPRAgreed)
-							nextPage +="?checkGDPR=Y";
-					}
-					else
-						nextPage = moduleUrl+"/GUSAWeb/web/pages/RestMenuInstruction.jsp";
-					session.setAttribute("isGSS2", true);
-				}
+					nextPage = moduleUrl+"/GUSAWeb/web/pages/RestMenuInstruction.jsp";
+				session.setAttribute("isGSS2", true);
 	            //login user , set session
 				if(!isRedirect && needLogin) this.loginUser(db, emp_sys_id, session);
 
@@ -414,7 +383,7 @@ public class LoginBean
         	}
         }
         else
-        	nextPage = "content.jsp?loginFail=Y";
+        	nextPage = "index.jsp?loginFail=Y";
         return nextPage;
     }
 
@@ -433,7 +402,7 @@ public class LoginBean
 
 	// return a pair of string (left = salt, right=cipher)
 	public Pair<String, String> cipherPassword(String pwd) {
-		String salt =  RandomStringUtils.random(16, true, true);
+		String salt =  RandomStringUtils.secure().next(16, true, true);
 		AESEncryptionUtil util = new AESEncryptionUtil(salt);
 		String cipher = util.encrypt(pwd);
 		return new Pair<>(salt,cipher);
@@ -441,7 +410,7 @@ public class LoginBean
 
 	public boolean changePassword(DBBean db, String pwd, String empSysId) throws SQLException {
 		if(StringUtils.isNotEmpty(pwd)) {
-			String salt =  RandomStringUtils.random(16, true, true);
+			String salt =  RandomStringUtils.secure().next(16, true, true);
 			AESEncryptionUtil util = new AESEncryptionUtil(salt);
 			String cipher = util.encrypt(pwd);
 //			System.out.println("update "+empSysId);

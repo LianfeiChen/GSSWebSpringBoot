@@ -1,6 +1,5 @@
 package com.getac.gss.web;
 
-import MSS.Login.LoginAction;
 import MSS.Login.LoginBean;
 import com.mitac.db.DBBean;
 import com.mitac.struts.MSSAction;
@@ -93,13 +92,16 @@ public class LoginActionController {
                 } else {
                     nextPage = "/index.jsp";
                 }
+            } else if("doLogin".equals(sub)) {
+                processLogin(db, username, password, session, request,response);
+                nextPage = null;
             }
             else if(sub.isEmpty()){
                 String empSysId = (String) session.getAttribute("emp_sys_id");
                 if(null!=empSysId) {
                     nextPage = loginBean.calcNextPage(dbBeanSupplier.get(), empSysId, session, request, false);
                 }
-                else nextPage = "login.jsp";
+                else nextPage = "/index.jsp";
             }
 
             db.commit();
@@ -132,6 +134,82 @@ public class LoginActionController {
             RequestDispatcher rd = request.getRequestDispatcher(nextPage);
             rd.forward(request, response);
         }
+    }
+
+    private void processLogin(DBBean db, String username, String password,
+        HttpSession session, HttpServletRequest request, HttpServletResponse response
+    ) throws SQLException, IOException {
+        Map< String,Object> hash=loginBean.checkLogin(db, username, password);
+        String szPage;
+        String moduleUrl = request.getContextPath() ;
+        String lang;
+        if (request.getParameter("lang_code") != null)
+        {
+            lang = request.getParameter("lang_code");
+            session.setAttribute("TAG_LANG", lang);
+        }
+        else
+        {
+            lang = (String)session.getAttribute("TAG_LANG");
+            if(null==lang)
+            {
+                session.setAttribute("TAG_LANG", "en");
+            }
+        }
+        if (hash != null)
+        {
+
+            if("GRO".equals(hash.get("ORG_TYPE")) || "TPM".equals(hash.get("ORG_TYPE")) ){
+                //GRO or TPM are not allowed to login
+                szPage =  "index.jsp?loginFail=Y";
+            }
+
+            else{
+
+                Object country = hash.get("COUNTRY_SYS_ID");
+                Object countryGroupName=hash.get("GROUP_NAME");
+                if("CANADA".equals(country)||"USA".equals(country))
+                {
+                    //canada/USA customer, goto GUSA WEB Portal
+                    //redirect to usrma.getac.com, and don't login
+                    String empSysId = (String) hash.get("EMP_SYS_ID");
+                    szPage = loginBean.getUSRedirectURL(db, empSysId);
+                    //save emp_sys_id
+                    session.setAttribute("emp_sys_id", hash.get("EMP_SYS_ID"));
+                    //set timezone
+                    String timeZone = request.getParameter("strTimeZone");
+                    if(null!=timeZone)
+                        session.setAttribute("TIME_ZONE", timeZone);
+                    db.closeConnection();
+                    response.sendRedirect(szPage);
+                    return;
+                }
+                else if("EEA".equals(countryGroupName) ){
+                    boolean isGDPRAgreed="Y".equals(hash.get("GDPR_AGREED"));
+                    //for EEA customers, go to EMEA GSS 2.0 Web Portal
+                    szPage = moduleUrl+"/GUSAWeb/web/pages/EMEAMenuInstruction.jsp";
+                    if(!isGDPRAgreed)
+                        szPage +="?checkGDPR=Y";
+                }
+                else
+                    szPage = moduleUrl+"/GUSAWeb/web/pages/RestMenuInstruction.jsp";
+
+                //login user , set session
+                String empSysId = (String) hash.get("EMP_SYS_ID");
+                loginBean.loginUser(db, empSysId, session);
+                if("Y".equals(session.getAttribute("is_KA"))){
+                    szPage = moduleUrl+"/m1801SearchSNAction.do?method=init";
+                }
+                session.setAttribute("isGSS2", true);
+                //set timezone
+                String timeZone = request.getParameter("strTimeZone");
+                session.setAttribute("TIME_ZONE", timeZone);
+            }
+        }
+        else
+            szPage = "index.jsp?loginFail=Y";
+
+        response.sendRedirect(szPage);
     }
 
 

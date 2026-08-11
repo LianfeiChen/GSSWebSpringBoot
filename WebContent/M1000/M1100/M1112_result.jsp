@@ -27,6 +27,6 @@
 		<p align=center>
 			<font color='red'>Unable to find the email address!</font></p>
 	</c:if>
-	<div style="text-align:center"><input type="button" class="buttonleg" value="Return" onclick="location.href='${ctx}/content.jsp'"/></div>
+	<div style="text-align:center"><input type="button" class="buttonleg" value="Return" onclick="location.href='${ctx}/index.jsp'"/></div>
 </body>
 </html>

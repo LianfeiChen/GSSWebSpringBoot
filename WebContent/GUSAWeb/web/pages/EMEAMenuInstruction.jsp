@@ -135,12 +135,6 @@ div#popupGDPR {
 							<div class="panel-heading"><mtag:message key="WEB.EMEAMENUINSTRUCTION.GETAC_NEW_SERVICE_CENTER"/><!-- Getac NEW SERVICE CENTER that makes customers happy -->.</div>
 							<div class="panel-wrapper p-b-10 collapse in">
 								<div id="owl-demo1" class="owl-carousel owl-theme">
-									<c:if test="${isEShopCustomer=='Y'}">
-									<div class="item">
-										<a href="${ctx}/SpSaleMenu.jsp" target="_blank"><img
-											src="${ctx}/GUSAWeb/plugins/images/big/ServiceSite-Small-Images-eStore.jpg " alt="Getac e-Store"></a>
-									</div>
-									</c:if>
 									<div class="item">
 										<a href="https://support.getac.com/Portal/Page/782" target="_blank"><img
 											src="${ctx}/GUSAWeb/plugins/images/big/ServiceSite-Small-Images-Driver-download.jpg" alt="Getac Rugged Solutions"></a>

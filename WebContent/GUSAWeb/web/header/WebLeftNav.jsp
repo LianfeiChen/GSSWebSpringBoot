@@ -180,10 +180,6 @@
           </c:if>
 
         <li>
-        	<c:if test="${country_group=='EEA' and isEShopCustomer=='Y'}">
-        		<c:set var="eStoreUrl" value="${ctx}/SpSaleMenu.jsp"/>
-        		<a href="${eStoreUrl}" target="_blank" class="waves-effect"><i data-icon="o" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu">e-Store</span></a>
-        	</c:if>
         	<c:if test="${org_country=='USA'  }">
         		<c:set var="eStoreUrl" value="https://www.getacestore.com"/>
         		<a href="${eStoreUrl}" target="_blank" class="waves-effect"><i data-icon="o" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu">e-Store</span></a>

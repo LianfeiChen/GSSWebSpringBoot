@@ -1,13 +1,7 @@
 ﻿
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
-<c:if test="${isVideo=='true'}">
-<%@ include file="/Video/header/WebHead.jsp"%>
-</c:if>
-
-<c:if test="${is_KA!='Y' and isVideo!='true'}">
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
-</c:if>
 
 <body class="fix-sidebar">
 	<%@ include file="/Header/JQueryValidationHeader.jsp"%>
@@ -39,14 +33,8 @@
 	</div>
 	<div id="wrapper">
 
-<c:if test="${isVideo=='true'}">
-		<%@ include file="/Video/header/WebTop.jsp"%>
-		<%@ include file="/Video/header/WebLeftNav.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y' and isVideo!='true'}">
 		<%@ include file="/GUSAWeb/web/header/WebTop.jsp"%>
 		<%@ include file="/GUSAWeb/web/header/WebLeftNav.jsp"%>
-</c:if>
 		<!-- page content -->
 		<div id="page-wrapper">
 			<div class="container-fluid">
