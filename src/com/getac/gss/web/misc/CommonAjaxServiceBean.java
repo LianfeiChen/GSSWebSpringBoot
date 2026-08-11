@@ -1,4 +1,4 @@
-package com.mitac.struts;
+package com.getac.gss.web.misc;
 
 import java.sql.SQLException;
 import java.util.Date;
@@ -32,7 +32,7 @@ public class CommonAjaxServiceBean {
 
 	/**
 	 * get address info by address id
-	 * 
+	 *
 	 * @param addressId
 	 *            : address id
 	 * @return address info if found, else null
@@ -42,7 +42,7 @@ public class CommonAjaxServiceBean {
 		String sql = "SELECT oa.org_id,oa.COMPANY_NAME org_eng_name, oa.addrl1, oa.addrl2,oa.DISTRICT,  oa.city, "
 			+ "       NVL (oa.STATE, oa.PROVINCE) state,oa.PROVINCE, oa.COUNTY, oa.POSTCODE, oa.country,   "
 			+ "       oa.CONTACT_FIRNAME,oa.CONTACT_SURNAME, oa.CELL_PHONE, oa.TELEPHONE, oa.E_MAIL, oa.FAX "
-			+ "  FROM org_address oa  " 
+			+ "  FROM org_address oa  "
 			+ " WHERE oa.ADDR_SYS_ID = :ADDRESS_ID  ";
 		Map<String, Object> params = JavaLangUtil.buildMap("ADDRESS_ID", addressId);
 		List<Map<String, Object>> vList = db.getQueryByNamedParam(sql, params);
@@ -55,7 +55,7 @@ public class CommonAjaxServiceBean {
 	 * calculate standard warranty expiry date and unit ship date logic: try in
 	 * table gs_dw_warranty_details first; then try in PSS if not found in
 	 * previous table
-	 * 
+	 *
 	 * @param sn
 	 * @param expiryDate
 	 * @param unitShipDate
@@ -103,7 +103,7 @@ public class CommonAjaxServiceBean {
 
 	/**
 	 * calculate premium service warranty expiry date by its unit ship date
-	 * 
+	 *
 	 * @param warInfo
 	 *            : warranty info
 	 * @param expiryDate
@@ -196,7 +196,7 @@ public class CommonAjaxServiceBean {
 
 	/**
 	 * get Unit warranty, model, pn etc by sn
-	 * 
+	 *
 	 * @param sn
 	 *            : unit sn
 	 * @return : unit info
@@ -226,7 +226,7 @@ public class CommonAjaxServiceBean {
 
 	/**
 	 * get category list by rma Group with specified language
-	 * 
+	 *
 	 * @param buSite
 	 *            : rugged or commercial laptops
 	 * @param rmaGroup
@@ -275,7 +275,7 @@ public class CommonAjaxServiceBean {
 
 	/**
 	 * check user if it exists
-	 * 
+	 *
 	 * @param username
 	 * @return empty string if this username not used, else return the
 	 *         emp_sys_id or org_id that has this username
@@ -299,3 +299,4 @@ public class CommonAjaxServiceBean {
 	}
 
 }
+

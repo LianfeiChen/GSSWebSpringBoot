@@ -1,8 +1,6 @@
 <%@ include file="/Header/TagHeader.jsp"%>
 <%@ page contentType="text/html; charset=UTF-8" %>
 <html>
-	<!--css -->
-	<%@ include file="/Header/StyleJSHeader.jsp"%>
 
 	<%
 	response.setHeader("Cache-Control", "no-cache"); //HTTP 1.1
@@ -24,7 +22,7 @@
         <title>Getac Online Service Center</title>
         <meta name="keywords" content="getac mitac rma service customer tech faq online driver software hardware" />
         <meta name="description" content="Getac Online Service Center assists customers with  their service orders, return material authorizations, etc. A registered customer can browse their account and view all invoices and product serial numbers.  Customers can request RMA (Return Merchandize Authorization) numbers online; check shipping or repair status and manage product service history."/>
-        <style type="text/css">
+        <style>
             html, body {
                 width: 100%;
                 height: 100%;
@@ -37,23 +35,18 @@
                 display: flex;
                 flex-direction: column;
             }
-            .top-area {
-                height: 80px;
-                flex: 0 0 80px;
-            }
+
             .content-area {
                 flex: 1 1 auto;
                 min-height: 0;
             }
-            .frame {
-                width: 100%;
-                height: 100%;
-                border: 0;
-                display: block;
-            }
         </style>
+		<!--css -->
+		<%@ include file="/Header/StyleJSHeader.jsp"%>
 		<script src="/MSS/scripts/detect_timezone.js" type="text/javascript"></script>
 		<script type="text/javascript">
+			if("undefined"==typeof(jQuery))
+				document.write('<script src="${ctx}/scripts/jquery.js"><\/script><script src="${ctx}/scripts/jquery-migrate.js"><\/script>');
 			function language_change()
 			{
 				document.forms[0].action = "${ctx}/index.jsp";
@@ -99,17 +92,20 @@
 				<div class="content_center">
 
 					<form  target="_top" action="${ctx}/loginAction" method="POST" >
-						<div><mtag:message key="WEB.top.lang"/>:
-							<select name="lang_code" onchange="language_change()">
-								<option value="en">English</option>
-								<option value="cn">简体中文</option>
-								<option value="tw">正體中文</option>
-								<option value="de">Deutsch</option>
-								<option value="it">Italiano</option>
-								<option value="fr">français</option>
-								<option value="ru">русский</option>
-								<option value="es">Español</option>
-							</select>
+						<div>
+							<label>
+								<mtag:message key="WEB.top.lang"/>:
+								<select name="lang_code" onchange="language_change()">
+									<option value="en">English</option>
+									<option value="cn">简体中文</option>
+									<option value="tw">正體中文</option>
+									<option value="de">Deutsch</option>
+									<option value="it">Italiano</option>
+									<option value="fr">français</option>
+									<option value="ru">русский</option>
+									<option value="es">Español</option>
+								</select>
+							</label>
 						</div>
 						<div class="login_block" >
 							<h2><mtag:message key="WEB.home.C.WEBRMA"/></h2>
@@ -125,7 +121,7 @@
 										<input id="password" type="password" name="password" class="login_input_password"  onblur="if (this.value==''){ showLabel('password-label');}" onfocus="hideLabel('password-label');" />
 										<LABEL id="password-label" for="password"><mtag:message key="WEB.home.C.PASSWORD"/></LABEL>
 									</DIV>
-									<input type="submit" class="login_btn" value="<mtag:message key="WEB.home.Login"/>" />
+									<button type="submit" class="login_btn"><mtag:message key="WEB.home.Login"/></button>
 								</td>
 								</tr>
 								<tr><td>
@@ -149,7 +145,7 @@
 				<div class="popup_shadow" id="shade" style="display:none;"></div>
 
 				<div class="popup" id="howtopopup" style="display:none;">
-					<a href="javascript:void(0)" onclick="javascript:$('#howtopopup, #shade').fadeOut('fast');" class="btn_close">x</a>
+					<a href="javascript:void(0)" onclick="$('#howtopopup, #shade').fadeOut('fast');" class="btn_close">x</a>
 
 					<div class="need_account_text">
 						<mtag:message key="WEB.content.1"/>

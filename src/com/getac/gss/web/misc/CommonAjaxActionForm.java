@@ -1,4 +1,4 @@
-package com.mitac.struts;
+package com.getac.gss.web.misc;
 
 import org.apache.struts.action.ActionForm;
 
@@ -10,15 +10,15 @@ public class CommonAjaxActionForm extends ActionForm
 	private String addressId;
 	private String method;
 	private String sn;
-	
+
 	//used to get category list
 	private String buSite;
 	private String rmaGroup;
 	private String lang;
-	
+
 	//used to get model list
 	private String categoryId;
-	
+
 	//verify user name
 	private String username;
 
@@ -102,3 +102,4 @@ public class CommonAjaxActionForm extends ActionForm
 		this.username = username;
 	}
 }
+

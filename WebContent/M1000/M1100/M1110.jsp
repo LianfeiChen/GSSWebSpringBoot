@@ -1,6 +1,7 @@
 <%@ include file="/Header/TagHeader.jsp"%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<!-- 
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
+<!--
 	/**
 	 * @author Abbie.Ai
 	 * @version 1.0
@@ -13,7 +14,7 @@
 	 * @jave Files Index:src/MSS/M1000/M1100/ & src/MSS/Query/M1110 3 files total
 	 */
  -->
-<html:html>
+<html>
 <head>
 <title>M1100 Add Company</title>
 
@@ -160,7 +161,7 @@
 				method : "checkUsername",
 				username: username
 			};		
-		callJQueryAjax("commonAjaxAction.do", param, setUserInfo, "Fail to verify username!" );
+		callJQueryAjax("commonAjaxAction", param, setUserInfo, "Fail to verify username!" );
 	}
 	function setUserInfo(vResult) {
 		if(!vResult.success)
@@ -234,7 +235,7 @@
 		<div class="content_center">
 			<div class="content_info">
 
-				<html:form styleId="m1100ActionForm" action="/M1110action" method="POST" >
+				<form:form id="m1100ActionForm" action="${ctx}/M1110action" method="POST" modelAttribute="M1110ActionForm">
 					<table     class="normal fourcells">
 							<tr>
 							<td colspan="4"   class="subheading"><mtag:message key="WEB.Profile" />:</td>
@@ -242,8 +243,8 @@
 							<tr >
 								<td class="label2 requiredLabel" ><mtag:message key="WEB.CustomerName" />:</td>
 								<td class="field2" >
-									<html:text property="customer_name" styleClass="fieldinput2 validate[required,maxSize[100]]" maxlength="100" tabindex="1"  styleId="customer_name" /> 
-									<input type="hidden" name="customer_referno" id="customer_referno" > 
+									<form:input path="customer_name" cssClass="fieldinput2 validate[required,maxSize[100]]" maxlength="100" tabindex="1" id="customer_name" />
+									<input type="hidden" name="customer_referno" id="customer_referno" >
 									<input type="hidden" name="customer_type" id="customer_type" value="4" />    
 									<input type="hidden" name="other_desc" id="other_desc" value=""> 
 									<input type="hidden" name="avai" id="avai" value="<%=avai%>"></td>
@@ -256,9 +257,9 @@
 								<c:if test="${not fn:contains(host,'vw') and not fn:contains(host,'vip')}" >
 								<td class="label2" ><mtag:message key="WEB.Currency" />:</td>
 								<td class="field2" >
-									<html:select property="currency" tabindex="1" styleClass="fieldinput2" >
-										<html:optionsCollection property="currencyList" />
-									</html:select>
+									<form:select path="currency" tabindex="1" cssClass="fieldinput2">
+										<form:options items="${M1110ActionForm.currencyList}" itemValue="value" itemLabel="label" />
+									</form:select>
 								 </td>
 								</c:if>
 								 
@@ -279,90 +280,90 @@
 						</tr>
 						<tr >
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.Company" /> <mtag:message key="WEB.Name" />:</td>
-							<td class="field2"  nowrap><html:text property="shiptoCompanyName" styleClass="fieldinput2 validate[required,maxSize[100]]" tabindex="2"   maxlength="100" styleId="shiptoCompanyName" /></td>
+							<td class="field2"  nowrap><form:input path="shiptoCompanyName" cssClass="fieldinput2 validate[required,maxSize[100]]" tabindex="2" maxlength="100" id="shiptoCompanyName" /></td>
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.Company" /> <mtag:message key="WEB.Name" />:</td>
-							<td class="field2"  nowrap><html:text property="billtoCompanyName" styleClass="fieldinput2 validate[required,maxSize[100]]" tabindex="22"  maxlength="100"  styleId="billtoCompanyName" /></td>
+							<td class="field2"  nowrap><form:input path="billtoCompanyName" cssClass="fieldinput2 validate[required,maxSize[100]]" tabindex="22" maxlength="100" id="billtoCompanyName" /></td>
 						</tr>
 						<tr >
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.ContactPerson" />:</td>
-							<td class="field2"  nowrap><html:text property="shiptoFirstname" styleClass="fieldinput2 validate[required,maxSize[50]]" tabindex="3"  maxlength="50"  styleId="shiptoFirstname" /></td>
+							<td class="field2"  nowrap><form:input path="shiptoFirstname" cssClass="fieldinput2 validate[required,maxSize[50]]" tabindex="3" maxlength="50" id="shiptoFirstname" /></td>
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.ContactPerson" />:</td>
-							<td class="field2"  nowrap><html:text property="billtoFirstname" styleClass="fieldinput2 validate[required,maxSize[50]]" tabindex="23"   maxlength="50"  styleId="billtoFirstname" /></td>
+							<td class="field2"  nowrap><form:input path="billtoFirstname" cssClass="fieldinput2 validate[required,maxSize[50]]" tabindex="23" maxlength="50" id="billtoFirstname" /></td>
 						</tr>
 						<tr >
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.Phone" />:</td>
-							<td class="field2"  nowrap><html:text property="shiptophone" styleClass="fieldinput2 validate[required,maxSize[50]]" tabindex="4"  maxlength="50"  styleId="shiptophone" /></td>
+							<td class="field2"  nowrap><form:input path="shiptophone" cssClass="fieldinput2 validate[required,maxSize[50]]" tabindex="4" maxlength="50" id="shiptophone" /></td>
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.Phone" />:</td>
-							<td class="field2"  nowrap><html:text property="billtophone" styleClass="fieldinput2 validate[required,maxSize[50]]" tabindex="24"  maxlength="50"  styleId="billtophone" /></td>
+							<td class="field2"  nowrap><form:input path="billtophone" cssClass="fieldinput2 validate[required,maxSize[50]]" tabindex="24" maxlength="50" id="billtophone" /></td>
 						</tr>
 						<tr >
 							<td class="label2 requiredLabel"  ><mtag:message key="WEB.Mobile" />:</td>
-							<td class="field2"  nowrap><html:text property="shiptoMobile" styleClass="fieldinput2 validate[required,maxSize[50]]" tabindex="6"  maxlength="50"  styleId="shiptoMobile" /></td>
+							<td class="field2"  nowrap><form:input path="shiptoMobile" cssClass="fieldinput2 validate[required,maxSize[50]]" tabindex="6" maxlength="50" id="shiptoMobile" /></td>
 							<td class="label2 requiredLabel"  ><mtag:message key="WEB.Mobile" />:</td>
-							<td class="field2"  nowrap><html:text property="billtoMobile" styleClass="fieldinput2 validate[required,maxSize[50]]" tabindex="26"  maxlength="50"  styleId="billtoMobile" /></td>
+							<td class="field2"  nowrap><form:input path="billtoMobile" cssClass="fieldinput2 validate[required,maxSize[50]]" tabindex="26" maxlength="50" id="billtoMobile" /></td>
 						</tr>
 						<tr >
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.EMail" />:</td>
-							<td class="field2"  nowrap><html:text property="shiptoEmail" styleClass="fieldinput2 validate[required,custom[email],maxSize[50]]" tabindex="7"  maxlength="50"  styleId="shiptoEmail" /></td>
+							<td class="field2"  nowrap><form:input path="shiptoEmail" cssClass="fieldinput2 validate[required,custom[email],maxSize[50]]" tabindex="7" maxlength="50" id="shiptoEmail" /></td>
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.EMail" />:</td>
-							<td class="field2"  nowrap><html:text property="billtoEmail" styleClass="fieldinput2 validate[required,custom[email],maxSize[50]]" tabindex="27"  maxlength="50"  styleId="billtoEmail" /></td>
+							<td class="field2"  nowrap><form:input path="billtoEmail" cssClass="fieldinput2 validate[required,custom[email],maxSize[50]]" tabindex="27" maxlength="50" id="billtoEmail" /></td>
 						</tr>
 						<tr >
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.Country" />:</td>
 							<td class="field2"  nowrap>
-							<html:select property="shiptocountry" styleId="shiptocountry"  tabindex="8" styleClass="fieldinput2  validate[required]" 
+							<form:select path="shiptocountry" id="shiptocountry" tabindex="8" cssClass="fieldinput2  validate[required]"
 								onchange="switchStateProvince($('#shiptocountry').val(),'shiptoState','txtShiptoProvince');  checkTPM(this.value); updateStateList(this.value, 'shiptoState');">
-									<html:optionsCollection property="countryList" />
-							</html:select> 
+									<form:options items="${M1110ActionForm.countryList}" itemValue="value" itemLabel="label" />
+							</form:select>
 							</td>
 							 
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.Country" />:</td>
 							<td class="field2"  nowrap>
-								<html:select property="billtocountry" styleId="billtocountry"   tabindex="28" styleClass="fieldinput2  validate[required]"
+								<form:select path="billtocountry" id="billtocountry" tabindex="28" cssClass="fieldinput2  validate[required]"
 									onchange="switchStateProvince($('#billtocountry').val(),'billtoState','txtBilltoProvince');updateStateList(this.value, 'billtoState');">
-									<html:optionsCollection property="countryList" />
-								</html:select>
+									<form:options items="${M1110ActionForm.countryList}" itemValue="value" itemLabel="label" />
+								</form:select>
 							</td>
 						</tr>
 
 						
 						<tr >
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.AddressLine1" />:</td>
-							<td class="field2"  nowrap><html:text property="shiptoaddr" styleClass="fieldinput2 validate[required,minSize[5],maxSize[240]]" tabindex="9"  maxlength="240"  styleId="shiptoaddr" /></td>
+							<td class="field2"  nowrap><form:input path="shiptoaddr" cssClass="fieldinput2 validate[required,minSize[5],maxSize[240]]" tabindex="9" maxlength="240" id="shiptoaddr" /></td>
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.AddressLine1" />:</td>
-							<td class="field2"  nowrap><html:text property="billtoaddr" styleClass="fieldinput2 validate[required,minSize[5],maxSize[240]]" tabindex="29"  maxlength="240"  styleId="billtoaddr" /></td>
+							<td class="field2"  nowrap><form:input path="billtoaddr" cssClass="fieldinput2 validate[required,minSize[5],maxSize[240]]" tabindex="29" maxlength="240" id="billtoaddr" /></td>
 						</tr>
 						<tr >
 							<td class="label2"  nowrap><mtag:message key="WEB.AddressLine2" />:</td>
-							<td class="field2"  nowrap><html:text property="shiptoaddr2" styleClass="fieldinput2 validate[maxSize[150]]" tabindex="10"  maxlength="150"  styleId="shiptoaddr2" /></td>
+							<td class="field2"  nowrap><form:input path="shiptoaddr2" cssClass="fieldinput2 validate[maxSize[150]]" tabindex="10" maxlength="150" id="shiptoaddr2" /></td>
 							<td class="label2"  nowrap><mtag:message key="WEB.AddressLine2" />:</td>
-							<td class="field2"  nowrap><html:text property="billtoaddr2" styleClass="fieldinput2 validate[maxSize[150]]" tabindex="30"  maxlength="150"  styleId="billtoaddr2" /></td>
+							<td class="field2"  nowrap><form:input path="billtoaddr2" cssClass="fieldinput2 validate[maxSize[150]]" tabindex="30" maxlength="150" id="billtoaddr2" /></td>
 						</tr>
 						<tr >
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.City" />:</td>
-							<td class="field2"  nowrap><html:text property="shiptocity" styleClass="fieldinput2 validate[required,maxSize[100]]" tabindex="11"  maxlength="100"  styleId="shiptocity" /></td>
+							<td class="field2"  nowrap><form:input path="shiptocity" cssClass="fieldinput2 validate[required,maxSize[100]]" tabindex="11" maxlength="100" id="shiptocity" /></td>
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.City" />:</td>
-							<td class="field2"  nowrap><html:text property="billtocity" styleClass="fieldinput2 validate[required,maxSize[100]]" tabindex="31"  maxlength="100"  styleId="billtocity" /></td>
+							<td class="field2"  nowrap><form:input path="billtocity" cssClass="fieldinput2 validate[required,maxSize[100]]" tabindex="31" maxlength="100" id="billtocity" /></td>
 						</tr>
 						<tr >
 							<td class="label2"  nowrap><mtag:message key="WEB.StateProvince" />:</td>
-							<td class="field2"  nowrap><html:text property="txtShiptoProvince" styleId="txtShiptoProvince" tabindex="13"  maxlength="20"  styleClass="fieldinput2 validate[maxSize[20]]" style="display:none" />
-								<html:select property="shiptoState" styleId="shiptoState"  tabindex="13" styleClass="fieldinput2" >
-									<html:optionsCollection property="stateList" />
-								</html:select>  
+							<td class="field2"  nowrap><form:input path="txtShiptoProvince" id="txtShiptoProvince" tabindex="13" maxlength="20" cssClass="fieldinput2 validate[maxSize[20]]" style="display:none" />
+								<form:select path="shiptoState" id="shiptoState" tabindex="13" cssClass="fieldinput2" >
+									<form:options items="${M1110ActionForm.stateList}" itemValue="value" itemLabel="label" />
+								</form:select>
 							</td>
 							<td class="label2"  nowrap><mtag:message key="WEB.StateProvince" />:</td>
-							<td class="field2"  nowrap><html:text property="txtBilltoProvince" styleId="txtBilltoProvince" tabindex="33"  maxlength="20"   styleClass="fieldinput2 validate[maxSize[20]]" style="display:none" /> 
-								<html:select property="billtoState" styleId="billtoState"  tabindex="33" styleClass="fieldinput2" >
-									<html:optionsCollection property="stateList" />
-								</html:select>  
+							<td class="field2"  nowrap><form:input path="txtBilltoProvince" id="txtBilltoProvince" tabindex="33" maxlength="20" cssClass="fieldinput2 validate[maxSize[20]]" style="display:none" />
+								<form:select path="billtoState" id="billtoState" tabindex="33" cssClass="fieldinput2" >
+									<form:options items="${M1110ActionForm.stateList}" itemValue="value" itemLabel="label" />
+								</form:select>
 							</td>
 						</tr>
 						<tr >
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.Postcode" />:</td>
-							<td class="field2"  nowrap><html:text property="shiptozip" styleClass="fieldinput2 validate[required,maxSize[20]]" tabindex="14"  maxlength="20"    styleId="shiptozip" /></td>
+							<td class="field2"  nowrap><form:input path="shiptozip" cssClass="fieldinput2 validate[required,maxSize[20]]" tabindex="14" maxlength="20" id="shiptozip" /></td>
 							<td class="label2 requiredLabel"  nowrap><mtag:message key="WEB.Postcode" />:</td>
-							<td class="field2"  nowrap><html:text property="billtozip" styleClass="fieldinput2 validate[required,maxSize[20]]" tabindex="34" maxlength="20"    styleId="billtozip" /></td>
+							<td class="field2"  nowrap><form:input path="billtozip" cssClass="fieldinput2 validate[required,maxSize[20]]" tabindex="34" maxlength="20" id="billtozip" /></td>
 						</tr>
 						
 						<tr  id="tpmTR" style="display:none">
@@ -379,18 +380,18 @@
 						<tr >
 							<td class="label2" ><mtag:message key="WEB.USERID" />:</td>
 							<td class="field2"   colspan="3" >
-							<html:text property="username" styleClass="fieldinput2 AUTO_UPPERCASE validate[required,minSize[8],maxSize[100],custom[email]]" tabindex="41"  styleId="username"  
+							<form:input path="username" cssClass="fieldinput2 AUTO_UPPERCASE validate[required,minSize[8],maxSize[100],custom[email]]" tabindex="41" id="username"
 									maxlength="100"    onchange="checkUsername(this.value)" /></td>
 						</tr>
 						<tr >
 							<td class="label2"  nowrap><mtag:message key="WEB.Password" />:</td>
 							<td class="field2"   colspan="3" nowrap>
-							<html:password property="password" styleId="password" styleClass="fieldinput2 validate[required,minSize[8],maxSize[20]]" maxlength="20" tabindex="42" />   </td>
+							<form:password path="password" id="password" cssClass="fieldinput2 validate[required,minSize[8],maxSize[20]]" maxlength="20" tabindex="42" />   </td>
 						</tr>
 						<tr >
 							<td class="label2"  nowrap><mtag:message key="WEB.RepeatPassword" />:</td>
 							<td class="field2"   colspan="3" nowrap>
-							<html:password property="cfmpwd" styleId="cfmpwd" styleClass="fieldinput2 validate[required,equals[password]]" maxlength="20" tabindex="43" />    </td>
+							<form:password path="cfmpwd" id="cfmpwd" cssClass="fieldinput2 validate[required,equals[password]]" maxlength="20" tabindex="43" />    </td>
 						</tr>
 						<tr>
 							<td colspan="4">
@@ -407,14 +408,14 @@
 					<div class="centerDiv">
 	 
 						<input type="hidden" name="method" value="createCompany" />
-						<html:hidden property="soNumber" />
-						<html:hidden property="registerFrom" />
-						<html:hidden property="customerId" styleId="customerId" />
-						<html:hidden property="otsTrackingNumber" styleId="otsTrackingNumber" />
+						<form:hidden path="soNumber" />
+						<form:hidden path="registerFrom" />
+						<form:hidden path="customerId" id="customerId" />
+						<form:hidden path="otsTrackingNumber" id="otsTrackingNumber" />
 						<input type="submit" tabindex="44"  class="buttonleg" value='<mtag:message key="WEB.Submit"/>' name="btnSubmit">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 						<input type="reset" class="buttonleg" tabindex="45"   value='<mtag:message key="WEB.Reset"/>' onclick="jQuery('#m1100ActionForm').validationEngine('hide')">
 					</div>
-				</html:form>
+				</form:form>
 
 			</div>
 		</div>
@@ -422,4 +423,4 @@
 <%@ include file="/Header/GDPRNotice.jsp"%>
 	
 </body>
-</html:html>
+</html>

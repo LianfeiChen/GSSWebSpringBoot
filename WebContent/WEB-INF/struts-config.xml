@@ -21,7 +21,7 @@
 		<form-bean name="m8130ActionForm" type="MSS.M8000.M8130.M8130ActionForm" />
 		<form-bean name="m8135ActionForm" type="MSS.M8000.M8130.M8135ActionForm" />
 		<form-bean name="showPNPictureForm" type="MSS.Query.ShowPNPictureForm" />
-		<form-bean name="commonAjaxForm" type="com.mitac.struts.CommonAjaxActionForm" />
+		<form-bean name="commonAjaxForm" type="com.getac.gss.web.misc.CommonAjaxActionForm" />
 		<!--  gusa web portal -->
 		<form-bean name="m1801SearchSNForm" type="com.getac.gss.web.m1000.m1800.M1801SearchSNActionForm" />
         <form-bean name="m3342CreateVWRMAForm" type="com.getac.gss.web.m3000.m3300.M3342CreateVWRMAActionForm" />
@@ -208,7 +208,7 @@
 			<forward name="m8135" path="/M8000/M8130/M8135.jsp" />
 		</action>
 		<action name="commonAjaxForm" path="/commonAjaxAction" scope="request"
-			type="com.mitac.struts.CommonAjaxAction" parameter="method" />
+			type="com.getac.gss.web.misc.CommonAjaxAction" parameter="method" />
 
 		<action name="m1801SearchSNForm" path="/m1801SearchSNAction"
 			scope="request" type="com.getac.gss.web.m1000.m1800.M1801SearchSNAction" >
