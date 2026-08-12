@@ -21,7 +21,7 @@
 	//show 2 pie charts data	
 	function getChart(){
 		jQuery.ajax({
-		    url: "/WEB/kaDashboardAction.do",
+		    url: "${ctx}/kaDashboardAction.do",
 		    type: "post",
 	        dataType: "json",
 	        data: {method:'getChartData',module:'dashboard', modelId: $('#modelId').val(), country:$('#country').val()},

@@ -13,16 +13,12 @@
 <![endif]-->
 <!--  javascripts -->
 <script type="text/javascript">
-if("undefined"==typeof(jQuery))
-	document.write('<script type="text/javascript" src="/WEB/scripts/jquery.js"><\/script><script type="text/javascript" src="/WEB/scripts/jquery-migrate.js"><\/script>');
-</script>
-<script type="text/javascript">
 if(typeof(nobootstrap)=="undefined" || nobootstrap==false){
-	document.write('<script type="text/javascript" src="/WEB/scripts/jquery.js"><\/script><script type="text/javascript" src="/WEB/scripts/jquery-migrate.js"><\/script>');
-	document.write('<link rel="stylesheet" href="/WEB/css/bootstrap.css">');
-	document.write('<link rel="stylesheet" href="/WEB/css/bootstrap-theme.css">');
-	document.write('<link rel="stylesheet" href="/WEB/css/bootstrap-getac.css">');
-	document.write('<script type="text/javascript" src="/WEB/scripts/bootstrap.js"><\/script>');
+	document.write('<script type="text/javascript" src="${ctx}/scripts/jquery.js"><\/script><script type="text/javascript" src="${ctx}/scripts/jquery-migrate.js"><\/script>');
+	document.write('<link rel="stylesheet" href="${ctx}/css/bootstrap.css">');
+	document.write('<link rel="stylesheet" href="${ctx}/css/bootstrap-theme.css">');
+	document.write('<link rel="stylesheet" href="${ctx}/css/bootstrap-getac.css">');
+	document.write('<script type="text/javascript" src="${ctx}/scripts/bootstrap.js"><\/script>');
 }
 </script>
 

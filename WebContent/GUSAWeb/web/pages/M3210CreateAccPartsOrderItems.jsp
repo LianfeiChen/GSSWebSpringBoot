@@ -177,7 +177,7 @@
 									<div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
 										<div class="white-box">
 											<div class="product-img">
-												<a href="#"><img src="${item.IMG_URL==''?'/WEB/images/image_unavailable.png':item.IMG_URL}" width="200" height="200"/></a>
+												<a href="#"><img src="${item.IMG_URL==''?'${ctx}/images/image_unavailable.png':item.IMG_URL}" width="200" height="200"/></a>
 											</div>
 											<div class="product-text">
 												<h3 class="box-title m-b-0">${item.PART_SPEC}</h3>
