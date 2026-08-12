@@ -8,6 +8,7 @@ import com.mitac.utils.ConfigSet
 import com.mitac.utils.NullChecker
 import org.apache.commons.collections4.CollectionUtils
 import org.apache.commons.lang3.StringUtils
+import org.apache.commons.lang3.Strings
 import java.util.*
 
 class RMACreationUtil {
@@ -93,7 +94,7 @@ class RMACreationUtil {
 
                 var msg = CommonUtil.getMultiLanguageMsgTag("WEB.M3340.EX80_OOW_WARNING", tagLang, db)
                 // change ${gro_service_contact} to real gro_service_contact
-                msg = StringUtils.replace(msg, "\${gro_service_contact}", groServiceContact)
+                msg = Strings.CS.replace(msg, "\${gro_service_contact}", groServiceContact)
                 return msg
             }
         }
@@ -125,7 +126,7 @@ class RMACreationUtil {
             // we don't process RMA for OOW charger
             var msg = CommonUtil.getMultiLanguageMsgTag("WEB.M3340CREATERMAPRODUCT.OOW_CHARGER_MSG", tagLang, db)
             // change ${sn} to real sn
-            msg = StringUtils.replace(msg, "\${sn}", sn)
+            msg = Strings.CS.replace(msg, "\${sn}", sn)
             return msg
         }
         return null
