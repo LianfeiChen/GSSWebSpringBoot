@@ -1,16 +1,11 @@
 package com.mitac.utils;
 
-/**
+/*
  * Description       : To get info from Config file or Java_APP table
- * Author           : HuangD
+ * Author           : Lianfei
  * Company          : Getac
  * Begin Create Date: 2001-5-11
  * Version          : 1.0
- * - - - - - - - - -
- * Modify Date      :
- * Modify Desc      :
- * Version          :
- * - - - - - - - - -
  */
 
 import java.io.*;
@@ -18,14 +13,19 @@ import java.util.*;
 
 import com.mitac.db.DBBean;
 import com.mitac.db.Option;
+import org.hamcrest.beans.PropertyUtil;
 
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
-import java.net.URL;
+
+
 
 public class ConfigSet
 {
+
+
+
 	//properties
 	private static Map<String,Map<Object,Object>> propertyList = new HashMap<>();
 	private static Map<String,String> dbProperties= new HashMap<>();
@@ -48,19 +48,23 @@ public class ConfigSet
 	}
 
 	//config file is located in /WEB-INF/classes/conf
-	private  String getConfigFileFullPath()
-	{
-		URL url =ConfigSet.class.getResource("/" + Option.CONFIG_SUB + "/" + configFileName);
-        return url.getPath();
-	}
-
+//	private  String getConfigFileFullPath()
+//	{
+//		URL url =ConfigSet.class.getResource("/" + Option.CONFIG_SUB + "/" + configFileName);
+//        return url.getPath();
+//	}
 
 	private void loadPropertyFile (String confPath) throws IOException
 	{
 		System.out.println("@"+ new Date() +" confPath= " + confPath);
-		FileInputStream confileStream = new FileInputStream(confPath);
+//		FileInputStream confileStream = new FileInputStream(confPath);
 		Properties newProp = new Properties();
-		newProp.load(confileStream);
+		try (InputStream is = PropertyUtil.class.getResourceAsStream(confPath)) {
+			if (is == null) {
+				throw new java.io.FileNotFoundException("Resource not found on classpath");
+			}
+			newProp.load(is);
+		}
 		prop = newProp;
 		System.out.println("Loading property file "+configFileName);
 		//and add it to list
@@ -89,7 +93,7 @@ public class ConfigSet
 		if(null==p)
 		{
 			//not found it, load config file first
-			String confPath = getConfigFileFullPath(); //get the full path of the file
+			String confPath = "/"+Option.CONFIG_SUB + "/" + configFileName;
 
 			//load the file into property
 			try
@@ -134,7 +138,6 @@ public class ConfigSet
 
 	/**
 	 * load properties into dbProperties from DB by an appName
-	 * @param appName
 	 */
 	private void loadPropertiesDBList()
 	{
