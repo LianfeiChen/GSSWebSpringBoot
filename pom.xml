@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>GSSWeb</groupId>
     <artifactId>GSSWeb</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>1.0.1</version>
     <packaging>jar</packaging>
     <name>GSS Web</name>
     <properties>
@@ -256,6 +256,9 @@
                     <exclude>**/*.java</exclude>
                     <exclude>**/*.kt</exclude>
                 </excludes>
+            </resource>
+            <resource>
+                <directory>WebContent</directory>
             </resource>
         </resources>
         <plugins>
