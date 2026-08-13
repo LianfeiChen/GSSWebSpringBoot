@@ -174,7 +174,6 @@ public class M1110Action extends GSSBaseController
 			}
 			//check customer
 			String result = oBean.checkOTSCustomer(customerId,otsNum);
-			LoginBean loginBean = new LoginBean();
 			if(result.equals(M1110Bean.OTS_ALL_SN_REGISTERED)){
 				ProductRegistrationBean prBean = new ProductRegistrationBean();
 				String empSysId=oForm.getUserEmpSysId();

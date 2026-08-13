@@ -7,7 +7,7 @@ import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
 
-import MSS.Login.LoginBean;
+import com.getac.gss.service.login.LoginBean;
 import com.mitac.utils.*;
 import com.getac.gss.service.rma.AddressBean;
 import com.getac.gss.service.utils.CommonUtil;

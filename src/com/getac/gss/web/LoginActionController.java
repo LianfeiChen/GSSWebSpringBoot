@@ -1,6 +1,6 @@
 package com.getac.gss.web;
 
-import MSS.Login.LoginBean;
+import com.getac.gss.service.login.LoginBean;
 import com.mitac.db.DBBean;
 import com.mitac.struts.MSSAction;
 import com.mitac.utils.NullTranslator;

@@ -1,6 +1,6 @@
 package com.getac.gss.web.m1000.m1100;
 
-import MSS.Login.LoginBean;
+import com.getac.gss.service.login.LoginBean;
 import com.getac.gss.web.GSSBaseController;
 import com.mitac.db.DBBean;
 import com.mitac.utils.JavaLangUtil;

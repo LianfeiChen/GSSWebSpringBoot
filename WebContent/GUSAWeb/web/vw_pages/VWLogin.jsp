@@ -5,7 +5,7 @@
 
 <%@ page import="com.mitac.utils.ConfigSet" %>
 <%@ page import="com.mitac.db.*" %>
-<%@ page import="MSS.Login.LoginBean"%>
+<%@ page import="com.getac.gss.service.login.LoginBean"%>
 <%@ page import="java.util.*"%>
 <html><HEAD><TITLE>GETAC &amp; VW</TITLE>
 <!--css -->
