@@ -29,14 +29,12 @@ import com.mitac.utils.MSSException;
 
 import MSS.M8000.M8130.M8130ActionForm;
 import MSS.M8000.M8130.M8130Bean;
-import MSS.M8000.M8130.M8130Select;
 
 @Controller
 public class M8130SearchAction extends GSSBaseController
 {
 	private final Map<String, Object> m8130Map = JavaLangUtil.buildMap(
-			"m8130Search", "/M8000/M8130/M8130?functionId=m8130",
-			"m8120RMA_Summary", "/M8000/M8120/M8120_RMA_Summary"
+			"m8120RMA_Summary", "M8000/M8120/M8120_RMA_Summary"
 	);
 
 	@RequestMapping(value = {"/m8130SearchAction", "/m8130SearchAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
@@ -63,50 +61,10 @@ public class M8130SearchAction extends GSSBaseController
 		String sLang = MSSAction.getLang(request, session);
 		sLang = MSSAction.getSelectBoxLang(sLang);
 
-		M8130Select m8130Select = new M8130Select();
 		Hashtable<String, Object>[] hashM8130 = null;
 		Vector<Hashtable<String, Object>> vM8130 = null;
-		m8130Select.setM8130(m8130);
 
-		if (functionId.equals("m8130"))
-		{
-			//search rma
-			m8130Select.setWebLoginComID(com_id);
-
-			String sql_8130 = "";
-			sql_8130 = m8130Select.getSQL(m8130.getDatetype(), sLang);
-
-			vM8130 = oDB.getQuery(sql_8130 + " and rownum<101", null);
-			if (null != vM8130)
-			{
-				hashM8130 = vM8130.toArray(new Hashtable[0]);
-			}
-			request.setAttribute("hashM8130", hashM8130);
-			request.setAttribute("sql_8130", sql_8130);
-			session.setAttribute("Search_SQL", sql_8130);
-			return "m8130Search";
-		}
-		else if (functionId.equals("m8130_download"))
-		{
-			String sql_8130 = "";
-			if (session.getAttribute("Search_SQL") != null)
-				sql_8130 = (String) session.getAttribute("Search_SQL");
-			else
-				sql_8130 = m8130Select.getSQL(m8130.getDatetype());
-
-			vM8130 = oDB.getQuery(sql_8130, null);
-			if (null != vM8130)
-			{
-				hashM8130 = vM8130.toArray(new Hashtable[0]);
-			}
-			Vector<String> vTitle = oDB.getFields();// .getQueryColumns();
-
-			M8130Bean oBean = new M8130Bean();
-
-			oBean.clickExport(vTitle, hashM8130, response);
-			return null;
-		}
-		else if (functionId.equals("showRMASummary"))
+		if (functionId.equals("showRMASummary"))
 		{
 			M8130Bean oBean = new M8130Bean();
 			String tagLang = (String) session.getAttribute("TAG_LANG");
@@ -130,15 +88,7 @@ public class M8130SearchAction extends GSSBaseController
 
 			return "m8120RMA_Summary";
 		}
-		else if(functionId.equals("INIT"))
-		{
-			return "m8130Search";
-		}
-		else
-		{
-			throw new MSSException ("Unsupported Action");
-		}
-
+		return null;
 	}
 }
 

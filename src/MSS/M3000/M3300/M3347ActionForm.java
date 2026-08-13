@@ -752,12 +752,7 @@ public class M3347ActionForm extends ActionForm {
 		return item;
 	}
 
-	public ActionErrors validate(ActionMapping actionMapping, HttpServletRequest httpServletRequest) {
-		/**
-		 * @todo: finish this method, this is just the skeleton.
-		 */
-		return null;
-	}
+
 
 	public void reset(ActionMapping actionMapping, HttpServletRequest httpServletRequest) {
 	}
