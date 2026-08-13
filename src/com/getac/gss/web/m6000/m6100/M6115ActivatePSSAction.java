@@ -49,7 +49,7 @@ public class M6115ActivatePSSAction extends GSSBaseController {
 	private final List<String> MULTI_LANG_LIST = new ArrayList<>(
 			Arrays.asList(NullTranslator.avoidNull(new ConfigSet().getConfig("M6115_MULTIPLE_LANGUAGE")).split(",")));
 
-	@RequestMapping(value = {"/activatePSS", "/activatePSS.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/activatePSS", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m6115ActivatePSSActionForm") M6115ActivatePSSActionForm form,
 			HttpServletRequest request, HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

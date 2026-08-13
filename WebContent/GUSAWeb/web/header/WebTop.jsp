@@ -21,7 +21,7 @@
           </a>
         </li>
         <!-- /.dropdown -->
-        <li class="dropdown"> <a class="dropdown-toggle waves-effect waves-light"  href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutCart"><i class="ti-shopping-cart"></i>
+        <li class="dropdown"> <a class="dropdown-toggle waves-effect waves-light"  href="${ctx}/m3210CreatePartsOrderAction?method=layoutCart"><i class="ti-shopping-cart"></i>
         	<c:if test="${not empty sessionScope.ORDERED_ITEMS_JSON and sessionScope.ORDERED_ITEMS_JSON !='[]'}">
         		<c:set var="cartNotify" value="notify"/>
         	</c:if>
@@ -66,7 +66,7 @@
           </a>
         </li>
         <!-- /.dropdown -->
-        <li class="dropdown"> <a class="dropdown-toggle waves-effect waves-light"  href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutCart"><i class="ti-shopping-cart"></i>
+        <li class="dropdown"> <a class="dropdown-toggle waves-effect waves-light"  href="${ctx}/m3210CreatePartsOrderAction?method=layoutCart"><i class="ti-shopping-cart"></i>
         	<c:if test="${not empty sessionScope.ORDERED_ITEMS_JSON and sessionScope.ORDERED_ITEMS_JSON !='[]'}">
         		<c:set var="cartNotify" value="notify"/>
         	</c:if>
@@ -83,23 +83,23 @@
             <li class="col-sm-3">
               <ul>
                 <li class="dropdown-header"><mtag:message key="WEB.WEBTOP.WARRANTY" /><!-- Warranty --></li>
-                <li><a href="${ctx}/m1801SearchSNAction.do?method=init"><mtag:message key="WEB.M1801SEARCHSN.WARRANTY_CHECK" /><!-- Warranty Check --></a></li>
+                <li><a href="${ctx}/m1801SearchSNAction?method=init"><mtag:message key="WEB.M1801SEARCHSN.WARRANTY_CHECK" /><!-- Warranty Check --></a></li>
 				<c:if test="${org_country=='CANADA'}">
-                <li><a href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3340"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></a></li>
+                <li><a href="${ctx}/m3340CreateRMAAction?method=layoutProduct&funcId=M3340"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></a></li>
 				</c:if>
                 <c:if test="${org_country=='USA' or country_group=='EEA'}">
-	                <li><a href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3340"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></a></li>
-	                <li><a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutOrderItems"><mtag:message key="WEB.M1801SEARCHSN.ORDER_PARTS" /><!-- Order Parts --></a></li>
-	                <li><a href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3341"><mtag:message key="WEB.WEBTOP.UPGRADE" /><!-- Upgrade --></a></li>
+	                <li><a href="${ctx}/m3340CreateRMAAction?method=layoutProduct&funcId=M3340"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></a></li>
+	                <li><a href="${ctx}/m3210CreatePartsOrderAction?method=layoutOrderItems"><mtag:message key="WEB.M1801SEARCHSN.ORDER_PARTS" /><!-- Order Parts --></a></li>
+	                <li><a href="${ctx}/m3340CreateRMAAction?method=layoutProduct&funcId=M3341"><mtag:message key="WEB.WEBTOP.UPGRADE" /><!-- Upgrade --></a></li>
 	                <c:if test="${org_country=='USA'}">
-		                <li><a href="${ctx}/m3344CreateAESRMAAction.do?method=layoutProduct"><mtag:message key="WEB.WEBTOP.VIDEO" /><!-- Video --></a></li>
+		                <li><a href="${ctx}/m3344CreateAESRMAAction?method=layoutProduct"><mtag:message key="WEB.WEBTOP.VIDEO" /><!-- Video --></a></li>
 	                </c:if>
 	                <c:if test="${(org_country=='POLAND' or org_country=='ISRAEL') and TAG_LANG=='en'}">
-		                <li><a href="${ctx}/m3346CreateVideoSwapRMAAction.do?method=layoutProduct"><mtag:message key="WEB.WEBTOP.VIDEO" /><!-- Video --></a></li>
+		                <li><a href="${ctx}/m3346CreateVideoSwapRMAAction?method=layoutProduct"><mtag:message key="WEB.WEBTOP.VIDEO" /><!-- Video --></a></li>
 	                </c:if>
                 </c:if>
 		        <c:if test="${org_country!='USA'  and org_country!='CANADA'  and country_group!='EEA'}">
-		        	<li><a href="${ctx}/m3347CreateROWRMAAction.do?method=init"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></a></li>
+		        	<li><a href="${ctx}/m3347CreateROWRMAAction?method=init"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></a></li>
 		        </c:if>
                 
               </ul>
@@ -126,21 +126,21 @@
             <li class="col-sm-3">
               <ul>
                 <li class="dropdown-header"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.MY_ACCOUNT" /><!-- My Account --></li>
-                <li><a href="${ctx}/M1190Action.do?sub=layoutGUSAUserProfile"><mtag:message key="WEB.MYACCOUNTINC.MY_PROFILE" /><!-- My Profile --></a></li>
+                <li><a href="${ctx}/M1190Action?sub=layoutGUSAUserProfile"><mtag:message key="WEB.MYACCOUNTINC.MY_PROFILE" /><!-- My Profile --></a></li>
                 <c:if test="${org_type!='GRO' and org_type!='TPM'}">
-                <li><a href="${ctx}/M1190Action.do?sub=layoutGUSAUserAddress"><mtag:message key="WEB.WEBLEFTNAV.BILLING_INFORMATION" /><!-- Billing Information --></a></li>
+                <li><a href="${ctx}/M1190Action?sub=layoutGUSAUserAddress"><mtag:message key="WEB.WEBLEFTNAV.BILLING_INFORMATION" /><!-- Billing Information --></a></li>
                 </c:if>
                 <c:if test="${org_type=='ENTERPRISE'}">
-                	<li><a href="${ctx}/M1110action.do?method=listBranch"><mtag:message key="WEB.MYACCOUNTINC.BRANCHES" /><!-- Branches --></a></li>
+                	<li><a href="${ctx}/M1110action?method=listBranch"><mtag:message key="WEB.MYACCOUNTINC.BRANCHES" /><!-- Branches --></a></li>
                 </c:if>
                 <c:if test="${isAdminUser=='1'}">
-                	<li><a href="${ctx}/M1110action.do?method=listUser"><mtag:message key="WEB.M1190GUSAUSERPROFILE.USER_NAME" /><!-- Users --></a></li>
+                	<li><a href="${ctx}/M1110action?method=listUser"><mtag:message key="WEB.M1190GUSAUSERPROFILE.USER_NAME" /><!-- Users --></a></li>
                 </c:if>
-                <li><a href="${ctx}/m8138MyRMAsAction.do?method=init"><mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
-                <li><a href="${ctx}/m6755MyQuotesAction.do?method=init"><mtag:message key="WEB.MYACCOUNTINC.MY_QUOTES" /><!-- My Quotes --></a></li>
+                <li><a href="${ctx}/m8138MyRMAsAction?method=init"><mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
+                <li><a href="${ctx}/m6755MyQuotesAction?method=init"><mtag:message key="WEB.MYACCOUNTINC.MY_QUOTES" /><!-- My Quotes --></a></li>
                 <!--li><a href="my-order.html">My Order</a></li>
                 <li><a href="my-current-stock.html">My Current Stock</a></li-->
-                <li><a href="${ctx}/m3230RegisterProductAction.do?method=init"><mtag:message key="WEB.WEBLEFTNAV.PRODUCT_REGISTRATION" /><!-- Product Registration --></a></li>
+                <li><a href="${ctx}/m3230RegisterProductAction?method=init"><mtag:message key="WEB.WEBLEFTNAV.PRODUCT_REGISTRATION" /><!-- Product Registration --></a></li>
               </ul>
             </li>
             <li class="col-sm-12 m-t-40 demo-box">

@@ -47,7 +47,7 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-											<form:form action="${ctx}/m1801SearchSNAction.do" id="m1801SearchSNForm" cssClass="form-horizontal"
+											<form:form action="${ctx}/m1801SearchSNAction" id="m1801SearchSNForm" cssClass="form-horizontal"
 												method="post" modelAttribute="m1801SearchSNForm" onsubmit="return checkSearch();">
 									<div class="wizard-pane active" role="tabpanel">
 

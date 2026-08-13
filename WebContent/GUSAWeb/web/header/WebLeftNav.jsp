@@ -42,11 +42,11 @@
           	<mtag:message key="WEB.M1190GUSAUSERPROFILE.USER_NAME" /><!-- User -->: ${emp_eng_name} <span class="caret"></span>
           </a>
               <ul class="dropdown-menu animated flipInY">
-                <li><a href="${ctx}/M1190Action.do?sub=layoutGUSAUserProfile"><i class="ti-user"></i> <mtag:message key="WEB.MYACCOUNTINC.MY_PROFILE" /><!-- My Profile --></a></li>
+                <li><a href="${ctx}/M1190Action?sub=layoutGUSAUserProfile"><i class="ti-user"></i> <mtag:message key="WEB.MYACCOUNTINC.MY_PROFILE" /><!-- My Profile --></a></li>
                   <c:if test="${org_type!='GRO' and org_type!='TPM'}">
-                    <li><a href="${ctx}/M1190Action.do?sub=layoutGUSAUserAddress"><i class="ti-wallet"></i> <mtag:message key="WEB.WEBLEFTNAV.BILLING_INFORMATION" /><!-- Billing Information --></a></li>
+                    <li><a href="${ctx}/M1190Action?sub=layoutGUSAUserAddress"><i class="ti-wallet"></i> <mtag:message key="WEB.WEBLEFTNAV.BILLING_INFORMATION" /><!-- Billing Information --></a></li>
                   </c:if>
-                <li><a href="${ctx}/m8138MyRMAsAction.do?method=init"><i class="ti-email"></i> <mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
+                <li><a href="${ctx}/m8138MyRMAsAction?method=init"><i class="ti-email"></i> <mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
                 <li role="separator" class="divider"></li>
                 <li><a href="${ctx}/logout.jsp?redirectUrl=${ctx}/GUSAWeb/web/vw_pages/VWLogin.jsp"><i class="fa fa-power-off"></i><mtag:message key="WEB.WEBLEFTNAV.LOGOUT" /> <!-- Logout --></a></li>
               </ul>
@@ -65,24 +65,24 @@
         <!--li class="nav-small-cap m-t-10"> &nbsp; Main Menu</li-->
         <li><a id="liHome" href="${ctx}/GUSAWeb/web/vw_pages/VWMenuInstruction.jsp" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="Z"></i> <span class="hide-menu"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.HOME" /><!-- Home --></span></a>
         </li>
-        <li> <a id="liCheckWarranty" href="${ctx}/m1801SearchSNAction.do?method=init" class="waves-effect"><i class="linea-icon linea-elaborate fa-fw" data-icon="l"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.WARRANTY_CHECK" /><!-- Warranty Check --></span></a>
+        <li> <a id="liCheckWarranty" href="${ctx}/m1801SearchSNAction?method=init" class="waves-effect"><i class="linea-icon linea-elaborate fa-fw" data-icon="l"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.WARRANTY_CHECK" /><!-- Warranty Check --></span></a>
         </li>
-		<li> <a id="liCreateRMA" href="${ctx}/m3342CreateVWRMAAction.do?method=layoutProduct" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></span></a>
+		<li> <a id="liCreateRMA" href="${ctx}/m3342CreateVWRMAAction?method=layoutProduct" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></span></a>
 		</li>
 		
-        <li><a id="liOrderParts" href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutOrderItems" class="waves-effect"><i data-icon="A" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu">
+        <li><a id="liOrderParts" href="${ctx}/m3210CreatePartsOrderAction?method=layoutOrderItems" class="waves-effect"><i data-icon="A" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu">
         	<mtag:message key="WEB.M3342CREATEVWRMA.SELF_MAINTENANCE" /><!-- Order Parts --></span></a>
         </li>
         
         <li> <a id="liMyAccount" href="#" class="waves-effect"><i data-icon="P" class="linea-icon linea-basic fa-fw"></i> 
         	<span class="hide-menu"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.MY_ACCOUNT" /><!-- My Account --><span class="fa arrow"></span></span></a>
           <ul class="nav nav-second-level">
-            <li> <a href="${ctx}/M1190Action.do?sub=layoutGUSAUserProfile"><mtag:message key="WEB.MYACCOUNTINC.MY_PROFILE" /><!-- My Profile --></a> </li>
+            <li> <a href="${ctx}/M1190Action?sub=layoutGUSAUserProfile"><mtag:message key="WEB.MYACCOUNTINC.MY_PROFILE" /><!-- My Profile --></a> </li>
               <c:if test="${org_type!='GRO' and org_type!='TPM'}">
-            <li><a href="${ctx}/M1190Action.do?sub=layoutGUSAUserAddress"><mtag:message key="WEB.WEBLEFTNAV.BILLING_INFORMATION" /><!-- Billing Information --></a></li>
+            <li><a href="${ctx}/M1190Action?sub=layoutGUSAUserAddress"><mtag:message key="WEB.WEBLEFTNAV.BILLING_INFORMATION" /><!-- Billing Information --></a></li>
               </c:if>
-			<li><a href="${ctx}/m8138MyRMAsAction.do?method=init"><mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
-			<li><a href="${ctx}/m6755MyQuotesAction.do?method=init"><mtag:message key="WEB.MYACCOUNTINC.MY_QUOTES" /></a></li>
+			<li><a href="${ctx}/m8138MyRMAsAction?method=init"><mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
+			<li><a href="${ctx}/m6755MyQuotesAction?method=init"><mtag:message key="WEB.MYACCOUNTINC.MY_QUOTES" /></a></li>
           </ul>
           
         </li>
@@ -109,24 +109,24 @@
           	<mtag:message key="WEB.M1190GUSAUSERPROFILE.USER_NAME" /><!-- User -->: ${emp_eng_name} <span class="caret"></span>
           </a>
               <ul class="dropdown-menu animated flipInY">
-                <li><a href="${ctx}/M1190Action.do?sub=layoutGUSAUserProfile"><i class="ti-user"></i> <mtag:message key="WEB.MYACCOUNTINC.MY_PROFILE" /><!-- My Profile --></a></li>
+                <li><a href="${ctx}/M1190Action?sub=layoutGUSAUserProfile"><i class="ti-user"></i> <mtag:message key="WEB.MYACCOUNTINC.MY_PROFILE" /><!-- My Profile --></a></li>
                   <c:if test="${org_type!='GRO' and org_type!='TPM'}">
-                <li><a href="${ctx}/M1190Action.do?sub=layoutGUSAUserAddress"><i class="ti-wallet"></i> <mtag:message key="WEB.WEBLEFTNAV.BILLING_INFORMATION" /><!-- Billing Information --></a></li>
+                <li><a href="${ctx}/M1190Action?sub=layoutGUSAUserAddress"><i class="ti-wallet"></i> <mtag:message key="WEB.WEBLEFTNAV.BILLING_INFORMATION" /><!-- Billing Information --></a></li>
                   </c:if>
                 <c:if test="${org_type=='ENTERPRISE'}">
-                	<li><a href="${ctx}/M1110action.do?method=listBranch"><i class="ti-volume"></i><mtag:message key="WEB.MYACCOUNTINC.BRANCHES" /><!-- Branches --></a></li>
+                	<li><a href="${ctx}/M1110action?method=listBranch"><i class="ti-volume"></i><mtag:message key="WEB.MYACCOUNTINC.BRANCHES" /><!-- Branches --></a></li>
                 </c:if>
 
                 <c:if test="${isAdminUser=='1'}">
-                	<li><a href="${ctx}/M1110action.do?method=listUser"><i class="ti-user"></i><mtag:message key="WEB.M1190GUSAUSERPROFILE.USER_NAME" /><!-- Users --></a></li>
+                	<li><a href="${ctx}/M1110action?method=listUser"><i class="ti-user"></i><mtag:message key="WEB.M1190GUSAUSERPROFILE.USER_NAME" /><!-- Users --></a></li>
                 </c:if>
                 <c:if test="${org_country=='CANADA' or country_group=='EEA'}">
-                <li><a href="${ctx}/m8138MyRMAsAction.do?method=init"><i class="ti-email"></i> <mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
-                <li><a href="${ctx}/m6755MyQuotesAction.do?method=init"><i class="ti-info"></i><mtag:message key="WEB.MYACCOUNTINC.MY_QUOTES" /><!-- My Quotes --></a></li>
+                <li><a href="${ctx}/m8138MyRMAsAction?method=init"><i class="ti-email"></i> <mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
+                <li><a href="${ctx}/m6755MyQuotesAction?method=init"><i class="ti-info"></i><mtag:message key="WEB.MYACCOUNTINC.MY_QUOTES" /><!-- My Quotes --></a></li>
                 </c:if>
                 <!--li><a href="my-order.html"><i class="ti-shopping-cart"></i> My Order</a></li>
                 <li><a href="my-current-stock.html"><i class="ti-package"></i> My Current Stock</a></li-->
-                <li><a href="${ctx}/m3230RegisterProductAction.do?method=init"><i class="ti-write"></i> <mtag:message key="WEB.WEBLEFTNAV.PRODUCT_REGISTRATION" /><!-- Product Registration --></a></li>
+                <li><a href="${ctx}/m3230RegisterProductAction?method=init"><i class="ti-write"></i> <mtag:message key="WEB.WEBLEFTNAV.PRODUCT_REGISTRATION" /><!-- Product Registration --></a></li>
                 <li role="separator" class="divider"></li>
                 <li><a href="${ctx}/logout.jsp"><i class="fa fa-power-off"></i><mtag:message key="WEB.WEBLEFTNAV.LOGOUT" /> <!-- Logout --></a></li>
               </ul>
@@ -145,38 +145,38 @@
         <!--li class="nav-small-cap m-t-10"> &nbsp; Main Menu</li-->
         <li><a id="liHome" href="${ctx}/GUSAWeb/web/pages/${country_group=='EEA'?'EMEA':'GUSA'}MenuInstruction.jsp" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="Z"></i> <span class="hide-menu"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.HOME" /><!-- Home --></span></a>
         </li>
-        <li> <a id="liCheckWarranty" href="${ctx}/m1801SearchSNAction.do?method=init" class="waves-effect"><i class="linea-icon linea-elaborate fa-fw" data-icon="l"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.WARRANTY_CHECK" /><!-- Warranty Check --></span></a>
+        <li> <a id="liCheckWarranty" href="${ctx}/m1801SearchSNAction?method=init" class="waves-effect"><i class="linea-icon linea-elaborate fa-fw" data-icon="l"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.WARRANTY_CHECK" /><!-- Warranty Check --></span></a>
         </li>
 		<c:if test="${org_country=='CANADA'}">
-			<li> <a id="liCreateRMA" href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3340" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></span></a>
+			<li> <a id="liCreateRMA" href="${ctx}/m3340CreateRMAAction?method=layoutProduct&funcId=M3340" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></span></a>
 			</li>
         </c:if>
         <c:if test="${org_country=='USA'  or country_group=='EEA'}">
-			<li> <a id="liCreateRMA" href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3340" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></span></a>
+			<li> <a id="liCreateRMA" href="${ctx}/m3340CreateRMAAction?method=layoutProduct&funcId=M3340" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></span></a>
 			</li>
 			<c:if test="${country_group=='EEA' }">
-			<li> <a id="liCreateAESRMA" href="${ctx}/m3350CreateAESRMAAction.do?method=layoutProduct" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.CREATE_AES_RMA" />  <!-- Create advance rma RMA --></span></a>
+			<li> <a id="liCreateAESRMA" href="${ctx}/m3350CreateAESRMAAction?method=layoutProduct" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.CREATE_AES_RMA" />  <!-- Create advance rma RMA --></span></a>
 			</li>
 			</c:if>
 			
-	        <li><a id="liOrderParts" href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutOrderItems" class="waves-effect"><i data-icon="A" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.ORDER_PARTS" /><!-- Order Parts --></span></a>
+	        <li><a id="liOrderParts" href="${ctx}/m3210CreatePartsOrderAction?method=layoutOrderItems" class="waves-effect"><i data-icon="A" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.ORDER_PARTS" /><!-- Order Parts --></span></a>
 	        </li>
 	        
-	        <li><a id="liCreateUpgrade" href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3341" class="waves-effect"><i data-icon="L" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu"><mtag:message key="WEB.WEBLEFTNAV.UPGRADE_DEVICE" /><!-- Upgrade Device --></span></a>
+	        <li><a id="liCreateUpgrade" href="${ctx}/m3340CreateRMAAction?method=layoutProduct&funcId=M3341" class="waves-effect"><i data-icon="L" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu"><mtag:message key="WEB.WEBLEFTNAV.UPGRADE_DEVICE" /><!-- Upgrade Device --></span></a>
 	        </li>
 
         </c:if>
         <c:if test="${org_country!='USA'  and org_country!='CANADA'  and country_group!='EEA'}">
-			<li> <a id="liCreateRMA" href="${ctx}/m3347CreateROWRMAAction.do?method=init" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></span></a></li>
-            <li> <a id="liCreateAESRMA" href="${ctx}/m3350CreateAESRMAAction.do?method=layoutProduct" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.CREATE_AES_RMA" />  <!-- Create advance rma RMA --></span></a>
+			<li> <a id="liCreateRMA" href="${ctx}/m3347CreateROWRMAAction?method=init" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA" /><!-- Create RMA --></span></a></li>
+            <li> <a id="liCreateAESRMA" href="${ctx}/m3350CreateAESRMAAction?method=layoutProduct" class="waves-effect"><i class="linea-icon linea-basic fa-fw" data-icon="&#xe005;"></i> <span class="hide-menu"><mtag:message key="WEB.CREATE_AES_RMA" />  <!-- Create advance rma RMA --></span></a>
             </li>
 
             <c:if test="${org_country=='MEXICO'  or org_country=='AUSTRALIA' }">
-	        	<li><a id="liOrderParts" href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutOrderItems" class="waves-effect"><i data-icon="A" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.ORDER_PARTS" /><!-- Order Parts --></span></a></li>
+	        	<li><a id="liOrderParts" href="${ctx}/m3210CreatePartsOrderAction?method=layoutOrderItems" class="waves-effect"><i data-icon="A" class="linea-icon linea-ecommerce fa-fw"></i> <span class="hide-menu"><mtag:message key="WEB.M1801SEARCHSN.ORDER_PARTS" /><!-- Order Parts --></span></a></li>
 			</c:if>
         </c:if>
           <c:if test="${org_country!='USA'  and org_country!='CANADA'}" >
-              <li> <a id="liVeretos" href="${ctx}/m3346CreateVideoSwapRMAAction.do?method=layoutProduct" class="waves-effect"><i data-icon="[" class="linea-icon linea-basic fa-fw"></i> <span class="hide-menu"><mtag:message key="WEB.WEBTOP.VIDEO" /></span></a></li>
+              <li> <a id="liVeretos" href="${ctx}/m3346CreateVideoSwapRMAAction?method=layoutProduct" class="waves-effect"><i data-icon="[" class="linea-icon linea-basic fa-fw"></i> <span class="hide-menu"><mtag:message key="WEB.WEBTOP.VIDEO" /></span></a></li>
           </c:if>
 
         <li>
@@ -188,24 +188,24 @@
         <li> <a id="liMyAccount" href="#" class="waves-effect"><i data-icon="P" class="linea-icon linea-basic fa-fw"></i> 
         	<span class="hide-menu"><mtag:message key="WEB.M1110ADDMODIFYBRANCH.MY_ACCOUNT" /><!-- My Account --><span class="fa arrow"></span></span></a>
           <ul class="nav nav-second-level">
-            <li> <a href="${ctx}/M1190Action.do?sub=layoutGUSAUserProfile"><mtag:message key="WEB.MYACCOUNTINC.MY_PROFILE" /><!-- My Profile --></a> </li>
+            <li> <a href="${ctx}/M1190Action?sub=layoutGUSAUserProfile"><mtag:message key="WEB.MYACCOUNTINC.MY_PROFILE" /><!-- My Profile --></a> </li>
               <c:if test="${org_type!='GRO' and org_type!='TPM'}">
-            <li><a href="${ctx}/M1190Action.do?sub=layoutGUSAUserAddress"><mtag:message key="WEB.WEBLEFTNAV.BILLING_INFORMATION" /><!-- Billing Information --></a></li>
+            <li><a href="${ctx}/M1190Action?sub=layoutGUSAUserAddress"><mtag:message key="WEB.WEBLEFTNAV.BILLING_INFORMATION" /><!-- Billing Information --></a></li>
               </c:if>
 			<c:if test="${org_type=='ENTERPRISE'}">
-				<li><a href="${ctx}/M1110action.do?method=listBranch"><mtag:message key="WEB.MYACCOUNTINC.BRANCHES" /><!-- Branches --></a></li>
+				<li><a href="${ctx}/M1110action?method=listBranch"><mtag:message key="WEB.MYACCOUNTINC.BRANCHES" /><!-- Branches --></a></li>
 			</c:if>
 
 			<c:if test="${isAdminUser=='1'}">
-				<li><a href="${ctx}/M1110action.do?method=listUser"><mtag:message key="WEB.M1190GUSAUSERPROFILE.USER_NAME" /><!-- Users --></a></li>
+				<li><a href="${ctx}/M1110action?method=listUser"><mtag:message key="WEB.M1190GUSAUSERPROFILE.USER_NAME" /><!-- Users --></a></li>
 			</c:if>
-			<li><a href="${ctx}/m8138MyRMAsAction.do?method=init"><mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
-			<li><a href="${ctx}/m6755MyQuotesAction.do?method=init"><mtag:message key="WEB.MYACCOUNTINC.MY_QUOTES" /><!-- My Quotes --></a></li>
+			<li><a href="${ctx}/m8138MyRMAsAction?method=init"><mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
+			<li><a href="${ctx}/m6755MyQuotesAction?method=init"><mtag:message key="WEB.MYACCOUNTINC.MY_QUOTES" /><!-- My Quotes --></a></li>
 
 			<!--li><a href="my-order.html">My Order</a></li>
             <li><a href="my-current-stock.html">My Current Stock</a></li-->
-			<li><a href="${ctx}/m3230RegisterProductAction.do?method=init"><mtag:message key="WEB.WEBLEFTNAV.PRODUCT_REGISTRATION" /><!-- Product Registration --></a></li>
-			<li><a href="${ctx}/biosDriverAction.do?method=init"><mtag:message key="WEB.M3230REGISTERPRODUCT.DOWNLOAD" /><!-- Download --></a></li>
+			<li><a href="${ctx}/m3230RegisterProductAction?method=init"><mtag:message key="WEB.WEBLEFTNAV.PRODUCT_REGISTRATION" /><!-- Product Registration --></a></li>
+			<li><a href="${ctx}/biosDriverAction?method=init"><mtag:message key="WEB.M3230REGISTERPRODUCT.DOWNLOAD" /><!-- Download --></a></li>
           </ul>
           
         </li>

@@ -43,7 +43,7 @@ public class M8138MyRMAsAction extends GSSBaseController
 	/**
 	 * Controller entry point for M8138 My RMAs Action
 	 */
-	@RequestMapping(value = {"/m8138MyRMAsAction", "/m8138MyRMAsAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m8138MyRMAsAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m8138MyRMAsForm") M8138MyRMAsActionForm form, HttpServletRequest request,
 						  HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

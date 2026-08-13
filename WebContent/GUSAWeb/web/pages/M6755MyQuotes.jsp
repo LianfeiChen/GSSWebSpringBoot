@@ -19,7 +19,7 @@
 			$('#m6755MyQuotesForm').submit();
 		}
 		else{
-			$('#m6755MyQuotesForm')[0].action="m6750Action.do";
+			$('#m6755MyQuotesForm')[0].action="m6750Action";
 			$('#sub').val('btnEnterQuotationApproved');
 		    //document.forms[0].target="_self";
 			$('#strQuotationSysID').val(quoteId);

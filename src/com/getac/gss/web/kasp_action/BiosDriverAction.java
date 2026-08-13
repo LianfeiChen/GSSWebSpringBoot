@@ -37,7 +37,7 @@ public class BiosDriverAction extends GSSBaseController {
 	/**
 	 * Controller entry point for BiosDriver Action
 	 */
-	@RequestMapping(value = {"/biosDriverAction", "/biosDriverAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/biosDriverAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("biosDriverActionForm") BiosDriverActionForm form, HttpServletRequest request,
 						  HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

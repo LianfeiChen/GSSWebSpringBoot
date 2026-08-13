@@ -43,7 +43,7 @@ div#popupGDPR {
 						$('#wrapper').show();
 					}
 				}
-				callJQueryAjax("${ctx}/M1110action.do", param, fnCallBack, "Fail to Update System!");
+				callJQueryAjax("${ctx}/M1110action", param, fnCallBack, "Fail to Update System!");
 			});
 			$('button[name="btnGDPRDecline"]').click(function(){
 				$('#gdprAgreed').val('N');

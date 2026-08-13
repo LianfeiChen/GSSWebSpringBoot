@@ -121,7 +121,7 @@
 
 																		<tr>
 																			<td><a
-																				href="${ctx}/m8130SearchAction.do?functionId=showRMASummary&rma_line_sys_id=${rmaItem.RMA_LINE_SYS_ID}">${rmaItem.RMA_LINE_SYS_ID}</a></td>
+																				href="${ctx}/m8130SearchAction?functionId=showRMASummary&rma_line_sys_id=${rmaItem.RMA_LINE_SYS_ID}">${rmaItem.RMA_LINE_SYS_ID}</a></td>
 																			<td>${rmaItem.RMA_TYPE}</td>
 																		    <c:if test="${not empty isVWLogin}">
 																			<td>${rmaItem.CUSTOMER_DEF_RMA}</td>
@@ -182,7 +182,7 @@
 														<tbody>
 															<tr>
 																<td><a
-																	href="${ctx}/m8130SearchAction.do?functionId=showRMASummary&rma_line_sys_id=${rmaItem.RMA_LINE_SYS_ID}">
+																	href="${ctx}/m8130SearchAction?functionId=showRMASummary&rma_line_sys_id=${rmaItem.RMA_LINE_SYS_ID}">
 																		${rmaItem.RMA_LINE_SYS_ID}</a></td>
 																<td>${rmaItem.RMA_TYPE}</td>
 																<td>${rmaItem.SERIAL_NUMBER}</td>

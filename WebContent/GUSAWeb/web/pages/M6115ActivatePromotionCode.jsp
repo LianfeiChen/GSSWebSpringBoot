@@ -93,7 +93,7 @@
 
 						<div class="white-box content-box">
 							<div id="exampleValidator" class="wizard">
-								<html:form action="/activatePSS.do"
+								<html:form action="/activatePSS"
 									styleId="m6115ActivatePSSActionForm"
 									styleClass="form-horizontal" method="post">
 									<div class="border-box">

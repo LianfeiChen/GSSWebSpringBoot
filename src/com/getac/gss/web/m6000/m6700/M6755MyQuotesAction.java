@@ -57,7 +57,7 @@ public class M6755MyQuotesAction extends GSSBaseController
 	/**
 	 * Controller entry point for M6755 My Quotes Action
 	 */
-	@RequestMapping(value = {"/m6755MyQuotesAction", "/m6755MyQuotesAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m6755MyQuotesAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m6755MyQuotesForm") M6755MyQuotesActionForm form, HttpServletRequest request,
 						  HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

@@ -54,7 +54,7 @@ public class M3346CreateVideoSwapRMAAction extends GSSBaseController
 	/**
 	 * Controller entry point for M3346 Create Video Swap RMA Action
 	 */
-	@RequestMapping(value = {"/m3346CreateVideoSwapRMAAction", "/m3346CreateVideoSwapRMAAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m3346CreateVideoSwapRMAAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m3344CreateAESRMAForm") M3344CreateAESRMAActionForm form, HttpServletRequest request,
 						  HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

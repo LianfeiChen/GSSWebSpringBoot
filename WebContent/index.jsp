@@ -55,7 +55,7 @@
 
 			function newuser()
 			{
-				document.forms[0].action = "${ctx}/M1110action.do?method=init";
+				document.forms[0].action = "${ctx}/M1110action?method=init";
 				document.forms[0].target = "_self";
 				document.forms[0].submit();
 			}
@@ -131,7 +131,7 @@
 										<div class="warning font16"> <mtag:message key="WEB.home.LoginFailure"/> </div>
 									</c:if>
 									<a href="javascript:newuser()"  class="info"><mtag:message key="WEB.home.newUser"/></a>
-									<span class="info_line">|</span><a href="${ctx}/M1112action.do?method=show" class="info"><mtag:message key="WEB.M1112.Desc1"/></a>
+									<span class="info_line">|</span><a href="${ctx}/M1112action?method=show" class="info"><mtag:message key="WEB.M1112.Desc1"/></a>
 									<span class="info_line">|</span><a href="javascript:void(0)" onclick="jQuery(document).find('#howtopopup, #shade').fadeIn('slow');" class="info"><mtag:message key="WEB.homt.newIdTip"/></a>
 								</td></tr>
 							</table>

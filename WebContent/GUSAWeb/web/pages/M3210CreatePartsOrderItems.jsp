@@ -58,7 +58,7 @@
 				selfMaintainPartId : sfPartId
 			};
 			jQuery.ajax({
-				url : "m3210CreatePartsOrderAction.do",
+				url : "m3210CreatePartsOrderAction",
 				type : "post",
 				dataType : "json",
 				data : param,
@@ -104,7 +104,7 @@
 					</div>
 					<div class="col-lg-9 col-sm-8 col-md-8 col-xs-12">
 						<ol class="breadcrumb">
-							<li><a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutOrderItems"><mtag:message
+							<li><a href="${ctx}/m3210CreatePartsOrderAction?method=layoutOrderItems"><mtag:message
 		key="WEB.M1110ADDMODIFYBRANCH.HOME" /><!-- Home--></a></li>
 							<li class="active"><mtag:message key="${not isVWLogin?'WEB.M1801SEARCHSN.ORDER_PARTS':'WEB.M3342CREATEVWRMA.SELF_MAINTENANCE'}" /></li>
 						</ol>
@@ -189,11 +189,11 @@
 									</div>
 
 									<div class="col-md-6 text-right">
-										<a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutOrderItems">
+										<a href="${ctx}/m3210CreatePartsOrderAction?method=layoutOrderItems">
 											<button  type="button" class="btn btn-inverse waves-effect waves-light">
 												<span><mtag:message key="WEB.M3210CREATEPARTSORDERITEMS.SELECT_ANOTHER_MODEL"/><!--Select Another Model--></span> <i class="fa fa-laptop m-l-5"></i>
 											</button>
-										</a> <a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutCart">
+										</a> <a href="${ctx}/m3210CreatePartsOrderAction?method=layoutCart">
 											<button  type="button" class="btn btn-danger waves-effect waves-light">
 												<span><mtag:message key="WEB.M3210CREATEPARTSORDERITEMS.CHECKOUT"/><!--Checkout--></span> <i class="fa fa-credit-card m-l-5"></i>
 											</button>
@@ -230,11 +230,11 @@
 						<div class="col-lg-12 pull-left">
 
 							<div class="pull-right m-t-20">
-								<a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutOrderItems">
+								<a href="${ctx}/m3210CreatePartsOrderAction?method=layoutOrderItems">
 									<button  type="button"  class="btn btn-inverse waves-effect waves-light">
 										<span><mtag:message key="WEB.M3210CREATEPARTSORDERITEMS.SELECT_ANOTHER_MODEL"/><!--Select Another Model--></span> <i class="fa fa-laptop m-l-5"></i>
 									</button>
-								</a> <a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutCart">
+								</a> <a href="${ctx}/m3210CreatePartsOrderAction?method=layoutCart">
 									<button type="button" class="btn btn-danger waves-effect waves-light">
 										<span><mtag:message key="WEB.M3210CREATEPARTSORDERITEMS.CHECKOUT"/><!--Checkout--></span> <i class="fa fa-credit-card m-l-5"></i>
 									</button>

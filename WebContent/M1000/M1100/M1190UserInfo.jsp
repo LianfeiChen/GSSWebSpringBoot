@@ -150,7 +150,7 @@ table
 				method : "checkUsername",
 				username: username
 			};		
-		callJQueryAjax("commonAjaxAction.do", param, setUserInfo, "Fail to verify username!" );
+		callJQueryAjax("commonAjaxAction", param, setUserInfo, "Fail to verify username!" );
 	}
 	var oldUsername="${M1190ActionForm.username}";
 	function setUserInfo(vResult) {

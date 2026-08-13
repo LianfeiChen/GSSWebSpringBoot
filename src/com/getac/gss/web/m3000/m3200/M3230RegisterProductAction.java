@@ -43,7 +43,7 @@ public class M3230RegisterProductAction extends GSSBaseController
 	/**
 	 * Controller entry point for M3230 Register Product Action
 	 */
-	@RequestMapping(value = {"/m3230RegisterProductAction", "/m3230RegisterProductAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m3230RegisterProductAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m3230RegisterProductForm") M3230RegisterProductActionForm form, HttpServletRequest request,
 						  HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

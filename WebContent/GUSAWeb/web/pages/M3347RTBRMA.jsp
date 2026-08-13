@@ -42,7 +42,7 @@
 		<div id="page-wrapper">
 			<div class="container-fluid">
 				<!-- Crom update add enctype="multipart/form-data" -->
-				<html:form styleId="M3347ActionForm" action="/M3347Action.do" method="POST" >
+				<html:form styleId="M3347ActionForm" action="/M3347Action" method="POST" >
 					<table style="width: 100%;" class="normal" border="1">
 						<c:if test="${M3347ActionForm.rmaType=='AES'}">
 							<caption>
@@ -420,7 +420,7 @@
 				else
 					$('#M3347ActionForm').submit();
 			}
-			callJQueryAjax("M3347Action.do", param, checkTPMBack, "Fail to Get Category!");
+			callJQueryAjax("M3347Action", param, checkTPMBack, "Fail to Get Category!");
 		}
 		function confirmTPM(){
 			//set tpm
@@ -497,7 +497,7 @@
 				rmaGroup : document.all.rma_group.value,
 				lang : sLang
 			};
-			callJQueryAjax("commonAjaxAction.do", param, setCategoryList, "Fail to Get Category!");
+			callJQueryAjax("commonAjaxAction", param, setCategoryList, "Fail to Get Category!");
 
 		}
 		function setCategoryList(vResult) {
@@ -531,7 +531,7 @@
 				method : "getModelList",
 				categoryId : productType
 			};
-			callJQueryAjax("commonAjaxAction.do", param, setModelList, "Fail to Get Model List!");
+			callJQueryAjax("commonAjaxAction", param, setModelList, "Fail to Get Model List!");
 		}
 
 		function getDockingModelList(productType) {
@@ -567,7 +567,7 @@
 					method : "getAddress",
 					addressId : shippaddressid
 				};
-				callJQueryAjax("commonAjaxAction.do", param, callBackAddress, "Fail to Get Address Detail!");
+				callJQueryAjax("commonAjaxAction", param, callBackAddress, "Fail to Get Address Detail!");
 			}
 		}
 
@@ -603,7 +603,7 @@
 					method : "getUnitInfoBySn",
 					sn : sn
 				};
-				callJQueryAjax("commonAjaxAction.do", param, callbackModelInfo, "Fail to Get Unit Info by Sn!");
+				callJQueryAjax("commonAjaxAction", param, callbackModelInfo, "Fail to Get Unit Info by Sn!");
 
 				if ($('#rmaType').val() == 'AES') {
 					//check AES 
@@ -611,7 +611,7 @@
 						method : "checkAdvancedExchangeSevice",
 						sn : sn
 					};
-					callJQueryAjax("commonAjaxAction.do", param, callbackAESService,
+					callJQueryAjax("commonAjaxAction", param, callbackAESService,
 						"Fail to check Advance Exchange Warranty!");
 				}
 
@@ -629,13 +629,13 @@
 				country : pickupCountry,
 				serialnumber : sn
 			};
-			callJQueryAjax("M3347Action.do", param, callbackForCarService);
+			callJQueryAjax("M3347Action", param, callbackForCarService);
 
 			var checkIsAlreadyCarRMAParam = {
 				sub : "checkIsAlreadyCarRMA",
 				serialnumber : sn
 			};
-			callJQueryAjax("M3347Action.do", checkIsAlreadyCarRMAParam, callbackCheckIsAlreadyCarRMA);
+			callJQueryAjax("M3347Action", checkIsAlreadyCarRMAParam, callbackCheckIsAlreadyCarRMA);
 
 		}
 

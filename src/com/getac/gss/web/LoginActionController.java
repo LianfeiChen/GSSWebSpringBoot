@@ -39,7 +39,7 @@ public class LoginActionController {
         this.loginBean = loginBean;
     }
 
-    @RequestMapping(value = {"/loginAction", "/loginAction.do"}, method = {RequestMethod.GET, RequestMethod.POST})
+    @RequestMapping(value="/loginAction", method = {RequestMethod.GET, RequestMethod.POST})
     public void loginAction(HttpServletRequest request, HttpServletResponse response) throws IOException, SQLException, ServletException {
         DBBean db = dbBeanSupplier.get();
         JSONObject root = new JSONObject();
@@ -90,7 +90,7 @@ public class LoginActionController {
                     nextPage = loginBean.calcNextPage(db, empSysId, session, request, true);
                     MSSAction.getLang(request, session);
                 } else {
-                    nextPage = "/index.jsp";
+                    nextPage = "/index";
                 }
             } else if("doLogin".equals(sub)) {
                 processLogin(db, username, password, session, request,response);
@@ -101,7 +101,7 @@ public class LoginActionController {
                 if(null!=empSysId) {
                     nextPage = loginBean.calcNextPage(dbBeanSupplier.get(), empSysId, session, request, false);
                 }
-                else nextPage = "/index.jsp";
+                else nextPage = "/index";
             }
 
             db.commit();

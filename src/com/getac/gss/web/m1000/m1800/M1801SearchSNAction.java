@@ -49,7 +49,7 @@ public class M1801SearchSNAction extends GSSBaseController
 	/**
 	 * Controller entry point for M1801 Search SN Action
 	 */
-	@RequestMapping(value = {"/m1801SearchSNAction", "/m1801SearchSNAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m1801SearchSNAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m1801SearchSNForm") M1801SearchSNActionForm form, HttpServletRequest request,
 						  HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

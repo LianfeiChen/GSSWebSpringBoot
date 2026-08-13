@@ -55,7 +55,7 @@ function updateProblemList(problemCtrlId, primaryFault){
 				specialSerialNumber:$('#specialSerialNumber').val()
 			};
 		jQuery.ajax({
-		    url: "m3342CreateVWRMAAction.do",
+		    url: "m3342CreateVWRMAAction",
 		    type: "post",
 	        dataType: "json",
 	        data: param,

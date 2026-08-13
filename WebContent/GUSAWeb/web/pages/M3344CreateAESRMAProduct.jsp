@@ -63,7 +63,7 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-								<html:form action="/m3344CreateAESRMAAction.do" styleId="m3344CreateAESRMAForm"
+								<html:form action="/m3344CreateAESRMAAction" styleId="m3344CreateAESRMAForm"
 									styleClass="form-horizontal" method="post">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">

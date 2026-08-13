@@ -93,14 +93,14 @@
 	//goto new user page
 	function newuser() 
 	{
-		document.forms[0].action = "${ctx}/M1110action.do?method=init";
+		document.forms[0].action = "${ctx}/M1110action?method=init";
 		document.forms[0].target = "_self";
 		document.forms[0].submit();
 		//window.open("${SUPPORT_SITE_URL}/Portal/Index?code="+getLang()+"&type=register");
 	}
 	//go to forget password page
 	function forgetPwd(){
-		location.href="${ctx}/M1112action.do?method=show";
+		location.href="${ctx}/M1112action?method=show";
 		//window.open("${SUPPORT_SITE_URL}/Portal/Index?code="+getLang()+"&type=forget");	
 	}
 

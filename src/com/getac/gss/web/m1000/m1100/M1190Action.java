@@ -42,7 +42,7 @@ public class M1190Action extends GSSBaseController
 	/**
 	 * Controller entry point for M1190 Action
 	 */
-	@RequestMapping(value = {"/M1190Action", "/M1190Action.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/M1190Action", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("M1190ActionForm") M1190ActionForm form, HttpServletRequest request,
 						  HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

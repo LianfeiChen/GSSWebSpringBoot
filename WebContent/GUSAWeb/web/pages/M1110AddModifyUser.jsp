@@ -26,7 +26,7 @@
 			method : "checkUsername",
 			username : username
 		};
-		callJQueryAjax("commonAjaxAction.do", param, setUserInfo,
+		callJQueryAjax("commonAjaxAction", param, setUserInfo,
 				"Fail to verify username!");
 	}
 	var oldUsername = "${M1110ActionForm.username}";
@@ -78,7 +78,7 @@
 <div class="tab-pane active" id="home">
 
 <div class="clearfix"></div>
-<form:form action="${ctx}/M1110action.do" id="M1110ActionForm" 	cssClass="form-horizontal form-material" method="post" modelAttribute="M1110ActionForm">
+<form:form action="${ctx}/M1110action" id="M1110ActionForm" 	cssClass="form-horizontal form-material" method="post" modelAttribute="M1110ActionForm">
 	<c:if test="${not empty M1110ActionForm.message}">
 		<div class="text-danger">${M1110ActionForm.message}</div>
 	</c:if>

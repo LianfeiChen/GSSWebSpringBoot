@@ -38,7 +38,7 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3342CreateVWRMAAction.do" styleId="m3342CreateVWRMAForm" styleClass="form-horizontal"
+								<html:form action="/m3342CreateVWRMAAction" styleId="m3342CreateVWRMAForm" styleClass="form-horizontal"
 									method="post">
 									<div class="wizard-content" id="divPrint">
 										<div class="wizard-pane active" role="tabpanel">

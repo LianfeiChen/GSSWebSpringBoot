@@ -63,7 +63,7 @@ public class M3210CreatePartsOrderAction extends GSSBaseController
 		"m3210CreateAccPartsOrderItems", "GUSAWeb/web/pages/M3210CreateAccPartsOrderItems"
 	);
 
-	@RequestMapping(value = {"/m3210CreatePartsOrderAction", "/m3210CreatePartsOrderAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m3210CreatePartsOrderAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m3210CreatePartsOrderForm") M3210CreatePartsOrderActionForm form,
 						 HttpServletRequest request, HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

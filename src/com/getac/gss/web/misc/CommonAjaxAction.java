@@ -27,7 +27,7 @@ import org.json.JSONObject;
 @Controller
 public class CommonAjaxAction extends GSSBaseController
 {
-	@RequestMapping(value = {"/commonAjaxAction", "/commonAjaxAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/commonAjaxAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("commonAjaxForm") CommonAjaxActionForm form,
 			HttpServletRequest request, HttpServletResponse response) {
 		super.execute(form, request, response);

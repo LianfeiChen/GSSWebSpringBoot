@@ -81,7 +81,7 @@ public class MSSAction extends DispatchAction
 			{
 				request.setAttribute("message",
 					"<center><font color=red>Login Session is Lost, please login again!</p></center>");
-				fw = new ActionForward("/index.jsp");//mapping.findForward("/index.jsp");
+				fw = new ActionForward("/index");//mapping.findForward("/index.jsp");
 			}
 
 			else

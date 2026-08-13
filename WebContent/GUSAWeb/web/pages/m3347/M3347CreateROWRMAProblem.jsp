@@ -46,7 +46,7 @@ function updateProblemList(primaryFault){
 				pn: '${m3347CreateROWRMAForm.pn}',
 			};
 		jQuery.ajax({
-		    url: "m3340CreateRMAAction.do",
+		    url: "m3340CreateRMAAction",
 		    type: "post",
 	        dataType: "json",
 	        data: param,
@@ -152,7 +152,7 @@ function gotoPrevPage(){
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3347CreateROWRMAAction.do" styleId="m3347CreateROWRMAForm" styleClass="form-horizontal" method="post"  >
+								<html:form action="/m3347CreateROWRMAAction" styleId="m3347CreateROWRMAForm" styleClass="form-horizontal" method="post"  >
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">

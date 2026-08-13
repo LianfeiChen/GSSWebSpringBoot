@@ -64,7 +64,7 @@ public class M6760PaySOAction extends GSSBaseController
 	/**
 	 * Controller entry point for M6760 Pay SO Action
 	 */
-	@RequestMapping(value = {"/m6760PaySOAction", "/m6760PaySOAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m6760PaySOAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m6760PaySOActionForm") M6760PaySOActionForm form, HttpServletRequest request,
 						  HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

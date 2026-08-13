@@ -65,7 +65,7 @@
 					<!-- /.col-lg-12 -->
 				</div>
  <!-- /.row -->
-				<html:form action="/m3260CreateVideoPartsOrderAction.do" styleId="m3260CreateVideoPartsOrderForm"
+				<html:form action="/m3260CreateVideoPartsOrderAction" styleId="m3260CreateVideoPartsOrderForm"
 					styleClass="form-horizontal " method="post">
 
 					<div class="row">
@@ -113,7 +113,7 @@
 												</button>
 												&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 												<c:if test="${not empty m3260CreateVideoPartsOrderForm.videoPartsCarts}">
-												<a href="${ctx}/m3260CreateVideoPartsOrderAction.do?method=next">
+												<a href="${ctx}/m3260CreateVideoPartsOrderAction?method=next">
 													<button type="button" class="btn btn-danger" >
 														 Checkout  <i class="fa fa fa-credit-card"></i>
 													</button>

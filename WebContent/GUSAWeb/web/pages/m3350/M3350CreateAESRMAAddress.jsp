@@ -66,9 +66,9 @@ function validateAddress(){
 			postalcode: $('#postalcode').val(),
 			state: $('#state').val()
 		};		
-	//callJQueryAjax("m3340CreateRMAAction.do", param, callBackAddress, "Fail to Validate Address Detail!" );
+	//callJQueryAjax("m3340CreateRMAAction", param, callBackAddress, "Fail to Validate Address Detail!" );
 	jQuery.ajax({
-	    url: "m3340CreateRMAAction.do",
+	    url: "m3340CreateRMAAction",
 	    type: "post",
         dataType: "json",
         data: param,
@@ -114,9 +114,9 @@ function updateStateList(country)
 		}
 		$('#lblState').text('<mtag:message key="WEB.M1110ADDMODIFYBRANCH.STATE/PROVINCE"/>');
 	
-	//callJQueryAjax("m3340CreateRMAAction.do", param, callBackAddress, "Fail to Validate Address Detail!" );
+	//callJQueryAjax("m3340CreateRMAAction", param, callBackAddress, "Fail to Validate Address Detail!" );
 		jQuery.ajax({
-		    url: "m3340CreateRMAAction.do",
+		    url: "m3340CreateRMAAction",
 		    type: "post",
 	        dataType: "json",
 	        data: param,

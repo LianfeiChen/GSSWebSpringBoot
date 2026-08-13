@@ -88,7 +88,7 @@
 							<%@ include file="/GUSAWeb/web/pages/MyAccountInc.jsp"%>
 							<div class="tab-content">
 								<div class="tab-pane active" id="home">
-									<form:form action="${ctx}/m3230RegisterProductAction.do" cssClass="form-form-horizontal"
+									<form:form action="${ctx}/m3230RegisterProductAction" cssClass="form-form-horizontal"
 										id="m3230RegisterProductForm" method="post" modelAttribute="m3230RegisterProductForm">
 										<div class="col-md-12">
 											<c:if test="${not empty m3230RegisterProductForm.message}">

@@ -70,7 +70,7 @@
 										<div class="text-danger">${m3230RegisterProductForm.message}</div>
 									</c:if>
 
-									<form:form action="${ctx}/m3230RegisterProductAction.do" cssClass="form-inline" id="m3230RegisterProductForm"
+									<form:form action="${ctx}/m3230RegisterProductAction" cssClass="form-inline" id="m3230RegisterProductForm"
 										method="post" modelAttribute="m3230RegisterProductForm">
 										<div class="col-md-12">
 											<p class="p-b-20"><mtag:message key="WEB.M3230REGISTERPRODUCT.REGISTERED_MORD"/>

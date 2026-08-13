@@ -43,9 +43,9 @@ function updateProblemList(primaryFault){
 				pn: '${m3340CreateRMAForm.pn}',
 				specialSerialNumber:$('#specialSerialNumber').val()
 			};
-		//callJQueryAjax("m3340CreateRMAAction.do", param, callBackAddress, "Fail to Validate Address Detail!" );
+		//callJQueryAjax("m3340CreateRMAAction", param, callBackAddress, "Fail to Validate Address Detail!" );
 		jQuery.ajax({
-		    url: "m3340CreateRMAAction.do",
+		    url: "m3340CreateRMAAction",
 		    type: "post",
 	        dataType: "json",
 	        data: param,

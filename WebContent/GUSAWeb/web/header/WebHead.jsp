@@ -89,7 +89,7 @@
         //show FAQ page
         function showFAQPage()
         {
-            location.href = "${ctx}/m1415TechSupportFAQAction.do?method=init";
+            location.href = "${ctx}/m1415TechSupportFAQAction?method=init";
         }
     </script>
     <!--Style Switcher -->

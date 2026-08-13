@@ -151,7 +151,7 @@ table
 				method : "checkUsername",
 				username: username
 			};		
-		callJQueryAjax("commonAjaxAction.do", param, setUserInfo, "Fail to verify username!" );
+		callJQueryAjax("commonAjaxAction", param, setUserInfo, "Fail to verify username!" );
 	}
 	function setUserInfo(vResult) {
 		if(!vResult.success)
@@ -173,9 +173,9 @@ table
 				method : "getStateList",
 				country: country
 			};		
-		//callJQueryAjax("m3340CreateRMAAction.do", param, callBackAddress, "Fail to Validate Address Detail!" );
+		//callJQueryAjax("m3340CreateRMAAction", param, callBackAddress, "Fail to Validate Address Detail!" );
 		jQuery.ajax({
-		    url: "m3340CreateRMAAction.do",
+		    url: "m3340CreateRMAAction",
 		    type: "post",
 	        dataType: "json",
 	        data: param,

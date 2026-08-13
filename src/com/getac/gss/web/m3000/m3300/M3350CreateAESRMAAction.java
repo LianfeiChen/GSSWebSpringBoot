@@ -64,7 +64,7 @@ public class M3350CreateAESRMAAction extends GSSBaseController
 	 *action process, main entrance of the Action
 	 * @throws Exception
 	 */
-	@RequestMapping(value = {"/m3350CreateAESRMAAction", "/m3350CreateAESRMAAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m3350CreateAESRMAAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m3340CreateRMAForm") M3340CreateRMAActionForm form, HttpServletRequest request,
 	                      HttpServletResponse response, Model model) {
 		String fw =  super.execute(form,request, response);

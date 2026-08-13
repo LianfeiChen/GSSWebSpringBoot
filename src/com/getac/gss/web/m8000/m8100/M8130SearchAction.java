@@ -37,7 +37,7 @@ public class M8130SearchAction extends GSSBaseController
 			"m8120RMA_Summary", "M8000/M8120/M8120_RMA_Summary"
 	);
 
-	@RequestMapping(value = {"/m8130SearchAction", "/m8130SearchAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m8130SearchAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m8130ActionForm") M8130ActionForm form, HttpServletRequest request,
 			HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

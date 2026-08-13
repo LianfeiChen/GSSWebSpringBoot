@@ -50,7 +50,7 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-								<form:form action="${ctx}/m3346CreateVideoSwapRMAAction.do" id="m3344CreateAESRMAForm" cssClass="form-horizontal"
+								<form:form action="${ctx}/m3346CreateVideoSwapRMAAction" id="m3344CreateAESRMAForm" cssClass="form-horizontal"
 									method="post" modelAttribute="m3344CreateAESRMAForm">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">

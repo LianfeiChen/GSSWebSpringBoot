@@ -73,7 +73,7 @@ public class GSSBaseController
 			{
 				request.setAttribute("message",
 					"<center><font color=red>Login Session is Lost, please login again!</p></center>");
-				fw = "/index.jsp";
+				fw = "/index";
 			}
 
 			else

@@ -72,9 +72,9 @@
 					$('#divState').append('<select name="state" id="state" class="validate[required] form-control"></select>');
 				}
 				$('#lblState').text('<mtag:message key="WEB.M1110ADDMODIFYBRANCH.STATE/PROVINCE"/>');
-				//callJQueryAjax("m3340CreateRMAAction.do", param, callBackAddress, "Fail to Validate Address Detail!" );
+				//callJQueryAjax("m3340CreateRMAAction", param, callBackAddress, "Fail to Validate Address Detail!" );
 				jQuery.ajax({
-					url : "m3340CreateRMAAction.do",
+					url : "m3340CreateRMAAction",
 					type : "post",
 					dataType : "json",
 					data : param,
@@ -127,7 +127,7 @@
 					<!-- /.col-lg-12 -->
 				</div>
  <!-- /.row -->
-				<html:form action="/m3260CreateVideoPartsOrderAction.do" styleId="m3260CreateVideoPartsOrderForm" styleClass="form-horizontal " method="post">
+				<html:form action="/m3260CreateVideoPartsOrderAction" styleId="m3260CreateVideoPartsOrderForm" styleClass="form-horizontal " method="post">
 
 					<div class="row">
 						<div class="col-md-9 col-lg-9 col-sm-7">

@@ -68,7 +68,7 @@
 
 									<div class="clearfix"></div>
 									<hr>
-									<form:form action="${ctx}/M1110action.do" id="M1110ActionForm" cssClass="form-horizontal form-material"
+									<form:form action="${ctx}/M1110action" id="M1110ActionForm" cssClass="form-horizontal form-material"
 										method="post" modelAttribute="M1110ActionForm">
 										<table class="table">
 											<caption>

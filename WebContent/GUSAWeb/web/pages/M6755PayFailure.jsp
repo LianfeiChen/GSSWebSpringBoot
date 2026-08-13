@@ -44,7 +44,7 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/MyAccountInc.jsp"%>
-								<html:form action="/m6755MyQuotesAction.do" styleId="m6755MyQuotesForm" styleClass="form-horizontal" method="post">
+								<html:form action="/m6755MyQuotesAction" styleId="m6755MyQuotesForm" styleClass="form-horizontal" method="post">
 									<div class="wizard-content" >
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="text-center font_orange">

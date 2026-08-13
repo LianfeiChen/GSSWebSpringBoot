@@ -55,7 +55,7 @@ public class M3344CreateAESRMAAction extends GSSBaseController
 			"m3344CreateAESRMASuccessMail", "/M3000/M3300/M3344CreateAESRMASuccessMail"
 	);
 
-	@RequestMapping(value = {"/m3344CreateAESRMAAction", "/m3344CreateAESRMAAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m3344CreateAESRMAAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m3344CreateAESRMAForm") M3344CreateAESRMAActionForm form, HttpServletRequest request,
 			HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

@@ -40,7 +40,7 @@ padding:5px;
 	<c:if test="${not empty errorMessage}"> 
 	<div class="errorMessage">${errorMessage}</div>
 	</c:if>	
-	<form method=POST action="${ctx}/M1112action.do?method=send" onsubmit="return checkform()">
+	<form method=POST action="${ctx}/M1112action?method=send" onsubmit="return checkform()">
 		<table style="border: 0px; border-spacing: 0px;">
 			<tr>
 				<td colspan=2><font face=Arial size=2 color=0000FF><b><mtag:message key="WEB.M1112.Desc1" />?</b></font></td>

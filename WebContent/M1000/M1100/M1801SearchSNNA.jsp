@@ -58,9 +58,9 @@ if(typeof(nobootstrap)=="undefined" || nobootstrap==false){
 			username : $('#userName').val(),
 			password : $('#passWord').val()
 		};
-		//callJQueryAjax("m3340CreateRMAAction.do", param, callBackAddress, "Fail to Validate Address Detail!" );
+		//callJQueryAjax("m3340CreateRMAAction", param, callBackAddress, "Fail to Validate Address Detail!" );
 		jQuery.ajax({
-			url : "loginAction.do",
+			url : "loginAction",
 			type : "post",
 			dataType : "json",
 			data : param,
@@ -210,17 +210,17 @@ p.m-b-30 {
 								<c:if test="${not empty m1801SearchSNForm.standardWarrantyList}">
 								<div class="form-group text-right">
 									<c:if test="${cookie.NACountry.value =='CA'}">
-										<a href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3340&sn=${m1801SearchSNForm.sn}">
+										<a href="${ctx}/m3340CreateRMAAction?method=layoutProduct&funcId=M3340&sn=${m1801SearchSNForm.sn}">
 											<button type="button" class="btn waves-effect waves-light btn-danger btn-custom collapseble" onclick="gotoAUrl(this)">Create Service Request</button>
 										</a>
 									</c:if>
 									<c:if test="${cookie.NACountry.value =='US'}">
 										<c:if test="${m1801SearchSNForm.standardWarrantyList[0].IOW=='0' }">
-											<a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutOrderItems&sn=${m1801SearchSNForm.sn}">
+											<a href="${ctx}/m3210CreatePartsOrderAction?method=layoutOrderItems&sn=${m1801SearchSNForm.sn}">
 												<button type="button" onclick="gotoAUrl(this)" class="btn waves-effect waves-light btn-danger btn-custom collapseble">Order Parts</button>
 											</a> &nbsp; &nbsp;
 											<c:if test="${m1801SearchSNForm.isPilotRunSN=='1'}">
-												<a href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3340&sn=${m1801SearchSNForm.sn}">
+												<a href="${ctx}/m3340CreateRMAAction?method=layoutProduct&funcId=M3340&sn=${m1801SearchSNForm.sn}">
 													<button type="button" class="btn waves-effect waves-light btn-danger btn-custom collapseble" onclick="gotoAUrl(this)">Create Service Request</button>
 												</a>
 											</c:if>
@@ -231,7 +231,7 @@ p.m-b-30 {
 											</c:if>
 										</c:if>
 										<c:if test="${m1801SearchSNForm.standardWarrantyList[0].IOW!='0' }">
-											<a href="${ctx}/m3340CreateRMAAction.do?method=layoutProduct&funcId=M3340&sn=${m1801SearchSNForm.sn}">
+											<a href="${ctx}/m3340CreateRMAAction?method=layoutProduct&funcId=M3340&sn=${m1801SearchSNForm.sn}">
 												<button type="button" class="btn waves-effect waves-light btn-danger btn-custom collapseble" onclick="gotoAUrl(this)">Create Service Request</button>
 											</a>
 										</c:if>

@@ -45,7 +45,7 @@ public class M6780PayGUKQuoteAction extends GSSBaseController
 	/**
 	 * Controller entry point for M6780 Pay GUK Quote Action
 	 */
-	@RequestMapping(value = {"/m6780PayGUKQuoteAction", "/m6780PayGUKQuoteAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m6780PayGUKQuoteAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m6780PayGUKQuoteActionForm") M6780PayGUKQuoteActionForm form, HttpServletRequest request,
 						  HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

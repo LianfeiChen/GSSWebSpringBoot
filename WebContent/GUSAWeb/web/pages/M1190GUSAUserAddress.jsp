@@ -77,7 +77,7 @@
 					state: state
 				};		
 			jQuery.ajax({
-			    url: "m3340CreateRMAAction.do",
+			    url: "m3340CreateRMAAction",
 			    type: "post",
 		        dataType: "json",
 		        data: param,
@@ -134,7 +134,7 @@
 							<%@ include file="/GUSAWeb/web/pages/MyAccountInc.jsp"%>
 							<div class="tab-content">
 								<div class="tab-pane active" id="home">
-									<form:form action="${ctx}/M1190Action.do" id="M1190ActionForm" cssClass="form-horizontal form-material"
+									<form:form action="${ctx}/M1190Action" id="M1190ActionForm" cssClass="form-horizontal form-material"
 										method="post" modelAttribute="M1190ActionForm" >
 										<div class="col-md-6">
 											<div class="form-group">

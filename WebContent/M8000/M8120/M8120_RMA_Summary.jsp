@@ -73,7 +73,7 @@ body
 </head>
 <body >
 
-<form:form action="${ctx}/m8138MyRMAsAction.do" method="post" modelAttribute="m8138MyRMAsForm">
+<form:form action="${ctx}/m8138MyRMAsAction" method="post" modelAttribute="m8138MyRMAsForm">
 	<input type="hidden" name="method" value="init" >
   <table   border="1" class="normal">
     <tr>
@@ -306,7 +306,7 @@ body
 	  <c:if test="${not empty m8130ActionForm.rmaDetail.AP_4KHH_FILE_ID}">
 	  <tr>
 		  <td class="label2">Autopilot 4KHH</td>
-		  <td colspan="3" class="field2"><a href="${ctx}/m8138MyRMAsAction.do?method=download4KHH&fileId=${m8130ActionForm.rmaDetail.AP_4KHH_FILE_ID}">
+		  <td colspan="3" class="field2"><a href="${ctx}/m8138MyRMAsAction?method=download4KHH&fileId=${m8130ActionForm.rmaDetail.AP_4KHH_FILE_ID}">
 		  	<mtag:message key="WEB.M3230REGISTERPRODUCT.DOWNLOAD"/></a></td>
 	  </tr>
 	  </c:if>

@@ -70,19 +70,6 @@
 								<h1 class="entry-title page-header"><!--Parts Replace Manuals  --><mtag:message key="WEB.USERMANUALS.PARTS" /></h1>
 							</header>
 							<div class="entry-content" id="divManualList">
-								<!-- 
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=A140_SM_Manual" id="aManualA140"><mtag:message key="WEB.USERMANUALS.B300" /></a></h3>
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=B300_SM_Manual"><!-- B300 Self Maintain Manual -- ><mtag:message key="WEB.USERMANUALS.B300" /></a></h3>
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=F110_SM_Manual"><!-- F110 Self Maintain Manual -- ><mtag:message key="WEB.USERMANUALS.F110" /></a></h3>
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=MX50_SM_Manual" id="aManualMX50"><mtag:message key="WEB.USERMANUALS.B300" /></a></h3>
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=RX10_SM_Manual"><!--RX10 Self Maintain Manual  -- ><mtag:message key="WEB.USERMANUALS.RX10" /></a></h3>
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=S400_SM_Manual"><!-- S400 Self Maintain Manual -- ><mtag:message key="WEB.USERMANUALS.S400" /></a></h3>
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=S410_SM_Manual"><!-- S410 Self Maintain Manual -- ><mtag:message key="WEB.USERMANUALS.S410" /></a></h3>
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=T800_SM_Manual"><!-- T800 Self Maintain Manual -><mtag:message key="WEB.USERMANUALS.T800" /></a></h3>
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=V110_SM_Manual"><!--  V110 Self Maintain Manual-- ><mtag:message key="WEB.USERMANUALS.V110" /></a></h3>
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=X500_SM_Manual"><!-- X500 Self Maintain Manual -- ><mtag:message key="WEB.USERMANUALS.X500" /></a></h3>
-								<h3><a href="/MSS/downloadFileAction.do?REFERENCE_ID=ZX70_SM_Manual" id="aManualZX70"><mtag:message key="WEB.USERMANUALS.B300" /></a></h3>
-								 -->
 							</div>
 
 							<div class="clear"></div>

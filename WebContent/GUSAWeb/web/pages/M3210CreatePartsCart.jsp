@@ -84,13 +84,13 @@
 											</table>
 											<hr>
 											<div class="pull-right">
-												<a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutOrderItems">
+												<a href="${ctx}/m3210CreatePartsOrderAction?method=layoutOrderItems">
 													<button type="button" class="btn btn-default">
 														<i class="fa fa-arrow-left"></i><mtag:message key="WEB.M3210CREATEPARTSCART.CONTINUE_BROWSING"/><!--Continue browsing--> 
 													</button>
 												</a>
 												<c:if test="${not empty m3210CreatePartsOrderForm.orderedItemList}"> 
-												<a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutAddress">
+												<a href="${ctx}/m3210CreatePartsOrderAction?method=layoutAddress">
 													<button type="button" class="btn btn-danger" >
 														<mtag:message key="WEB.M3210CREATEPARTSORDERITEMS.CHECKOUT"/><!--Checkout--> <i class="fa fa fa-credit-card"></i>
 													</button>
@@ -110,7 +110,7 @@
 								<h2>${fn:length(m3210CreatePartsOrderForm.orderedItemList)}</h2>
 								<hr>
 								<c:if test="${not empty m3210CreatePartsOrderForm.orderedItemList}">
-								<a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutAddress">
+								<a href="${ctx}/m3210CreatePartsOrderAction?method=layoutAddress">
 									<button type="button" class="btn btn-danger font-12">
 										<mtag:message key="WEB.M3210CREATEPARTSORDERITEMS.CHECKOUT"/><!--Checkout--> <i class="fa fa fa-credit-card"></i>
 									</button>

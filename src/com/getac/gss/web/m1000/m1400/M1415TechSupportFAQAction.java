@@ -34,7 +34,7 @@ public class M1415TechSupportFAQAction extends GSSBaseController {
 	/**
 	 * Controller entry point for M1415 Tech Support FAQ Action
 	 */
-	@RequestMapping(value = {"/m1415TechSupportFAQAction", "/m1415TechSupportFAQAction.do"}, method = { RequestMethod.POST, RequestMethod.GET })
+	@RequestMapping(value = "/m1415TechSupportFAQAction", method = { RequestMethod.POST, RequestMethod.GET })
 	public String execute(@ModelAttribute("m1415TechSupportFAQForm") M1415TechSupportFAQActionForm form, HttpServletRequest request,
 						  HttpServletResponse response, Model model) {
 		String fw = super.execute(form, request, response);

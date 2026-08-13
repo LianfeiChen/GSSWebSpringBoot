@@ -44,7 +44,7 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-											<form:form action="${ctx}/m1801SearchSNAction.do" id="m1801SearchSNForm" cssClass="form-horizontal"
+											<form:form action="${ctx}/m1801SearchSNAction" id="m1801SearchSNForm" cssClass="form-horizontal"
 												method="post" modelAttribute="m1801SearchSNForm" onsubmit="return checkSearch();">
 									<div class="wizard-pane active" role="tabpanel">
 
@@ -149,11 +149,11 @@
 													<c:if test="${not empty m1801SearchSNForm.standardWarrantyList}">
 														<div class="form-group text-right">
 															<c:if test="${org_country=='CANADA' or country_group=='EEA'}">  
-															<a href="${ctx}/${not isVWLogin?'m3340CreateRMAAction.do':'m3342CreateVWRMAAction.do'}?method=layoutProduct&funcId=M3340&sn=${m1801SearchSNForm.sn}">
+															<a href="${ctx}/${not isVWLogin?'m3340CreateRMAAction':'m3342CreateVWRMAAction'}?method=layoutProduct&funcId=M3340&sn=${m1801SearchSNForm.sn}">
 																<button type="button" class="btn btn-danger"><mtag:message key="WEB.M1801SEARCHSN.CREATE_MRA"/><!--Create RMA--></button></a>
 															</c:if>	
 															<c:if test="${(m1801SearchSNForm.standardWarrantyList[0].IOW=='0' and org_country=='USA' and isGSS2=='true') or country_group=='EEA' }" >
-															<a href="${ctx}/m3210CreatePartsOrderAction.do?method=layoutOrderItems&sn=${m1801SearchSNForm.sn}"> 
+															<a href="${ctx}/m3210CreatePartsOrderAction?method=layoutOrderItems&sn=${m1801SearchSNForm.sn}">
 																<button type="button"  class="btn btn-danger">
 																<mtag:message key="${not isVWLogin?'WEB.M1801SEARCHSN.ORDER_PARTS':'WEB.M3342CREATEVWRMA.SELF_MAINTENANCE'}" />
 																</button></a>

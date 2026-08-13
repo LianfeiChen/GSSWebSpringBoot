@@ -42,7 +42,7 @@
 				tpmOrgId: $('#tpmOrgId').val()
 			};
 			jQuery.ajax({
-				url : "m3260CreateVideoPartsOrderAction.do",
+				url : "m3260CreateVideoPartsOrderAction",
 				type : "post",
 				dataType : "json",
 				data : param,
@@ -111,7 +111,7 @@
 									</form:select>
 									<div class="pull-right">
 
-										<a href="${ctx}/m3260CreateVideoPartsOrderAction.do?method=checkOut">
+										<a href="${ctx}/m3260CreateVideoPartsOrderAction?method=checkOut">
 											<button type="button" class="btn btn-default " >
 												Checkout  <i class="fa fa fa-credit-card"></i>
 											</button>
@@ -156,7 +156,7 @@
 											<hr>
 											<div class="pull-right">
 
-												<a href="${ctx}/m3260CreateVideoPartsOrderAction.do?method=checkOut">
+												<a href="${ctx}/m3260CreateVideoPartsOrderAction?method=checkOut">
 													<button type="button" class="btn btn-danger" >
 														 Checkout  <i class="fa fa fa-credit-card"></i>
 													</button>

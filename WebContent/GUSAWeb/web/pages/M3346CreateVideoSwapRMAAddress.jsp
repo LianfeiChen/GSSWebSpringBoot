@@ -72,9 +72,9 @@ function validateAddress(){
 			postalcode: $('#postalcode').val(),
 			state: $('#state').val()
 		};		
-	//callJQueryAjax("m3344CreateAESRMAAction.do", param, callBackAddress, "Fail to Validate Address Detail!" );
+	//callJQueryAjax("m3344CreateAESRMAAction", param, callBackAddress, "Fail to Validate Address Detail!" );
 	jQuery.ajax({
-	    url: "m3340CreateRMAAction.do",
+	    url: "m3340CreateRMAAction",
 	    type: "post",
         dataType: "json",
         data: param,
@@ -103,9 +103,9 @@ function updateStateList(country)
 			method : "getStateList",
 			country: country
 		};		
-	//callJQueryAjax("m3344CreateAESRMAAction.do", param, callBackAddress, "Fail to Validate Address Detail!" );
+	//callJQueryAjax("m3344CreateAESRMAAction", param, callBackAddress, "Fail to Validate Address Detail!" );
 	jQuery.ajax({
-	    url: "m3340CreateRMAAction.do",
+	    url: "m3340CreateRMAAction",
 	    type: "post",
         dataType: "json",
         data: param,

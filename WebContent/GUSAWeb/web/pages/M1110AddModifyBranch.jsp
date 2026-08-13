@@ -63,7 +63,7 @@
 				method : "checkUsername",
 				username : username
 			};
-			callJQueryAjax("commonAjaxAction.do", param, setUserInfo,
+			callJQueryAjax("commonAjaxAction", param, setUserInfo,
 					"Fail to verify username!");
 		}
 		function setUserInfo(vResult) {
@@ -84,10 +84,10 @@
 				method : "getStateList",
 				country : country
 			};
-			//callJQueryAjax("m3340CreateRMAAction.do", param, callBackAddress, "Fail to Validate Address Detail!" );
+			//callJQueryAjax("m3340CreateRMAAction", param, callBackAddress, "Fail to Validate Address Detail!" );
 			jQuery
 					.ajax({
-						url : "m3340CreateRMAAction.do",
+						url : "m3340CreateRMAAction",
 						type : "post",
 						dataType : "json",
 						data : param,
@@ -160,7 +160,7 @@
 
 									<div class="clearfix"></div>
 								 
-									<form:form action="${ctx}/M1110action.do" id="M1110ActionForm" cssClass="form-horizontal form-material"
+									<form:form action="${ctx}/M1110action" id="M1110ActionForm" cssClass="form-horizontal form-material"
 										method="post" modelAttribute="M1110ActionForm">
 
 										<div class="form-group">

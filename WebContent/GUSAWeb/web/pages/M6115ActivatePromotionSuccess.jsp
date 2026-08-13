@@ -154,7 +154,7 @@
 		</c:if>
 		<!-- .row -->
 
-		<html:form action="/activatePSS.do"  styleId="m6115ActivatePSSActionForm" styleClass="form-horizontal" method="post">
+		<html:form action="/activatePSS"  styleId="m6115ActivatePSSActionForm" styleClass="form-horizontal" method="post">
 			<div class="border-box">
 				<div class="form-group m-b-0">
 						<div class="col-md-12 text-left">

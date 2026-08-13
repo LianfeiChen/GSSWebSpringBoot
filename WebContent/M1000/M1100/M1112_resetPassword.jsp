@@ -26,7 +26,7 @@ td {
 </head>
 <body>
         <%@ include file="/Header/cssBodyHeader.inc"%>
-        <form:form method="POST" action="M1112action.do" id="M1112ActionForm" modelAttribute="M1112ActionForm">
+        <form:form method="POST" action="M1112action" id="M1112ActionForm" modelAttribute="M1112ActionForm">
                 <table style="border: 0; border-spacing: 0; width:800px;">
                         <tr>
                                 <td colspan="2"><b><mtag:message key="WEB.Reset" /> <mtag:message key="WEB.Password" /></b></td>
