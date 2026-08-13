@@ -1,12 +1,7 @@
 
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
-<c:if test="${is_KA=='Y'}">
-<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebHead.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y'}">
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
-</c:if>
 
 <body class="fix-sidebar">
 	<script type="text/javascript">
@@ -29,14 +24,8 @@
 	</div>
 	<div id="wrapper">
 		<c:if test="${not empty com_sys_id}">
-<c:if test="${is_KA=='Y'}">
-      	<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebTop.jsp"%>
-		<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebLeftNav.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y'}">
-		<%@ include file="/GUSAWeb/web/header/WebTop.jsp"%>
+<%@ include file="/GUSAWeb/web/header/WebTop.jsp"%>
 		<%@ include file="/GUSAWeb/web/header/WebLeftNav.jsp"%>
-</c:if>
 		</c:if>
 		<!-- page content -->
 

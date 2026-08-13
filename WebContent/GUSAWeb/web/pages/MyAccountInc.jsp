@@ -55,9 +55,6 @@
 					class="hidden-xs"><!-- Product Registration --><mtag:message key="WEB.WEBLEFTNAV.PRODUCT_REGISTRATION" /></span>
 			</a></li>
 			<li  id="liDownloadTab"><a href="${ctx}/biosDriverAction.do?method=init"><!-- Download --><mtag:message key="WEB.M3230REGISTERPRODUCT.DOWNLOAD" /></a></li>
-			<c:if test="${not empty ka_customer_name}">
-				<li id="liDashboard"><a href="${ctx}/kaDashboardAction.do?method=initOverview&module=dashboard"><!-- Dashboard --><mtag:message key="WEB.MYACCOUNTINC.DASHBOARD" /></a></li>
-			</c:if>
 			</c:if>
 		
 		</ul>

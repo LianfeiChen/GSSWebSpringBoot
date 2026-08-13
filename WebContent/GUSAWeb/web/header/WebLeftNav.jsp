@@ -201,17 +201,11 @@
 			</c:if>
 			<li><a href="${ctx}/m8138MyRMAsAction.do?method=init"><mtag:message key="WEB.M8138MYRMAS.MY_RMA" /><!-- My RMAs --></a></li>
 			<li><a href="${ctx}/m6755MyQuotesAction.do?method=init"><mtag:message key="WEB.MYACCOUNTINC.MY_QUOTES" /><!-- My Quotes --></a></li>
-			<c:if test="${org_country=='USA' }">
-        	<li><a href="${ctx}/kaDashboardAction.do?method=showDashboard&module=GUSADashboard" class="waves-effect"><mtag:message key="WEB.MYACCOUNTINC.DASHBOARD" /><!-- Dashboard --></a></li>
-        	</c:if>
 
 			<!--li><a href="my-order.html">My Order</a></li>
             <li><a href="my-current-stock.html">My Current Stock</a></li-->
 			<li><a href="${ctx}/m3230RegisterProductAction.do?method=init"><mtag:message key="WEB.WEBLEFTNAV.PRODUCT_REGISTRATION" /><!-- Product Registration --></a></li>
 			<li><a href="${ctx}/biosDriverAction.do?method=init"><mtag:message key="WEB.M3230REGISTERPRODUCT.DOWNLOAD" /><!-- Download --></a></li>
-			<c:if test="${not empty ka_customer_name}">
-				<li><a href="${ctx}/kaDashboardAction.do?method=initOverview&module=dashboard"><mtag:message key="WEB.MYACCOUNTINC.DASHBOARD" /><!-- Dashboard --></a></li>
-			</c:if>
           </ul>
           
         </li>

@@ -1,12 +1,7 @@
 
 <%@ include file="/Header/TagHeader.jsp"%>
 <html>
-<c:if test="${is_KA=='Y'}">
-<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebHead.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y'}">
 <%@ include file="/GUSAWeb/web/header/WebHead.jsp"%>
-</c:if>
 
 
 
@@ -66,14 +61,8 @@
 	</div>
 	<div id="wrapper">
 
-<c:if test="${is_KA=='Y'}">
-      	<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebTop.jsp"%>
-		<%@ include file="/GUSAWeb/web/kasp_header/kasp_WebLeftNav.jsp"%>
-</c:if>
-<c:if test="${is_KA!='Y'}">
-		<%@ include file="/GUSAWeb/web/header/WebTop.jsp"%>
+<%@ include file="/GUSAWeb/web/header/WebTop.jsp"%>
 		<%@ include file="/GUSAWeb/web/header/WebLeftNav.jsp"%>
-</c:if>
 
 		<!-- Page Content -->
 		<div id="page-wrapper">
