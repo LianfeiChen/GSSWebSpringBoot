@@ -121,7 +121,7 @@ table.resultTable td {
 
 
 <div class="container">
-		<html:form styleId="m6760PaySOActionForm" action="/m6760PaySOAction" method="post">
+		<html:form styleId="m6760PaySOActionForm" action="${ctx}/m6760PaySOAction" method="post">
 
  
 			<div class="centerDiv">${m6760PaySOActionForm.message}</div>

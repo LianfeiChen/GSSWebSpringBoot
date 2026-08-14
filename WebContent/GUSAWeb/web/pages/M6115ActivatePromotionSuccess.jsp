@@ -154,7 +154,7 @@
 		</c:if>
 		<!-- .row -->
 
-		<html:form action="/activatePSS"  styleId="m6115ActivatePSSActionForm" styleClass="form-horizontal" method="post">
+		<form:form action="${ctx}/activatePSS" id="m6115ActivatePSSActionForm" cssClass="form-horizontal" method="post" modelAttribute="m6115ActivatePSSActionForm">
 			<div class="border-box">
 				<div class="form-group m-b-0">
 						<div class="col-md-12 text-left">
@@ -268,10 +268,10 @@
 									</c:if>
 
 								</td></tr></table>
-									<html:hidden property="method" styleId="method" value="activateAnotherPromotionCode"/>
-									<html:hidden property="contactEmail" styleId="contactEmail"  />
-									<html:hidden property="companyName" styleId="companyName"  />
-									<html:hidden property="customerId" styleId="customerId"  />
+									<form:hidden path="method" id="method" value="activateAnotherPromotionCode"/>
+									<form:hidden path="contactEmail" id="contactEmail"  />
+									<form:hidden path="companyName" id="companyName"  />
+									<form:hidden path="customerId" id="customerId"  />
 								</div>
 								
 							</div>
@@ -279,7 +279,7 @@
 
 				</div>
 			</div>
-		</html:form>
+		</form:form>
 	</div>
 	<c:if test="${m6115ActivatePSSActionForm.method!='getEmailContent'}">
 	<footer class="footer text-center"><mtag:message key="WEB.CONTACT-APAC.COPRIGHT_RESERVED" /></footer>

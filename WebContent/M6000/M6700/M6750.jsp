@@ -15,7 +15,7 @@ function openRMADetail(sRMALineSysID)
 {
 	//window.open("/MSS/M8000/M8120/M8120_rmadetail.jsp?rma_line_sys_id="+sRMALineSysID,"_blank");
 	//window.open("/WEB/M8000/M8120/M8120_RMA_Summary.jsp?rma_line_sys_id="+sRMALineSysID,"_blank");
-	   document.forms[0].action="m8130SearchAction?functionId=showRMASummary&rma_line_sys_id="+sRMALineSysID;
+	   document.forms[0].action="${ctx}/m8130SearchAction?functionId=showRMASummary&rma_line_sys_id="+sRMALineSysID;
        document.forms[0].target="_blank";
        document.forms[0].submit();
 	
@@ -26,7 +26,7 @@ function printIt(quot_id)
 }
 function enterQuotationApproved(sAction, sQuotationSysID,sRMAID)
 {
-	document.forms[0].action="m6750Action";
+	document.forms[0].action="${ctx}/m6750Action";
 	document.all.sub.value = sAction;
     document.forms[0].target="_self";
 	document.all.strQuotationSysID.value = sQuotationSysID;
@@ -46,7 +46,7 @@ function on_load(){
 <%@ include file="/Header/cssBodyHeader.inc"%>
 
  <div class="content_block">
-<html:form action="m6750Action" method="POST">
+<html:form action="${ctx}/m6750Action" method="POST">
 
 
 ${m6750ActionForm.strMessage}

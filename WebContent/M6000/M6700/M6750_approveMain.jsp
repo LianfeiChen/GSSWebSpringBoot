@@ -55,7 +55,7 @@ function checkApprovedParams()
 	<iframe   src="/MSS/m6220RMAQuoteAction.do?method=printQuotationReport&quotationSysId=${m6750ActionForm.strQuotationSysID}"
 		 width="800" height="370"  style="border:none;overflow-x:hidden;margin-right: auto; margin-left: auto; display:block;"></iframe>
 	<br>
-<html:form action="m6750Action" method="POST" enctype="multipart/form-data">
+<html:form action="${ctx}/m6750Action" method="POST" enctype="multipart/form-data">
 	<table style=" border-spacing: 0px; width: 760px; margin-right: auto; margin-left: auto;"   border="1"  class="normal">
 		<tr>
 			<td><font color="red">*</font>Customer PO No</td>

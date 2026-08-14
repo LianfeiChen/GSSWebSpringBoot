@@ -63,14 +63,14 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-								<html:form action="/m3344CreateAESRMAAction" styleId="m3344CreateAESRMAForm"
-									styleClass="form-horizontal" method="post">
+								<form:form action="${ctx}/m3344CreateAESRMAAction" id="m3344CreateAESRMAForm"
+									cssClass="form-horizontal" method="post" modelAttribute="m3344CreateAESRMAForm">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
 												<label for="inputName1" class="control-label"><!--Serial Number --><mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER" /></label>
 												<div class="input-group m-t-10">
-													<html:text styleId="sn" property="sn" onchange="$('#divUnitInfo').hide();" styleClass="validate[required] form-control AUTO_UPPERCASE" />
+													<form:input id="sn" path="sn" onchange="$('#divUnitInfo').hide();" cssClass="validate[required] form-control AUTO_UPPERCASE" />
 													<span class="input-group-btn">
 														<button type="button" onclick="searchSN(this.form)"
 															class="btn waves-effect waves-light btn-danger btn-custom collapseble"><!--Search --><mtag:message key="WEB.M1801SEARCHSN.SEARCH" /></button>
@@ -83,8 +83,8 @@
 												<c:if test="${m3344CreateAESRMAForm.needSystemSN=='Y'}">
 													<label for="inputName1" class="control-label">DVR Serial Number </label>
 													<div class="input-group m-t-10">
-														<html:text styleId="systemSn" property="systemSn" onchange="$('#divUnitInfo').hide();" 
-															styleClass="form-control AUTO_UPPERCASE" />
+														<form:input id="systemSn" path="systemSn" onchange="$('#divUnitInfo').hide();"
+															cssClass="form-control AUTO_UPPERCASE" />
 														<span class="input-group-btn">
 														<button type="button" onclick="searchBySystemSN(this.form)"
 															class="btn waves-effect waves-light btn-danger btn-custom collapseble">Next</button>
@@ -171,10 +171,10 @@
                                             </div>
 										</div>
 									</div>
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-									<html:hidden property="chosenVRItemId" styleId="chosenVRItemId" />
-								</html:form>
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+									<form:hidden path="chosenVRItemId" id="chosenVRItemId" />
+								</form:form>
 							</div>
 
 						</div>

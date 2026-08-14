@@ -73,7 +73,7 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3347CreateROWRMAAction" styleId="m3347CreateROWRMAForm"   styleClass="form-horizontal" method="post">
+								<form:form action="${ctx}/m3347CreateROWRMAAction" id="m3347CreateROWRMAForm" cssClass="form-horizontal" method="post" modelAttribute="m3347CreateROWRMAForm">
 									<div class="wizard-content">
 									<div class="wizard-pane active" role="tabpanel">
                                 
@@ -127,8 +127,8 @@
 							<td><mtag:message key="WEB.M3340CREATERMACONFIRMATION.ACCESSORIES"/><!--Accessories--></td>
 							<td><c:if test="${not empty m3347CreateROWRMAForm.accList}">
 									<c:forEach items="${m3347CreateROWRMAForm.accList}" var="item" varStatus="itemIndex">
-										<label class="checkbox-inline"> <html:multibox property="accItem" disabled="true"
-												value="${item.value}" />${item.label}
+															<label class="checkbox-inline"> <form:checkbox path="accItem" disabled="true"
+																	value="${item.value}" />${item.label}
 										</label>
 									</c:forEach>
 								</c:if>
@@ -281,9 +281,9 @@
                            
 									
 									</div>
-									<html:hidden property="method" styleId="method" value="finishRMA" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+															<form:hidden path="method" id="method" value="finishRMA" />
+															<form:hidden path="formEncode" id="formEncode" />
+														</form:form>
 							</div>
 
 						</div>

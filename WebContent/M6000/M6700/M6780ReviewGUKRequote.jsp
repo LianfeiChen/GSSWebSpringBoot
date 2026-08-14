@@ -151,7 +151,7 @@ table.resultTable td {
 
 
 <div class="container">
-		<html:form styleId="m6780PayGUKQuoteActionForm" action="/m6780PayGUKQuoteAction" method="post" onsubmit="return checkForm(this);">
+		<html:form styleId="m6780PayGUKQuoteActionForm" action="${ctx}/m6780PayGUKQuoteAction" method="post" onsubmit="return checkForm(this);">
 
  
 			<div class="centerDiv">${m6780PayGUKQuoteActionForm.message}</div>

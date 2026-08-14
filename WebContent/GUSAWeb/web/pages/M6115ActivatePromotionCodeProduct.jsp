@@ -55,14 +55,14 @@
 
 					<div class="white-box  content-box">
 						<div id="exampleValidator" class="wizard">
-							<html:form action="/activatePSS"
-								styleId="m6115ActivatePSSActionForm"
-								styleClass="form-inline" method="post">
+							<form:form action="${ctx}/activatePSS"
+								id="m6115ActivatePSSActionForm"
+								cssClass="form-inline" method="post" modelAttribute="m6115ActivatePSSActionForm">
 								<div class="border-box">
 										<div class="form-inline">
 											<label for="serialNumber" class="control-label"><mtag:message key="WEB.Serial_Number" /></label>
 											<div class="input-group  max-width-md">
-												<html:text styleId="serialNumber" property="serialNumber" onchange="$('#errorMsgTxt').empty();" styleClass="validate[required] form-control AUTO_UPPERCASE" />
+												<form:input id="serialNumber" path="serialNumber" onchange="$('#errorMsgTxt').empty();" cssClass="validate[required] form-control AUTO_UPPERCASE" />
 												<span class="input-group-btn">
 													<button type="button" onclick="$('#errorMsgTxt').empty();searchSN();" class="btn waves-effect waves-light btn-danger btn-custom collapseble">
 														<mtag:message key="WEB.M1801SEARCHSN.SEARCH" />
@@ -98,11 +98,11 @@
 										</div>
 
 								</div>
-								<html:hidden property="method" styleId="method"/>
-								<html:hidden property="contactEmail" styleId="contactEmail" />
-								<html:hidden property="companyName" styleId="companyName" />
-                                <html:hidden property="customerId" styleId="customerId"  />
-							</html:form>
+								<form:hidden path="method" id="method"/>
+								<form:hidden path="contactEmail" id="contactEmail" />
+								<form:hidden path="companyName" id="companyName" />
+								<form:hidden path="customerId" id="customerId"  />
+							</form:form>
 						</div>
 					</div>
 

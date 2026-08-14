@@ -108,8 +108,8 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 
-								<html:form action="/m3344CreateAESRMAAction" styleId="m3344CreateAESRMAForm"
-									styleClass="form-horizontal" method="post">
+								<form:form action="${ctx}/m3344CreateAESRMAAction" id="m3344CreateAESRMAForm"
+									cssClass="form-horizontal" method="post" modelAttribute="m3344CreateAESRMAForm">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
@@ -125,10 +125,10 @@
 														<div class="col-sm-12 col-xs-12">
 															<label class="col-md-3"> *<mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" /> </label>
 															<div class="col-md-9">
-																<html:select property="problemCode" styleClass="validate[required] form-control"
-																	onchange="changeProblemCode(this.value);" styleId="problemCode">
-																	<html:optionsCollection property="problemList" />
-																</html:select>
+																			<form:select path="problemCode" cssClass="validate[required] form-control"
+																				onchange="changeProblemCode(this.value);" id="problemCode">
+																				<form:options items="${m3344CreateAESRMAForm.problemList}" itemValue="value" itemLabel="label" />
+																			</form:select>
 															</div>
 														</div>
 														<c:if test="${m3344CreateAESRMAForm.warrantyId=='1' }">
@@ -143,7 +143,7 @@
 															<br/>
 															<label >*<mtag:message key="WEB.M3340CREATERMAPROBLEM.ENTER_PROBLEM" />
 															</label><br />
-															<html:textarea styleClass="validate[required] form-control" property="problemNotes" />
+															<form:textarea cssClass="validate[required] form-control" path="problemNotes" />
 														</div>
 													</div>
 
@@ -159,10 +159,10 @@
 											</div>
 										</div>
 									</div>
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-									<html:hidden property="chosenVRItemId" styleId="chosenVRItemId" />
-								</html:form>
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+									<form:hidden path="chosenVRItemId" id="chosenVRItemId" />
+								</form:form>
 							</div>
 
 						</div>

@@ -93,9 +93,9 @@
 
 						<div class="white-box content-box">
 							<div id="exampleValidator" class="wizard">
-								<html:form action="/activatePSS"
-									styleId="m6115ActivatePSSActionForm"
-									styleClass="form-horizontal" method="post">
+											<form:form action="${ctx}/activatePSS"
+												id="m6115ActivatePSSActionForm"
+												cssClass="form-horizontal" method="post" modelAttribute="m6115ActivatePSSActionForm">
 									<div class="border-box">
 										 	<div class="form-group  m-b-0">
 												<div class="col-md-10 text-left">
@@ -116,19 +116,19 @@
 															<div class="form-group">
 																<label class="col-md-4 control-label "><font style="color:red;">*</font><mtag:message key="WEB.PromotionCode" /></label>
 																<div class="col-md-8">
-																	<html:text styleClass="max-width-md form-control  validate[required,funcCall[validatePromotionCode]]" property="promotionCode" styleId="promotionCode" maxlength="100" />
+																	<form:input cssClass="max-width-md form-control  validate[required,funcCall[validatePromotionCode]]" path="promotionCode" id="promotionCode" maxlength="100" />
 																</div>
 															</div>
 															<div class="form-group">
 																<label class="col-md-4 control-label"><font style="color:red;">*</font><mtag:message key="WEB.M1190GUSAUSERADDRESS.COMPANY_NAME" /></label>
 																<div class="col-md-8">
-																	<html:text styleClass="max-width-md form-control validate[required]" property="companyName" styleId="companyName" maxlength="100" />
+																	<form:input cssClass="max-width-md form-control validate[required]" path="companyName" id="companyName" maxlength="100" />
 																</div>
 															</div>
 															<div class="form-group">
 																<label class="col-md-4 control-label"><font style="color:red;">*</font><mtag:message key="WEB.M3210CREATEPARTSORDERCONFIRMATION.CONTACT_EMAIL" /></label>
 																<div class="col-md-8">
-																	<html:text styleClass="max-width-md form-control validate[required,custom[email]]" property="contactEmail" styleId="contactEmail" maxlength="100" />
+																	<form:input cssClass="max-width-md form-control validate[required,custom[email]]" path="contactEmail" id="contactEmail" maxlength="100" />
 																</div>
 															</div>
 															<c:if test="${not empty m6115ActivatePSSActionForm.message}">
@@ -168,10 +168,10 @@
 																	</div>
 																</div>
 															</div>
-															<html:hidden property="method" styleId="method"/>
-															<html:hidden property="model" styleId="model" />
-															<html:hidden property="serialNumber" styleId="serialNumber" />
-                                                            <html:hidden property="customerId" styleId="customerId"  />
+															<form:hidden path="method" id="method"/>
+															<form:hidden path="model" id="model" />
+															<form:hidden path="serialNumber" id="serialNumber" />
+															<form:hidden path="customerId" id="customerId"  />
 														</div>
 														
 														<div class="col-md-6 col-xs-12">
@@ -202,7 +202,7 @@
 												</div>
 											</div>
 									</div>
-								</html:form>
+								</form:form>
 							</div>
 						</div>
 

@@ -48,14 +48,14 @@ import javax.xml.bind.JAXBException
 @Controller
 class M3347CreateROWRMAAction : GSSBaseController() {
     private val m3347Map = JavaLangUtil.buildMap(
-        "m3347CreateROWRMAProduct", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAProduct.jsp",
-        "m3347CreateROWRMAAddress", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAAddress.jsp",
-        "m3347CreateROWRMAProblem", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAProblem.jsp",
-        "m3347CreateROWRMAShipment", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAShipment.jsp",
-        "m3347CreateROWRMAConfirmation", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAConfirmation.jsp",
-        "m3347CreateROWRMASuccess", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMASuccess.jsp",
-        "m3340CreatePACRMASuccess", "/GUSAWeb/web/pages/M3340CreatePACRMASuccess.jsp",
-        "m3340CreateRMASuccessMail", "/M3000/M3300/M3340CreateRMASuccessMail.jsp"
+        "m3347CreateROWRMAProduct", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAProduct",
+        "m3347CreateROWRMAAddress", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAAddress",
+        "m3347CreateROWRMAProblem", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAProblem",
+        "m3347CreateROWRMAShipment", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAShipment",
+        "m3347CreateROWRMAConfirmation", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMAConfirmation",
+        "m3347CreateROWRMASuccess", "/GUSAWeb/web/pages/m3347/M3347CreateROWRMASuccess",
+        "m3340CreatePACRMASuccess", "/GUSAWeb/web/pages/M3340CreatePACRMASuccess",
+        "m3340CreateRMASuccessMail", "/M3000/M3300/M3340CreateRMASuccessMail"
     )
 
     @RequestMapping(

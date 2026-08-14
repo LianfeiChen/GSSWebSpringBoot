@@ -65,8 +65,8 @@
 					<!-- /.col-lg-12 -->
 				</div>
  <!-- /.row -->
-				<html:form action="/m3260CreateVideoPartsOrderAction" styleId="m3260CreateVideoPartsOrderForm"
-					styleClass="form-horizontal " method="post">
+				<form:form action="${ctx}/m3260CreateVideoPartsOrderAction" id="m3260CreateVideoPartsOrderForm"
+					cssClass="form-horizontal " method="post" modelAttribute="m3260CreateVideoPartsOrderForm">
 
 					<div class="row">
 						<div class="col-md-12 col-lg-12 col-sm-9">
@@ -130,11 +130,11 @@
 					<!--row -->
 
 
-					<html:hidden property="method" styleId="method" />
-					<html:hidden property="formEncode" styleId="formEncode" />
+					<form:hidden path="method" id="method" />
+					<form:hidden path="formEncode" id="formEncode" />
 					<input type="hidden" name="pn" id="pn" >
 					<input type="hidden" name="qty" id="qty" >
-				</html:form>
+				</form:form>
 
 			</div>
 			<!-- /.row -->

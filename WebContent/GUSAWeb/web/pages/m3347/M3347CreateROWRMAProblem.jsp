@@ -152,7 +152,7 @@ function gotoPrevPage(){
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3347CreateROWRMAAction" styleId="m3347CreateROWRMAForm" styleClass="form-horizontal" method="post"  >
+								<form:form action="${ctx}/m3347CreateROWRMAAction" id="m3347CreateROWRMAForm" cssClass="form-horizontal" method="post" modelAttribute="m3347CreateROWRMAForm">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
@@ -170,18 +170,18 @@ function gotoPrevPage(){
 																<div class="form-group">
 																	<label class="control-label col-md-3"> *<!-- Primary Fault --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.FAULT" /> </label>
 																	<div class="col-md-9">
-																		<html:select property="primaryFaultArea" onchange="updateProblemList(this.value)"
-																			styleClass="validate[required] form-control" styleId="primaryFaultArea">
-																			<html:optionsCollection property="faultAreaList" />
-																		</html:select>
+																								<form:select path="primaryFaultArea" onchange="updateProblemList(this.value)"
+																									cssClass="validate[required] form-control" id="primaryFaultArea">
+																									<form:options items="${m3347CreateROWRMAForm.faultAreaList}" itemValue="value" itemLabel="label" />
+																								</form:select>
 																	</div>
 																</div>
 																<div class="form-group">
 																	<label class="control-label col-md-3"> *<!-- Problem --><mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" /> </label>
 																	<div class="col-md-9">
-																		<html:select property="problemCode"  styleClass="validate[required] form-control" onchange="changeProblemCode(this.value);" styleId="problemCode">
-																			<html:optionsCollection property="problemList" />
-																		</html:select>
+																								<form:select path="problemCode" cssClass="validate[required] form-control" onchange="changeProblemCode(this.value);" id="problemCode">
+																									<form:options items="${m3347CreateROWRMAForm.problemList}" itemValue="value" itemLabel="label" />
+																								</form:select>
 																	</div>
 																</div>
 																<c:if test="${m3347CreateROWRMAForm.warrantyId=='1'}">
@@ -199,9 +199,9 @@ function gotoPrevPage(){
 																				<div class="checkbox-list">
 																					<c:if test="${not empty m3347CreateROWRMAForm.accList}">
 																						<c:forEach items="${m3347CreateROWRMAForm.accList}" var="item" varStatus="itemIndex">
-																							<label class="checkbox-inline">
-																							<html:multibox property="accItem"
-																								styleId="accItem${itemIndex.index}" value="${item.value}" /> ${item.label}</label>
+																																			<label class="checkbox-inline">
+																																			<form:checkbox path="accItem"
+																																				id="accItem${itemIndex.index}" value="${item.value}" /> ${item.label}</label>
 																						</c:forEach>
 																					</c:if>
 																				</div>
@@ -226,7 +226,7 @@ function gotoPrevPage(){
 																<div class="form-group">
 																	<label class="control-label col-md-3"><mtag:message key="WEB.M3340CREATERRMAPROBLEM.REFERENCE_NO" /> <!-- Reference No. (optional) --> </label>
 																	<div class="col-md-9">
-																		<html:text property="customerRefNo" styleClass=" form-control validate[maxSize[20]]" maxlength="20"/>
+																								<form:input path="customerRefNo" cssClass=" form-control validate[maxSize[20]]" maxlength="20"/>
 																	</div>
 																</div>
 															<div class="form-group">
@@ -234,7 +234,7 @@ function gotoPrevPage(){
 																	<mtag:message key="WEB.M3340CREATERRMAPROBLEM.PROBLEM" />
 																	<mtag:message key="WEB.M3340CREATERRMAPROBLEM.NOTES" /> </label>
 																<div class="col-md-9">
-																	<html:textarea styleClass="validate[required,maxSize[500]] form-control "  property="problemNotes"/>
+																							<form:textarea cssClass="validate[required,maxSize[500]] form-control "  path="problemNotes"/>
 																</div>
 															</div>
 															<c:if test="${m3347CreateROWRMAForm.warrantyId=='0'}">
@@ -278,7 +278,7 @@ function gotoPrevPage(){
 															<div class="form-group">
 																<label class="control-label col-md-3"><mtag:message key="WEB.M3340CREATERRMAPROBLEM.WINDOWS_USERNAME" /><!-- Windows Username (optional)  --></label>
 																<div class="col-md-9">
-																	<html:text styleClass="form-control" property="windowsUsername" styleId="windowsUserName" maxlength="100"/>
+																				<form:input cssClass="form-control" path="windowsUsername" id="windowsUserName" maxlength="100"/>
 																</div>
 															</div>
 
@@ -286,7 +286,7 @@ function gotoPrevPage(){
 															<div class="form-group">
 																<label class="control-label col-md-3"><mtag:message key="WEB.M3340CREATERRMAPROBLEM.WINDOWS_PASSWORD" /> <!-- Windows Password (optional) --> </label>
 																<div class="col-md-9">
-																	<html:text styleClass="form-control" property="windowsPassword" styleId="windowsPassword"  maxlength="100"/>
+																				<form:input cssClass="form-control" path="windowsPassword" id="windowsPassword"  maxlength="100"/>
 																</div>
 															</div>
 
@@ -302,9 +302,9 @@ function gotoPrevPage(){
 
 
 									</div>
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>

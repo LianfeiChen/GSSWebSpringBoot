@@ -38,8 +38,8 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3342CreateVWRMAAction" styleId="m3342CreateVWRMAForm" styleClass="form-horizontal"
-									method="post">
+								<form:form action="${ctx}/m3342CreateVWRMAAction" id="m3342CreateVWRMAForm" cssClass="form-horizontal"
+									method="post" modelAttribute="m3342CreateVWRMAForm">
 									<div class="wizard-content" id="divPrint">
 										<div class="wizard-pane active" role="tabpanel">
 
@@ -92,10 +92,10 @@
 											</div>
 
 										</div>
-										<html:hidden property="method" styleId="method" value="layoutConfirmation" />
-										<html:hidden property="formEncode" styleId="formEncode"   />
-									</div>	
-								</html:form>
+										<form:hidden path="method" id="method" value="layoutConfirmation" />
+										<form:hidden path="formEncode" id="formEncode"   />
+									</div>
+								</form:form>
 							</div>
 
 						</div>

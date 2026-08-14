@@ -1,4 +1,5 @@
 <%@ include file="/Header/TagHeader.jsp"%>
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 <html>
 <head>
 <title>Query SN</title>
@@ -117,13 +118,13 @@ p.m-b-30{
 		<div class="content_group">
 			<div class="content_center">	
 				<div class="row"> 
-					<html:form action="/m1801SearchSNAction" method="post" onsubmit="return checkSearch();">
+					<form:form action="${ctx}/m1801SearchSNAction" method="post" onsubmit="return checkSearch();" modelAttribute="m1801SearchSNForm">
 						<br>
 						 <div class="formBlock">
 						<table >
 							<tr>
 								<td  class="lead text-nowrap"><h2 class="search_text"><mtag:message key="WEB.Serial_Number" />:&nbsp;</h2> </td>
-								<td><html:text property="sn" styleId="sn" styleClass="textBox AUTO_UPPERCASE" size="20" maxlength="30" /> </td>
+								<td><form:input path="sn" id="sn" cssClass="textBox AUTO_UPPERCASE" size="20" maxlength="30" /> </td>
 								<td  align='left'><input type="submit" name="btnSearchbySysSN" value="<mtag:message key="WEB.Search" />" class="btn btn-getac" ></td>
 							</tr>
 						</table>
@@ -136,7 +137,7 @@ p.m-b-30{
 							<!--h4 class="box-title m-b-0">Disclaimer</h4-->
 							<p class="text-muted m-b-30 font-13"> <mtag:message key="WEB.WarrantyCheckDisclaimer" /></p>
 						</div>	
-					</html:form>
+					</form:form>
 				</div>
 				<c:if test="${not empty  m1801SearchSNForm.sn}">
 					<div class="row">

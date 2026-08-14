@@ -42,7 +42,7 @@
 		<div id="page-wrapper">
 			<div class="container-fluid">
 				<!-- Crom update add enctype="multipart/form-data" -->
-				<html:form styleId="M3347ActionForm" action="/M3347Action" method="POST" >
+				<form:form id="M3347ActionForm" action="${ctx}/M3347Action" method="POST" modelAttribute="M3347ActionForm" >
 					<table style="width: 100%;" class="normal" border="1">
 						<c:if test="${M3347ActionForm.rmaType=='AES'}">
 							<caption>
@@ -58,56 +58,56 @@
 						<tbody id="shipAddressTable">
 							<tr>
 								<td class="label2" width="15%"><mtag:message key="WEB.Location" />:</td>
-								<td width="25%"><html:select styleClass="fieldinput2" property="shipping_address"
-										styleId="shipping_address" onchange="getAddressInfo(this.value);checkCountry(document.all.country.value)">
-										<html:optionsCollection property="shipaddressList" />
-									</html:select></td>
+								<td width="25%"><form:select cssClass="fieldinput2" path="shipping_address"
+										id="shipping_address" onchange="getAddressInfo(this.value);checkCountry(document.all.country.value)">
+										<form:options items="${M3347ActionForm.shipaddressList}" itemValue="value" itemLabel="label" />
+									</form:select></td>
 								<td class="label2" width="15%"><mtag:message key="WEB.CustomerName" />:</td>
-								<td class="label2" width="25%"><html:text styleClass="fieldinput2" property="companyName"
-										styleId="companyName" /></td>
+								<td class="label2" width="25%"><form:input cssClass="fieldinput2" path="companyName"
+										id="companyName" /></td>
 							</tr>
 							<tr>
 								<td class="label2" width="15%"><mtag:message key="WEB.AddressLine1" /><span class="warning">*</span>:</td>
-								<td class="label2" width="25%"><html:text styleClass="  fieldinput2" property="address" styleId="address"
+								<td class="label2" width="25%"><form:input cssClass="  fieldinput2" path="address" id="address"
 										size="28" /></td>
 								<td class="label2" width="15%"><mtag:message key="WEB.AddressLine2" />:</td>
-								<td class="label2" width="25%"><html:text styleClass="fieldinput2" property="address2" styleId="address2"
+								<td class="label2" width="25%"><form:input cssClass="fieldinput2" path="address2" id="address2"
 										size="28" /></td>
 							</tr>
 							<tr>
 								<td class="label2" width="15%"><mtag:message key="WEB.City" /><span class="warning">*</span>:</td>
-								<td class="label2" width="25%"><html:text styleClass=" fieldinput2" property="city" size="15"
-										styleId="city" /></td>
+								<td class="label2" width="25%"><form:input cssClass=" fieldinput2" path="city" size="15"
+										id="city" /></td>
 								<td class="label2" width="15%"><mtag:message key="WEB.StateProvince" />:</td>
-								<td width="25%"><html:select property="state1" styleId="state1" onchange="state1OnChange()">
-										<html:optionsCollection property="stateList" />
-									</html:select> <html:text styleClass=" fieldinput2" property="state" styleId="state" /></td>
+								<td width="25%"><form:select path="state1" id="state1" onchange="state1OnChange()">
+										<form:options items="${M3347ActionForm.stateList}" itemValue="value" itemLabel="label" />
+									</form:select> <form:input cssClass=" fieldinput2" path="state" id="state" /></td>
 							</tr>
 							<tr>
 								<td class="label2" width="15%"><mtag:message key="WEB.Country" /><span class="warning">*</span>:</td>
-								<td class="label2" width="25%"><html:select styleClass=" fieldinput2" property="country" styleId="country"
+								<td class="label2" width="25%"><form:select cssClass=" fieldinput2" path="country" id="country"
 										onchange="checkCountry(this.value);">
 										<mtag:multiLangOptionsCollection property="countryList" keyPrefix="AREA" />
-									</html:select></td>
+									</form:select></td>
 								<td class="label2" width="15%"><mtag:message key="WEB.Zip" /><span class="warning">*</span>:</td>
-								<td class="label2" width="25%"><html:text styleClass=" fieldinput2" property="zip" size="10" maxlength="9"
-										styleId="zip" /></td>
+								<td class="label2" width="25%"><form:input cssClass=" fieldinput2" path="zip" size="10" maxlength="9"
+										id="zip" /></td>
 
 							</tr>
 							<tr>
 								<td class="label2" width="15%"><mtag:message key="WEB.Phone" /><span class="warning">*</span>:</td>
-								<td class="label2" width="25%"><html:text styleClass=" fieldinput2" property="phone" styleId="phone"
+								<td class="label2" width="25%"><form:input cssClass=" fieldinput2" path="phone" id="phone"
 										size="20" /></td>
 								<%-- <td class="label2" width="15%"><mtag:message key="WEB.Fax" />:</td>
-					<td class="label2" width="25%"><html:text styleClass="fieldinput2" property="fax" size="20" styleId="fax" /></td> --%>
+					<td class="label2" width="25%"><form:input cssClass="fieldinput2" path="fax" size="20" id="fax" /></td> --%>
 								<td class="label2" width="15%"><mtag:message key="WEB.AttentionTo" /><span class="warning">*</span>:</td>
-								<td class="label2" width="25%"><html:text styleClass=" fieldinput2" property="attention1" size="15"
-										styleId="attention1" /></td>
+								<td class="label2" width="25%"><form:input cssClass=" fieldinput2" path="attention1" size="15"
+										id="attention1" /></td>
 							</tr>
 							<tr>
 								<td class="label2" width="15%"><mtag:message key="WEB.Email" /><span class="warning">*</span>:</td>
-								<td colspan="3" class="label2" width="25%"><html:text styleClass=" fieldinput2" property="email" size="25"
-										styleId="email" /></td>
+								<td colspan="3" class="label2" width="25%"><form:input cssClass=" fieldinput2" path="email" size="25"
+										id="email" /></td>
 							</tr>
 						</tbody>
 					</table>
@@ -121,16 +121,16 @@
 							<td width="50%" colspan=2 align=right></td>
 						</tr>
 						<tr>
-							<td height="20" align=left colspan="4"><B><mtag:message key="WEB.IHave" /> <html:select
-										property="userCategory" styleId="userCategory" onchange='loadModelList(this.value);getCategory();'>
+							<td height="20" align=left colspan="4"><B><mtag:message key="WEB.IHave" /> <form:select
+										path="userCategory" id="userCategory" onchange='loadModelList(this.value);getCategory();'>
 										<mtag:multiLangOptionsCollection property="buList" keyPrefix="SELECT.Product_Type" />
-									</html:select> <span class="warning">*</span> <mtag:message key="WEB.ToRepair" /> <html:select property="rma_group"
-										styleId="rma_group" value="1" onchange="getCategory();groupChange();getDockingModelList(this.value)">
+									</form:select> <span class="warning">*</span> <mtag:message key="WEB.ToRepair" /> <form:select path="rma_group"
+										id="rma_group" onchange="getCategory();groupChange();getDockingModelList(this.value)">
 										<mtag:multiLangOptionsCollection property="rmaGroupList" keyPrefix="SELECT.GENERAL_CATEGORY" />
-									</html:select> <span class="warning">*</span> <mtag:message key="WEB.IsA" /> <html:select property="category"
-										styleId="category" onchange="categoryChange();getDockingModelList(this.value)">
+									</form:select> <span class="warning">*</span> <mtag:message key="WEB.IsA" /> <form:select path="category"
+										id="category" onchange="categoryChange();getDockingModelList(this.value)">
 										<mtag:multiLangOptionsCollection property="categoryList" keyPrefix="CATEGORY" />
-									</html:select> <html:hidden property="isUrgent" styleId="isUrgent" value="" /> <c:if
+									</form:select> <form:hidden path="isUrgent" id="isUrgent" value="" /> <c:if
 										test="${sessionScope.com_sys_id=='com0022193'}">Is Urgent? <input type="checkbox" name="isUrgent_c"
 											id="isUrgent_c">
 									</c:if> </B></td>
@@ -141,8 +141,8 @@
 						</tr>
 						<tr>
 							<td width="15%" align=right><span class="warning">*</span> Getac <mtag:message key="WEB.SN" />#:</td>
-							<td align=left><html:text styleClass="validate[required],fieldinput2 AUTO_UPPERCASE" property="serialnumber"
-									styleId="serialnumber" size="20" maxlength="50" onchange="searchModelInfo()" /><br /> <label
+							<td align=left><form:input cssClass="validate[required],fieldinput2 AUTO_UPPERCASE" path="serialnumber"
+									id="serialnumber" size="20" maxlength="50" onchange="searchModelInfo()" /><br /> <label
 								id="showCARWording"></label> <label id="showAESWording"></label> <br /> <span class="warning"><mtag:message
 										key="WEB.MustFillIn" /></span></td>
 							<td align=right>&nbsp;<mtag:message key="WEB.InWarranty" />?:
@@ -165,51 +165,51 @@
 						<tbody id="pickupAddTr" style="display: none;">
 							<tr>
 								<%-- <td class="label2" width="15%"><font face="Arial" size=2><mtag:message key="WEB.Location" />:</font></td>
-						<td width="25%"><html:select styleClass="fieldInput2" property="pickup_address" styleId="pickup_address"
+						<td width="25%"><form:select cssClass="fieldInput2" path="pickup_address" id="pickup_address"
 							onchange="getpAddressInfo(this.value,true);checkPickUpCountry(document.all.pCountry.value)">
-							<html:optionsCollection property="shipaddressList" />
-							</html:select> --%>
+							<form:options items="${M3347ActionForm.shipaddressList}" itemValue="value" itemLabel="label" />
+							</form:select> --%>
 								<td class="label2" width="25%"><mtag:message key="WEB.CustomerName" />:</td>
-								<td class="label2" width="25%"><html:text styleClass="fieldInput2" property="pCompanyName"
-										styleId="pCompanyName" /></td>
+								<td class="label2" width="25%"><form:input cssClass="fieldInput2" path="pCompanyName"
+										id="pCompanyName" /></td>
 								<td class="label2" width="25%"><mtag:message key="WEB.AttentionTo" /><font class="warning">*</font>:</td>
-								<td class="label2" width="25%"><html:text styleClass="validate[condRequired[pickupAddBox]] fieldInput2"
-										property="pAttention1" size="15" styleId="pAttention1" /></td>
+								<td class="label2" width="25%"><form:input cssClass="validate[condRequired[pickupAddBox]] fieldInput2"
+										path="pAttention1" size="15" id="pAttention1" /></td>
 							</tr>
 							<tr>
 								<td class="label2"><mtag:message key="WEB.AddressLine1" /><font class="warning">*</font>:</td>
-								<td class="label2"><html:text styleClass="validate[condRequired[pickupAddBox]] fieldInput2"
-										property="pAddress" styleId="pAddress" size="28" /></td>
+								<td class="label2"><form:input cssClass="validate[condRequired[pickupAddBox]] fieldInput2"
+										path="pAddress" id="pAddress" size="28" /></td>
 								<td class="label2"><mtag:message key="WEB.AddressLine2" />:</td>
-								<td class="label2"><html:text styleClass="fieldInput2" property="pAddress2" styleId="pAddress2" size="28" /></td>
+								<td class="label2"><form:input cssClass="fieldInput2" path="pAddress2" id="pAddress2" size="28" /></td>
 							</tr>
 							<tr>
 								<td class="label2"><mtag:message key="WEB.City" /><font class="warning">*</font>:</td>
-								<td class="label2"><html:text styleClass="validate[condRequired[pickupAddBox]] fieldInput2"
-										property="pCity" size="15" styleId="pCity" /></td>
+								<td class="label2"><form:input cssClass="validate[condRequired[pickupAddBox]] fieldInput2"
+										path="pCity" size="15" id="pCity" /></td>
 								<td class="label2"><mtag:message key="WEB.StateProvince" />:</td>
-								<td class="label2"><html:text styleClass="fieldInput2" property="pState" styleId="pState" /></td>
+								<td class="label2"><form:input cssClass="fieldInput2" path="pState" id="pState" /></td>
 							</tr>
 							<tr>
 								<td class="label2"><mtag:message key="WEB.Country" /><font class="warning">*</font>:</td>
-								<td class="label2"><html:select styleClass="validate[condRequired[pickupAddBox]] fieldInput2"
-										property="pCountry" styleId="pCountry" onchange="checkCountry(this.value);" disabled="true">
+								<td class="label2"><form:select cssClass="validate[condRequired[pickupAddBox]] fieldInput2"
+										path="pCountry" id="pCountry" onchange="checkCountry(this.value);" disabled="true">
 										<mtag:multiLangOptionsCollection property="countryList" keyPrefix="AREA" />
-									</html:select></td>
+									</form:select></td>
 								<td class="label2"><mtag:message key="WEB.Zip" /><font class="warning">*</font>:</td>
-								<td class="label2"><html:text styleClass="validate[condRequired[pickupAddBox] maxSize[9]]  fieldInput2"
-										property="pZip" size="10" maxlength="9" styleId="pZip" /></td>
+								<td class="label2"><form:input cssClass="validate[condRequired[pickupAddBox] maxSize[9]]  fieldInput2"
+										path="pZip" size="10" maxlength="9" id="pZip" /></td>
 
 							</tr>
 							<tr>
 								<td class="label2"><mtag:message key="WEB.Phone" /><font class="warning">*</font>:</td>
-								<td class="label2"><html:text styleClass="validate[condRequired[pickupAddBox]] fieldInput2"
-										property="pPhone" styleId="pPhone" size="20" /></td>
+								<td class="label2"><form:input cssClass="validate[condRequired[pickupAddBox]] fieldInput2"
+										path="pPhone" id="pPhone" size="20" /></td>
 								<%-- <td class="label2"><mtag:message key="WEB.Mobile" /><font class="warning">*</font>:</td>
-						<td class="label2"><html:text styleClass="validate[required,maxSize[15]] fieldInput2" property="pMobile" size="15" maxlength="15" styleId="pMobile" /></td> --%>
+						<td class="label2"><form:input cssClass="validate[required,maxSize[15]] fieldInput2" path="pMobile" size="15" maxlength="15" id="pMobile" /></td> --%>
 								<td class="label2"><mtag:message key="WEB.Email" /><font class="warning">*</font>:</td>
-								<td class="label2"><html:text styleClass="validate[condRequired[pickupAddBox]] fieldInput2"
-										property="pEmail" size="25" styleId="pEmail" /></td>
+								<td class="label2"><form:input cssClass="validate[condRequired[pickupAddBox]] fieldInput2"
+										path="pEmail" size="25" id="pEmail" /></td>
 							</tr>
 						</tbody>
 					</table>
@@ -217,54 +217,54 @@
 					<table border="1" style="border-spacing: 0px; width: 100%; margin-right: auto; margin-left: auto;">
 						<tr>
 							<td width="15%" align=right><span class="warning">* </span> Getac <mtag:message key="WEB.Model" />:</td>
-							<td align=left><html:select property="model" styleId="model" styleClass="validate[required]"
+							<td align=left><form:select path="model" id="model" cssClass="validate[required]"
 									onchange="modelOrSymptomChange()">
-									<html:optionsCollection property="modelList" />
-								</html:select></td>
+									<form:options items="${M3347ActionForm.modelList}" itemValue="value" itemLabel="label" />
+								</form:select></td>
 							<td width="15%" align=right>Getac <mtag:message key="WEB.PN" />#:
 							</td>
-							<td align=left><html:text styleClass="fieldinput2" property="partnumber" styleId="partnumber" size="20"
+							<td align=left><form:input cssClass="fieldinput2" path="partnumber" id="partnumber" size="20"
 									maxlength="20" /></td>
 						</tr>
 						<tr>
 							<td width="15%" align=right>Getac <mtag:message key="WEB.Invoice" /> #:
 							</td>
-							<td align=left><html:text styleClass="fieldinput2" property="invoice" styleId="invoice" size="20"
+							<td align=left><form:input cssClass="fieldinput2" path="invoice" id="invoice" size="20"
 									maxlength="50" /></td>
 							<c:if test="${M3347ActionForm.rmaType=='AES'}">
 								<td width="15%" align=right><span class="warning">* </span> <mtag:message key="WEB.SwapDeliveryTimeSlot" />
 									:</td>
 
-								<td align=left><html:text property="appointedLeg1DeliveryDate" styleClass="validate[required] fieldinput2"
-										style="width: 100px!important;" styleId="appointedLeg1DeliveryDate" size="10" maxlength="10" readonly="true" />
+								<td align=left><form:input path="appointedLeg1DeliveryDate" cssClass="validate[required] fieldinput2"
+										style="width: 100px!important;" id="appointedLeg1DeliveryDate" size="10" maxlength="10" readonly="true" />
 									<a href="#" onclick="showCalendar('appointedLeg1DeliveryDate', '%d-%m-%Y', null, true);  return false;"><img
-										width="19" height="19" border="0" src="${ctx}/images/date.gif"></a> <html:select
-										property="appointedLeg1DeliveryTime" styleId="appointedLeg1DeliveryTime">
-										<html:optionsCollection property="appointedDeliveryTimeList" />
-									</html:select></td>
+										width="19" height="19" border="0" src="${ctx}/images/date.gif"></a> <form:select
+										path="appointedLeg1DeliveryTime" id="appointedLeg1DeliveryTime">
+										<form:options items="${M3347ActionForm.appointedDeliveryTimeList}" itemValue="value" itemLabel="label" />
+									</form:select></td>
 							</c:if>
 						</tr>
 						<tr>
 							<td width="15%" align=right><mtag:message key="WEB.CustomerReferNo" /> #:</td>
-							<td align=left><html:text styleClass="fieldinput2" property="tracking_number" styleId="tracking_number"
+							<td align=left><form:input cssClass="fieldinput2" path="tracking_number" id="tracking_number"
 									size="20" maxlength="20" /></td>
 							<td width="15%" align=right><mtag:message key="WEB.CustomerSN" /> #:</td>
-							<td align=left><html:text styleClass="fieldinput2" property="customerSN" styleId="customerSN" size="20"
+							<td align=left><form:input cssClass="fieldinput2" path="customerSN" id="customerSN" size="20"
 									maxlength="20" /></td>
 						</tr>
 						<tr>
 							<td width="15%" align=right><span class="warning">* </span> <mtag:message key="WEB.Symptom" />:</td>
-							<td align=left colspan="3"><html:select property="symptom" styleId="symptom" styleClass="validate[required]"
+							<td align=left colspan="3"><form:select path="symptom" id="symptom" cssClass="validate[required]"
 									onchange="modelOrSymptomChange()">
 									<mtag:multiLangOptionsCollection property="symptomList" keyPrefix="SELECT.RMA_SYMPTOM" />
-								</html:select></td>
+								</form:select></td>
 						</tr>
 
 						<!-- Crom update add id="flag" -->
 						<tr id="flag">
 							<td width="15%" align=right><mtag:message key="WEB.ProbDesc" />:</td>
-							<td align=left colspan="3"><html:textarea property="description" styleId="description" cols="70" rows="4"
-									styleClass="validate[maxSize[500]]"></html:textarea></td>
+							<td align=left colspan="3"><form:textarea path="description" id="description" cols="70" rows="4"
+									cssClass="validate[maxSize[500]]"></form:textarea></td>
 						</tr>
 						<tr>
 							<td width="15%" align=right colspan="2" id="reimageTd"><span class="warning">* </span> <b><mtag:message
@@ -273,18 +273,18 @@
 									width="24" />
 							</a></td>
 
-							<td align=left colspan="2"><html:radio property="reImage" value="1" styleClass="validate[required]">
+							<td align=left colspan="2"><form:radiobutton path="reImage" value="1" cssClass="validate[required]">
 									<mtag:message key="WEB.YES" />
-								</html:radio> <html:radio property="reImage" value="0" styleClass="validate[required]">
+								</form:radiobutton> <form:radiobutton path="reImage" value="0" cssClass="validate[required]">
 									<mtag:message key="WEB.NO" />
-								</html:radio></td>
+								</form:radiobutton></td>
 						</tr>
 						<tr>
 							<td width="15%" align=right><mtag:message key="WEB.WinLogin" />:</td>
-							<td align=left><html:text styleClass="fieldinput2" property="windowsLoginId" styleId="windowsLoginId"
+							<td align=left><form:input cssClass="fieldinput2" path="windowsLoginId" id="windowsLoginId"
 									value="" size="20" maxlength="50" /></td>
 							<td width="15%" align=right><mtag:message key="WEB.WinPassword" />:</td>
-							<td align=left><html:password styleClass="fieldinput2" property="windowsLoginPw" styleId="windowsLoginPw"
+							<td align=left><form:password cssClass="fieldinput2" path="windowsLoginPw" id="windowsLoginPw"
 									value="" size="20" maxlength="50" /></td>
 						</tr>
 						<tr>
@@ -330,17 +330,17 @@
 						<b><span class="warning"><mtag:message key="WEB.Step4" />:</span>&nbsp;<mtag:message key="WEB.Submit" /></b> <br>
 						<input type="hidden" name="sub" id="sub" value="APPLY" /> <input type="hidden" name="isAESConfirmed"
 							id="isAESConfirmed" />
-						<html:hidden property="rmaType" styleId="rmaType" />
-						<html:hidden property="shipto_sys_id" styleId="shipto_sys_id" value="" />
+						<form:hidden path="rmaType" id="rmaType" />
+						<form:hidden path="shipto_sys_id" id="shipto_sys_id" value="" />
 						<!-- Crom.lai add -->
-						<html:hidden property="pickup_address_sys_id" styleId="pickup_address_sys_id" value="" />
-						<html:hidden property="isSelectedCarService" styleId="isSelectedCarService" value="" />
-						<html:hidden property="pickupFlag" styleId="pickupFlag" />
-						<html:hidden property="tpmId" styleId="tpmId" />
+						<form:hidden path="pickup_address_sys_id" id="pickup_address_sys_id" value="" />
+						<form:hidden path="isSelectedCarService" id="isSelectedCarService" value="" />
+						<form:hidden path="pickupFlag" id="pickupFlag" />
+						<form:hidden path="tpmId" id="tpmId" />
 						<input class="btn  btn-danger  " type="button" size="20" value="<mtag:message key='WEB.Apply'/>" name="btnApplyRMA"
 							id="btnApplyRMA" disabled onclick="checkTPM()" />
 					</div>						
-				</html:form>
+				</form:form>
 			</div>
 			
 					

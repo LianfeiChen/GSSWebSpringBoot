@@ -54,14 +54,14 @@
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3342CreateVWRMAAction" styleId="m3342CreateVWRMAForm" styleClass="form-horizontal form-inline" method="post"  >
+								<form:form action="${ctx}/m3342CreateVWRMAAction" id="m3342CreateVWRMAForm" cssClass="form-horizontal form-inline" method="post" modelAttribute="m3342CreateVWRMAForm">
 									<div class="wizard-content">
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="form-group">
 												<label for="inputName1" class="control-label"><!-- Serial Number --> <mtag:message key="WEB.M1801SEARCHSN.SERIAL_NUMBER" /></label>
 												<div class="input-group m-t-10">
-													<html:text styleId="sn" property="sn" onchange="$('#divUnitInfo').hide();$('#docking_sn').hide();" 
-														styleClass="validate[required] form-control AUTO_UPPERCASE"/> 
+													<form:input id="sn" path="sn" onchange="$('#divUnitInfo').hide();$('#docking_sn').hide();"
+														cssClass="validate[required] form-control AUTO_UPPERCASE"/>
 													<span
 														class="input-group-btn">
 														<button type="button" onclick="searchSN(this.form)" class="btn waves-effect waves-light btn-danger btn-custom collapseble"><!--  Search --> <mtag:message key="WEB.M1801SEARCHSN.SEARCH" /></button>
@@ -150,9 +150,9 @@
 
 
 									</div>
-									<html:hidden property="method" styleId="method" />
-									<html:hidden property="formEncode" styleId="formEncode" />
-								</html:form>
+									<form:hidden path="method" id="method" />
+									<form:hidden path="formEncode" id="formEncode" />
+								</form:form>
 							</div>
 
 						</div>

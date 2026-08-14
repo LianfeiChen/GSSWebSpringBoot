@@ -229,7 +229,7 @@ table
 		<div class="content_center">
 			<div class="content_info">
 
-				<html:form styleId="m1100ActionForm" action="/M1110action" method="POST" >
+				<html:form styleId="m1100ActionForm" action="${ctx}/M1110action" method="POST" >
 					<table     class="normal">
 							<tr>
 							<td colspan="4"   class="subheading"><mtag:message key="WEB.Profile" />:</td>

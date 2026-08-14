@@ -16,11 +16,23 @@ public class JspViewConfiguration {
     private static final String WEB_CONTENT_ROOT = "WebContent";
 
     @Bean
+    public ViewResolver explicitJspViewResolver() {
+        InternalResourceViewResolver resolver = new InternalResourceViewResolver();
+        resolver.setViewClass(JstlView.class);
+        resolver.setPrefix("/");
+        resolver.setSuffix("");
+        resolver.setViewNames("*.jsp");
+        resolver.setOrder(0);
+        return resolver;
+    }
+
+    @Bean
     public ViewResolver jspViewResolver() {
         InternalResourceViewResolver resolver = new InternalResourceViewResolver();
         resolver.setViewClass(JstlView.class);
         resolver.setPrefix("/");
         resolver.setSuffix(".jsp");
+        resolver.setOrder(1);
         return resolver;
     }
 

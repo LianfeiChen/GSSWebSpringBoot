@@ -44,7 +44,7 @@
 						<div class="white-box">
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/MyAccountInc.jsp"%>
-								<html:form action="/m6755MyQuotesAction" styleId="m6755MyQuotesForm" styleClass="form-horizontal" method="post">
+								<form:form action="${ctx}/m6755MyQuotesAction" id="m6755MyQuotesForm" cssClass="form-horizontal" method="post" modelAttribute="m6755MyQuotesForm">
 									<div class="wizard-content" >
 										<div class="wizard-pane active" role="tabpanel">
 											<div class="text-center font_orange">
@@ -57,9 +57,9 @@
 											</div>
 										</div>
 									</div>
-									<html:hidden property="method" styleId="method" value="enterRMAQuote" />
-									<html:hidden property="quoteId" styleId="quoteId"   />
-								</html:form>
+									<form:hidden path="method" id="method" value="enterRMAQuote" />
+									<form:hidden path="quoteId" id="quoteId"   />
+								</form:form>
 							</div>
 
 						</div>

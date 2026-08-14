@@ -81,7 +81,7 @@ function printContent()
 							<div id="exampleValidator" class="wizard">
 								<%@ include file="/GUSAWeb/web/pages/M3340CreateRMAInc.jsp"%>
 
-								<html:form action="/m3340CreateRMAAction" styleId="m3340CreateRMAForm"   styleClass="form-horizontal" method="post"  >
+                <form:form action="${ctx}/m3340CreateRMAAction" id="m3340CreateRMAForm" cssClass="form-horizontal" method="post" modelAttribute="m3340CreateRMAForm">
 									<div class="wizard-content" id="divPrint">
 									  <div class="wizard-pane active" role="tabpanel">
                                 
@@ -217,8 +217,8 @@ function printContent()
                         <td><mtag:message key="WEB.M3340CREATERRMAPROBLEM.ACCESORIES_FOR_REPAIR" /></td>
                         <td><c:if test="${not empty m3340CreateRMAForm.accList}">
                                 <c:forEach items="${m3340CreateRMAForm.accList}" var="item" varStatus="itemIndex">
-                                    <label class="checkbox-inline"> <html:multibox property="accItem" disabled="true"
-                                            value="${item.value}" />${item.label}
+                                          <label class="checkbox-inline"> <form:checkbox path="accItem" disabled="true"
+                                              value="${item.value}" />${item.label}
                                     </label>
                                 </c:forEach>
                             </c:if>
@@ -274,10 +274,10 @@ function printContent()
           </div>
                              
 									</div>
-									<html:hidden property="funcId" styleId="funcId" />
-									<html:hidden property="method" styleId="method" value="layoutProduct" />
-									<html:hidden property="formEncode" styleId="formEncode" value=""/>
-								</html:form>
+                              <form:hidden path="funcId" id="funcId" />
+                              <form:hidden path="method" id="method" value="layoutProduct" />
+                              <form:hidden path="formEncode" id="formEncode" value=""/>
+                            </form:form>
 							</div>
 
 						</div>
