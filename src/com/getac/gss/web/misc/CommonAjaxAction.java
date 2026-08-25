@@ -6,12 +6,14 @@ import java.sql.SQLException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.getac.gss.models.CommonAjaxResult;
 import com.getac.gss.web.GSSBaseController;
 import org.apache.struts.action.ActionForm;
-import org.springframework.stereotype.Controller;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
 
 import com.mitac.db.DBBean;
 import com.mitac.utils.NullTranslator;
@@ -24,17 +26,18 @@ import org.json.JSONObject;
  * @author lianfei.chen
  *
  */
-@Controller
+
+@RestController
 public class CommonAjaxAction extends GSSBaseController
 {
-	@RequestMapping(value = "/commonAjaxAction", method = { RequestMethod.POST, RequestMethod.GET })
-	public String execute(@ModelAttribute("commonAjaxForm") CommonAjaxActionForm form,
-			HttpServletRequest request, HttpServletResponse response) {
+	@RequestMapping(value = "/commonAjaxAction", method = { RequestMethod.POST, RequestMethod.GET }, produces = MediaType.APPLICATION_JSON_VALUE)
+	public CommonAjaxResult execute(@ModelAttribute("commonAjaxForm") CommonAjaxActionForm form,
+	                                HttpServletRequest request, HttpServletResponse response) {
 		super.execute(form, request, response);
-		return null;
+		return (CommonAjaxResult) form.getObjResult();
 	}
 
-	   /*
+   /*
      * Action Process procedure
      */
 	@Override
@@ -81,16 +84,16 @@ public class CommonAjaxAction extends GSSBaseController
 			resultData = ajaxBean.checkUserName(username);
 		}
 
-		JSONObject root=new JSONObject();
+		CommonAjaxResult result = new CommonAjaxResult();
         if(resultData!=null){
-			root.put("success", true);
-			root.put("data", resultData);
+			result.success = true;
+			result.data = resultData;
 
         } else{
-			root.put("success", false);
-			root.put("message", msg);
+			result.success = false;
+			result.message = msg;
 		}
-		this.outputJson(root, response);
+		form.setObjResult(result);
 		return null;
 	}
 
@@ -101,6 +104,14 @@ public class CommonAjaxAction extends GSSBaseController
 	public boolean checkLogin(ActionForm form)
 	{
 		return false;
+	}
+
+	@Override
+	protected void outputJson(JSONObject jo, HttpServletResponse response) throws IOException
+	{
+		response.setContentType(MediaType.APPLICATION_JSON_VALUE + ";charset=UTF-8");
+		response.getWriter().write(jo.toString());
+		response.getWriter().flush();
 	}
 
 }

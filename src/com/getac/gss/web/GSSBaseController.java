@@ -15,6 +15,7 @@ package com.getac.gss.web;
 
 import com.mitac.db.DBBean;
 import com.mitac.utils.MSSException;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.struts.action.ActionForm;
 import org.json.JSONObject;
 
@@ -55,7 +56,7 @@ public class GSSBaseController
 		iProcessingCounter++; // in processing
 
 		HttpSession session = request.getSession(true);
-		String fw = null;
+		String fw;
 		String sub = "";
 		DBBean oDB = DBBean.createInstance();
 		try
@@ -82,7 +83,7 @@ public class GSSBaseController
 				oDB.getConnection();
 				oDB.beginTransaction();
 				String strTimeZone = (String) session.getAttribute("TIME_ZONE");
-				if (strTimeZone != null && !strTimeZone.equals(""))
+				if (strTimeZone != null && !strTimeZone.isEmpty())
 				{
 					String strSQL = " alter session set time_zone ='" + strTimeZone + "'";
 					oDB.executeDML(strSQL, null);
@@ -109,13 +110,7 @@ public class GSSBaseController
 			{
 				msg="System Error!";
 			}
-			/*
-			if (ex instanceof SQLException)
-			{
-				if (msg.startsWith("ORA-20000")) // negativestock
-					msg = "Fail to Update Stock because of negative stock qty";
-			}
-			*/
+
 			//String msg = "System Error!";
 			request.setAttribute("message", "<font color=red size=+1>Exception:<br/>" + msg + "</font>");
 			
@@ -125,21 +120,15 @@ public class GSSBaseController
 		}
 		finally
 		{
-			if (null != oDB)
-				oDB.closeConnection();
+			oDB.closeConnection();
 			iProcessingCounter--;
-			String com_sys_id = (String) session.getAttribute("com_sys_id");
-			if (com_sys_id == null)
-			{
-				// session.invalidate();
-			}
 		}
 		return fw;
 	}
 
 	//2 functions for check login
 	/**
-	 * check login, can be override by its descendant
+	 * check login, can be overridden by its descendant
 	 * this function is deprecated, you can use checkLogin(ActionForm) instead
 	 * @return true if must check login, else false
 	 */
@@ -148,7 +137,7 @@ public class GSSBaseController
 		return true;
 	}
 	/**
-	 * check login, can be override by its descendant. It replaces checkLogin()
+	 * check login, can be overridden by its descendant. It replaces checkLogin()
 	 * @param form : actionform
 	 * @return true if must check login, else false
 	 */
@@ -192,22 +181,15 @@ public class GSSBaseController
 	public static String getLang(HttpServletRequest request, HttpSession session)
 	{
 		String lang = "";
-		if ("".equals(lang))
-		{
-			if (request.getParameter("lang_code") != null)
-			{
-				lang = request.getParameter("lang_code");
-				session.setAttribute("TAG_LANG", lang);
-			}
-			else
-			{
-				if (session.getAttribute("TAG_LANG") != null)
-				{
-					lang = (String) session.getAttribute("TAG_LANG");
-				}
-			}
-		}
-		if ("".equals(lang)) // may from MSS rma registration function
+        if (request.getParameter("lang_code") != null) {
+            lang = request.getParameter("lang_code");
+            session.setAttribute("TAG_LANG", lang);
+        } else {
+            if (session.getAttribute("TAG_LANG") != null) {
+                lang = (String) session.getAttribute("TAG_LANG");
+            }
+        }
+        if (StringUtils.isEmpty(lang)) // may from MSS rma registration function
 		{
 			lang = "en";
 		}
@@ -218,17 +200,4 @@ public class GSSBaseController
 		}
 		return lang;
 	}
-	/**
-	 * select box only accept english, cn, tw
-	 * @param lang
-	 * @return 'en' ,'cn' or tw
-	 */
-	public static String getSelectBoxLang(String lang)
-	{
-		String sLang = "en";
-		if (lang != null && (lang.equals("cn") || lang.equals("tw"))) 
-			sLang = lang;
-		return sLang;
-	}
-
 }

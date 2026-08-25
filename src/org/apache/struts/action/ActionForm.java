@@ -55,4 +55,13 @@ import java.io.Serializable;
  */
 
 public abstract class ActionForm implements Serializable {
+    private Object objResult;
+
+    public Object getObjResult() {
+        return objResult;
+    }
+
+    public void setObjResult(Object objResult) {
+        this.objResult = objResult;
+    }
 }
