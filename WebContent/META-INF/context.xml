@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+    <!-- Disable Tomcat static resource cache to suppress cache capacity warnings. -->
+    <Resources cachingAllowed="false" cacheMaxSize="0" />
+</Context>
+
