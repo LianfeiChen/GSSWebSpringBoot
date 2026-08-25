@@ -37,10 +37,11 @@ import MSS.Query.M3300.getRMAInfoBean;
 import org.json.JSONObject;
 
 /**
- * Create USA/Canada RMA action
+ * Create USA/Canada Video RMA action (no use now)
  * @author LianFei
  *
  */
+@Deprecated
 @Controller
 public class M3344CreateAESRMAAction extends GSSBaseController
 {

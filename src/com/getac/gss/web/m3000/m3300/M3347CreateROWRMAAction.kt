@@ -1,6 +1,5 @@
 package com.getac.gss.web.m3000.m3300
 
-import MSS.M3000.M3300.M3343MBDWRBean
 import MSS.M3000.M3300.M3347Bean
 import MSS.Query.InitFormUtilBean
 import MSS.Query.M3300.getRMAInfoBean
@@ -8,6 +7,7 @@ import MSS.Query.RMAApplyBean
 import MSS.Query.UnitWarrantyInfoBean
 import com.getac.gss.constants.AddressType
 import com.getac.gss.constants.EMEARMADeliveryOptions
+import com.getac.gss.service.pss.PSSUtil
 import com.getac.gss.service.rma.RMACreationBean
 import com.getac.gss.service.rma.RMACreationUtil
 import com.getac.gss.service.rma.RMAQueryBean
@@ -413,7 +413,7 @@ Getac recommends to contact your relevant route to purchase a replacement.
         }  else if ("layoutShipment" == method) {
             //init shipServiceList 
             //layout  shipment by warranty and country
-            val shipList = getROWShipServiceList( avoidNull(form.getSn()), avoidNull(form.country) )
+            val shipList = getROWShipServiceList( db,avoidNull(form.getSn()), avoidNull(form.country) )
             //init country list
             val lang = getLang(request, session)
             val lvCountryList = getCountryList(comSysId, db, lang, avoidNull(form.country), queryBean)
@@ -497,7 +497,7 @@ Getac recommends to contact your relevant route to purchase a replacement.
         return nextPage
     }
     //get ROW Ship serivice list
-    private fun getROWShipServiceList(  sn: String,country: String): List<Map<String, Any>> {
+    private fun getROWShipServiceList(db: DBBean, sn: String, country: String): List<Map<String, Any>> {
         val rtbMap: MutableMap<String, Any> = mutableMapOf("SELECT_ID" to avoidNull("RTB"),
             "SELECT_NAME" to "Return to Repair Center",
             "SELECT_CODE" to "")
@@ -505,8 +505,8 @@ Getac recommends to contact your relevant route to purchase a replacement.
             "SELECT_NAME" to "Collect and Return",
             "SELECT_CODE" to "")
 
-        val m3343MBDWRBean = M3343MBDWRBean()
-        val result = m3343MBDWRBean.checkCarSevice(sn, country)
+        val pssUtil = PSSUtil()
+        val result = pssUtil.checkCarSevice(db, sn, country)
         return if("YES" == result) listOf(rtbMap,carMap)
             else listOf(rtbMap)
     }

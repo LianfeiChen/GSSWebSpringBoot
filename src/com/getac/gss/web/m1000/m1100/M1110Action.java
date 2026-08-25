@@ -154,75 +154,13 @@ public class M1110Action extends GSSBaseController
 		String method = NullTranslator.avoidNull(oForm.getMethod());
 		M1110Bean oBean = new M1110Bean(oForm, oDB, null);
 		String next_page = "m1110";
-		if(method.equals("init")||method.equals("init_gusa")
-			||method.equals("init_gusa_branch")||method.equals("init_modify_gusa_branch"))
+		if(method.equals("init")||method.equals("init_gusa_branch")||method.equals("init_modify_gusa_branch"))
 		{
 			HttpSession session = request.getSession(true);
 			String lang = MSSAction.getLang(request, session);
 			String countryGroup = (String) session.getAttribute("country_group");
 			next_page = initCreateCompany(method,oForm ,oBean,lang,countryGroup, oDB);
 		}
-		/*else if(method.equalsIgnoreCase("initByOTS"))
-		{
-			//url from OTS: http://rma.getac.com/WEB/M1110action.do?method=initByOTS&customerId=?
-			//check customer id validity
-			String customerId = NullTranslator.avoidNull(oForm.getCustomerId()).trim();
-			String otsNum = NullTranslator.avoidNull(oForm.getOtsTrackingNumber()).trim();
-			if(customerId.isEmpty()||otsNum.isEmpty()){
-				request.setAttribute("message","<font color='red'>Invalid Request!</font>");
-				return actionMapping.findForward("errormsg");
-			}
-			//check customer
-			String result = oBean.checkOTSCustomer(customerId,otsNum);
-			if(result.equals(M1110Bean.OTS_ALL_SN_REGISTERED)){
-				ProductRegistrationBean prBean = new ProductRegistrationBean();
-				String empSysId=oForm.getUserEmpSysId();
-				String comSysId=oForm.getCustomerOrgId();
-				System.out.println("empsysid="+empSysId+", com_sys_id="+comSysId);
-				prBean.syncOTS(oDB, comSysId, otsNum, empSysId);
-				//do nothing and show message since all sns were registered
-				HttpSession session = request.getSession(true);
-				loginBean.enableUser(  oDB,   empSysId);
-				loginBean.loginUser(oDB, empSysId, session);
-				redirectPage(request, response, "/m3230RegisterProductAction.do?"
-					+ "method=listSN&message=Serial numbers were already registered!");
-				return null;
-			}
-			else if (result.equals(M1110Bean.OTS_CUSTOMER_EMAIL_NOT_REGISTERED)){
-				//go to registration page to create company
-				HttpSession session = request.getSession(true);
-				String lang = MSSAction.getLang(request, session);
-				next_page = initCreateCompany(method,oForm ,oBean,lang, oDB);
-			}
-			else if(result.equals(M1110Bean.OTS_SN_NOT_REGISTERED))
-			{
-				//some serial number registered, so add them in
-				ProductRegistrationBean prBean = new ProductRegistrationBean();
-				List<Map<String, Object>> list = oBean.getNotRegisteredSNList();
-				String empSysId=oForm.getUserEmpSysId();
-				String comSysId=oForm.getCustomerOrgId();
-				for(Map<String, Object> snItem:list){
-					prBean.addSn(oDB, comSysId, (String)snItem.get("SERIAL_NUMBER"), empSysId,otsNum);
-				}
-				//synchronize OTS table
-				prBean.syncOTS(oDB, comSysId, otsNum, empSysId);
-
-				oDB.commit();
-				oBean.sendOTSMail(oDB, request, list);
-				loginBean.enableUser(  oDB,   empSysId);
-				HttpSession session = request.getSession(true);
-				loginBean.loginUser(oDB, empSysId, session);
-				redirectPage(request, response,  "/m3230RegisterProductAction.do?"
-					+ "method=listSN&message=All Serial Numbers have been registered!");
-				return null;
-			}
-			else
-			{
-				request.setAttribute("message","<font color='red'>Invalid Request!</font>");
-				return actionMapping.findForward("errormsg");
-			}
-			next_page = "m1110";
-		}*/
 		else if(method.equals("createCompany"))
 		{
 			String msg=oBean.createNewCustomer();
@@ -236,17 +174,6 @@ public class M1110Action extends GSSBaseController
 			request.setAttribute("flag", "true");
 			next_page = "addcompany";
 		}
-		/*
-		else if(method.equals("viewOTSRegisteredSN"))
-		{
-			//show OTS registered SN using OTS Tracking Number to check
-			String otsTrackingNum = oForm.getOtsTrackingNumber();
-			String customerOrgId = oForm.getCustomerOrgId();
-			List<Map<String, Object>> list = oBean.getOTSRegisteredSNList(customerOrgId, otsTrackingNum);
-			oForm.setRegisteredSNList(list);
-			next_page="m1110ViewOTSRegisteredSN";
-		}
-		*/
 		else if(method.equals("addBranch"))
 		{
 			//create a new branch
