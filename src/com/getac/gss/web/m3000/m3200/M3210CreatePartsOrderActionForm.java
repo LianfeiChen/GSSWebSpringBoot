@@ -12,7 +12,7 @@ import com.mitac.struts.GSSActionForm;
  * @author LianFei
  *
  */
-@SuppressWarnings("serial")
+
 public class M3210CreatePartsOrderActionForm extends GSSActionForm
 {
 	//${m3210CreatePartsOrderForm.rmaId}

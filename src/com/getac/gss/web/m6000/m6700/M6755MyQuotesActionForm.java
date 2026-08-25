@@ -5,7 +5,7 @@ import java.util.Map;
 
 import com.mitac.struts.GSSActionForm;
 
-@SuppressWarnings("serial")
+
 public class M6755MyQuotesActionForm  extends GSSActionForm
 {
 	//${m6755MyQuotesForm.recentQuoteList}

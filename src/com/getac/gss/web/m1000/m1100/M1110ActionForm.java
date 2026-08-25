@@ -13,7 +13,7 @@ import org.apache.struts.util.LabelValueBean;
 
 import com.mitac.struts.GSSActionForm;
 
-@SuppressWarnings("serial")
+
 public class M1110ActionForm extends   GSSActionForm
 {
 

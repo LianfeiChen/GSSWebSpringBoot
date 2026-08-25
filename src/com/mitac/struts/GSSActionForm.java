@@ -2,7 +2,7 @@ package com.mitac.struts;
 
 import org.apache.struts.action.ActionForm;
 
-@SuppressWarnings("serial")
+
 public class GSSActionForm extends ActionForm
 {
 	//message type, used by setMessage(String msg, String messageType) 

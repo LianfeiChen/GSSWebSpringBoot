@@ -15,7 +15,7 @@ import com.mitac.pub.EAFormatDate;
 
 import org.apache.struts.action.*;
 
-@SuppressWarnings("serial")
+
 public class M8130ActionForm
     extends ActionForm {
  // private String sysCategory;

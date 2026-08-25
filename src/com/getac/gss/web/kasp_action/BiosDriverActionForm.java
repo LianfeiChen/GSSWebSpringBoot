@@ -2,7 +2,7 @@ package com.getac.gss.web.kasp_action;
 
 import com.mitac.struts.GSSActionForm;
 
-@SuppressWarnings("serial")
+
 public class BiosDriverActionForm extends GSSActionForm{
 
 	private String method;

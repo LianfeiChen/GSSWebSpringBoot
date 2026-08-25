@@ -12,7 +12,7 @@ package com.mitac.utils;
  * @author not attributable
  * @version 1.0
  */
-@SuppressWarnings("serial")
+
 public class MSSException extends Exception {
 		public MSSException(String message) {
 			  // Constructor.  Create a ParseError object containing

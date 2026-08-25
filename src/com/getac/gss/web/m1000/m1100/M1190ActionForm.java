@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Vector;
 import java.util.ArrayList;
 
-@SuppressWarnings("serial")
+
 public class M1190ActionForm
         extends GSSActionForm {
 

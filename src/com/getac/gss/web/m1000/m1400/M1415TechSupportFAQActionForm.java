@@ -5,7 +5,7 @@ import java.util.Map;
 
 import com.mitac.struts.GSSActionForm;
 
-@SuppressWarnings("serial")
+
 public class M1415TechSupportFAQActionForm extends GSSActionForm {
 	//${m1415TechSupportFAQForm.faqItems}
 	private List<Map<String,Object>> faqItems;

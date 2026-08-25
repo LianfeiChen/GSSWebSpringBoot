@@ -2,7 +2,7 @@ package com.getac.gss.web.m1000.m1100;
 
 import org.apache.struts.action.*;
 
-@SuppressWarnings("serial")
+
 public class M1112ActionForm extends ActionForm
 {
 	private String email;

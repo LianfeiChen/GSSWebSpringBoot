@@ -7,7 +7,7 @@ import org.apache.struts.upload.FormFile;
 
 import com.mitac.struts.GSSActionForm;
 
-@SuppressWarnings("serial")
+
 public class M3230RegisterProductActionForm extends GSSActionForm
 {
  

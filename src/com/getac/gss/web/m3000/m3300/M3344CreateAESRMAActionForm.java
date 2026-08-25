@@ -13,7 +13,7 @@ import com.mitac.struts.GSSActionForm;
  * @author LianFei
  *
  */
-@SuppressWarnings("serial")
+
 public class M3344CreateAESRMAActionForm extends GSSActionForm
 {
 	//------------product page -------------------------------

@@ -12,7 +12,7 @@ import com.mitac.struts.GSSActionForm;
  * @author LianFei
  *
  */
-@SuppressWarnings("serial")
+
 public class CommonAddressActionForm extends GSSActionForm {
 
 	// -----------------address page -------------------------

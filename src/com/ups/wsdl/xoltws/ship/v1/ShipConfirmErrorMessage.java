@@ -11,7 +11,7 @@ import com.ups.xmlschema.xoltws.error.v1.Errors;
  * Generated source version: 2.1
  * 
  */
-@SuppressWarnings("serial")
+
 @WebFault(name = "Errors", targetNamespace = "http://www.ups.com/XMLSchema/XOLTWS/Error/v1.1")
 public class ShipConfirmErrorMessage
     extends Exception

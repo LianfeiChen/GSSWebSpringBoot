@@ -13,7 +13,7 @@ import com.mitac.struts.GSSActionForm;
  * @author LianFei
  *
  */
-@SuppressWarnings("serial")
+
 public class M1801SearchSNActionForm extends GSSActionForm
 {
 	//${m1801SearchSNForm.standardWarrantyList}

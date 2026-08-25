@@ -10,7 +10,7 @@ import com.mitac.struts.GSSActionForm;
  * @author LianFei
  *
  */
-@SuppressWarnings("serial")
+
 public class M8138MyRMAsActionForm extends GSSActionForm
 {
 	//<html:text styleId="sn" property="sn" />

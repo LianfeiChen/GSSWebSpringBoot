@@ -7,7 +7,7 @@ package com.mitac.pub.vo;
 
 import java.io.Serializable;
 
-@SuppressWarnings("serial")
+
 public class RmaDetailVO implements Serializable
 {
 

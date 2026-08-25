@@ -4,7 +4,7 @@ import org.apache.struts.action.ActionForm;
 
 import com.mitac.utils.NullTranslator;
 
-@SuppressWarnings("serial")
+
 public class CommonAjaxActionForm extends ActionForm
 {
 	private String addressId;

@@ -6,7 +6,7 @@ import java.util.Map;
 
 import com.mitac.struts.GSSActionForm;
 
-@SuppressWarnings("serial")
+
 public class M6760PaySOActionForm extends GSSActionForm
 {
 	
